@@ -52,11 +52,9 @@ int main(void)
         PRINTF("Task creation failed!\r\n");
         while (1);
     }
-
-    /* 3. ????? */
     vTaskStartScheduler();
 
-    /* ???????????? */
+
     for (;;);
 
 //    PRINTF("MCUX SDK version: %s\r\n", MCUXSDK_VERSION_FULL_STR);
