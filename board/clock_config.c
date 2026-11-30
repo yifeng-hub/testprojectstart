@@ -1205,6 +1205,7 @@ outputs:
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_DIV_clock.outFreq, value: 45 MHz}
 - {id: FRO_HF_clock.outFreq, value: 45 MHz}
+- {id: LPI2C1_clock.outFreq, value: 1 MHz}
 - {id: MAIN_clock.outFreq, value: 180 MHz}
 - {id: PLL1_DIV_clock.outFreq, value: 45 MHz}
 - {id: PLL1_clock.outFreq, value: 180 MHz}
@@ -1219,6 +1220,9 @@ settings:
 - {id: VDD_CORE, value: voltage_1v2}
 - {id: FROHFDIV_SYSCON_FROHFDIV_HALT, value: RUN}
 - {id: FROLFDIV_SYSCON_FROLFDIV_HALT, value: RUN}
+- {id: LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT, value: 'ON'}
+- {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
+- {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.TRACE_CLKDIV.scale, value: '2', locked: true}
 - {id: PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT, value: RUN}
 - {id: SCG.FREQ_SEL.scale, value: '4', locked: true}
@@ -1262,7 +1266,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_AttachClk(kPll1Clk_to_MAIN_CLK);/* !< Switch MAIN_CLK to kPll1Clk */
             break;
         case kClockModule_ADCClk:
-            CLOCK_AttachClk(kNONE_to_ADC);                 /* !< Switch ADC to  */
+            CLOCK_AttachClk(kCLK_1M_to_ADC);               /* !< Switch ADC to CLK_1M */
+            CLOCK_HaltClockDiv(kCLOCK_DivADC);             /* !< Halt undefined divider  */
             break;
         case kClockModule_CLKOUT:
             CLOCK_AttachClk(kNONE_to_CLKOUT);              /* !< Switch CLKOUT to  */
@@ -1304,7 +1309,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_AttachClk(kNONE_to_LPI2C0);              /* !< Switch LPI2C0 to  */
             break;
         case kClockModule_LPI2C1Clk:
-            CLOCK_AttachClk(kNONE_to_LPI2C1);              /* !< Switch LPI2C1 to  */
+            CLOCK_AttachClk(kCLK_1M_to_LPI2C1);            /* !< Switch LPI2C1 to CLK_1M */
+            CLOCK_SetClockDiv(kCLOCK_DivLPI2C1, 1U);       /* !< Set MRCC.LPI2C1_CLKDIV divider to value 1 */
             break;
         case kClockModule_LPI2C2Clk:
             CLOCK_AttachClk(kNONE_to_LPI2C2);              /* !< Switch LPI2C2 to  */

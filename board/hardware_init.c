@@ -5,6 +5,7 @@
  */
 /*${header:start}*/
 #include "pin_mux.h"
+#include "peripherals.h"
 #include "fsl_clock.h"
 #include "fsl_reset.h"
 #include "board.h"
@@ -16,6 +17,7 @@ void BOARD_InitHardware(void)
 {
     BOARD_InitDEBUG_UARTPins();
     BOARD_InitBootClocks();
+    BOARD_InitPeripherals();
     BOARD_InitDebugConsole();
 }
 /*${function:end}*/

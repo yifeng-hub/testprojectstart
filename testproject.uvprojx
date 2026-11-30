@@ -416,6 +416,11 @@
               <FilePath>board/hardware_init.c</FilePath>
             </File>
             <File>
+              <FileName>peripherals.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>board/peripherals.c</FilePath>
+            </File>
+            <File>
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
               <FilePath>board/pin_mux.c</FilePath>
@@ -865,6 +870,11 @@
               <FileType>5</FileType>
               <FilePath>drivers/fsl_spc.h</FilePath>
             </File>
+            <File>
+              <FileName>fsl_lpi2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\drivers\fsl_lpi2c.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -874,6 +884,16 @@
               <FileName>hello_world.c</FileName>
               <FileType>1</FileType>
               <FilePath>source/hello_world.c</FilePath>
+            </File>
+            <File>
+              <FileName>panel_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/panel_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>battery_gauge.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/battery_gauge.c</FilePath>
             </File>
             <File>
               <FileName>mcuxsdk_version.h</FileName>
@@ -1429,6 +1449,11 @@
               <FilePath>board/hardware_init.c</FilePath>
             </File>
             <File>
+              <FileName>peripherals.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>board/peripherals.c</FilePath>
+            </File>
+            <File>
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
               <FilePath>board/pin_mux.c</FilePath>
@@ -1878,6 +1903,11 @@
               <FileType>5</FileType>
               <FilePath>drivers/fsl_spc.h</FilePath>
             </File>
+            <File>
+              <FileName>fsl_lpi2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\drivers\fsl_lpi2c.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1887,6 +1917,16 @@
               <FileName>hello_world.c</FileName>
               <FileType>1</FileType>
               <FilePath>source/hello_world.c</FilePath>
+            </File>
+            <File>
+              <FileName>panel_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/panel_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>battery_gauge.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/battery_gauge.c</FilePath>
             </File>
             <File>
               <FileName>mcuxsdk_version.h</FileName>

@@ -32,90 +32,68 @@ extern "C" {
  */
 void BOARD_InitBootPins(void);
 
+#define PCR_IBE_ibe1 0x01u /*!<@brief Input Buffer Enable: Enables */
+#define PCR_ODE_ode0 0x00u /*!<@brief Open Drain Enable: Disables */
+#define PCR_ODE_ode1 0x01u /*!<@brief Open Drain Enable: Enables */
+#define PCR_PE_pe0 0x00u   /*!<@brief Pull Enable: Disables */
+#define PCR_PS_ps0 0x00u   /*!<@brief Pull Select: Enables internal pulldown resistor */
+
+/*! @name PORT1_7 (number 1), Panel_Power
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO GPIO1               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO_PIN 7U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO_PIN_MASK (1U << 7U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN 7U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN_MASK (1U << 7U)      /*!<@brief PORT pin mask */
+                                                                      /* @} */
+
+/*! @name PORT3_1 (number 45), Pancel_Clock
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO GPIO3               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO_PIN 1U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO_PIN_MASK (1U << 1U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PORT PORT3               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN 1U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN_MASK (1U << 1U)      /*!<@brief PORT pin mask */
+                                                                       /* @} */
+
+/*! @name PORT3_6 (number 44), Panel_Data
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO GPIO3               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO_PIN 6U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO_PIN_MASK (1U << 6U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PORT PORT3               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN 6U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
+                                                                     /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
 void BOARD_InitDEBUG_UARTPins(void);
 
-/*! @name PORT3_18 (number 86), LED_RED
-  @{ */
-
-/* Symbols to be used with GPIO driver */
-#define BOARD_INITLEDSPINS_LED_RED_GPIO GPIO3                /*!<@brief GPIO peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_RED_INIT_GPIO_VALUE 1U        /*!<@brief GPIO output initial state */
-#define BOARD_INITLEDSPINS_LED_RED_GPIO_PIN 18U              /*!<@brief GPIO pin number */
-#define BOARD_INITLEDSPINS_LED_RED_GPIO_PIN_MASK (1U << 18U) /*!<@brief GPIO pin mask */
-
-/* Symbols to be used with PORT driver */
-#define BOARD_INITLEDSPINS_LED_RED_PORT PORT3                /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_RED_PIN 18U                   /*!<@brief PORT pin number */
-#define BOARD_INITLEDSPINS_LED_RED_PIN_MASK (1U << 18U)      /*!<@brief PORT pin mask */
-                                                             /* @} */
-
-/*! @name PORT3_19 (number 85), LED_GREEN
-  @{ */
-
-/* Symbols to be used with GPIO driver */
-#define BOARD_INITLEDSPINS_LED_GREEN_GPIO GPIO3                /*!<@brief GPIO peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_GREEN_INIT_GPIO_VALUE 1U        /*!<@brief GPIO output initial state */
-#define BOARD_INITLEDSPINS_LED_GREEN_GPIO_PIN 19U              /*!<@brief GPIO pin number */
-#define BOARD_INITLEDSPINS_LED_GREEN_GPIO_PIN_MASK (1U << 19U) /*!<@brief GPIO pin mask */
-
-/* Symbols to be used with PORT driver */
-#define BOARD_INITLEDSPINS_LED_GREEN_PORT PORT3                /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_GREEN_PIN 19U                   /*!<@brief PORT pin number */
-#define BOARD_INITLEDSPINS_LED_GREEN_PIN_MASK (1U << 19U)      /*!<@brief PORT pin mask */
-                                                               /* @} */
-
-/*! @name PORT3_21 (number 82), LED_BLUE
-  @{ */
-
-/* Symbols to be used with GPIO driver */
-#define BOARD_INITLEDSPINS_LED_BLUE_GPIO GPIO3                /*!<@brief GPIO peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_BLUE_INIT_GPIO_VALUE 1U        /*!<@brief GPIO output initial state */
-#define BOARD_INITLEDSPINS_LED_BLUE_GPIO_PIN 21U              /*!<@brief GPIO pin number */
-#define BOARD_INITLEDSPINS_LED_BLUE_GPIO_PIN_MASK (1U << 21U) /*!<@brief GPIO pin mask */
-
-/* Symbols to be used with PORT driver */
-#define BOARD_INITLEDSPINS_LED_BLUE_PORT PORT3                /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITLEDSPINS_LED_BLUE_PIN 21U                   /*!<@brief PORT pin number */
-#define BOARD_INITLEDSPINS_LED_BLUE_PIN_MASK (1U << 21U)      /*!<@brief PORT pin mask */
-                                                              /* @} */
-
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
 void BOARD_InitLEDsPins(void);
-
-/*! @name PORT1_7 (number 144), SW2
-  @{ */
-
-/* Symbols to be used with GPIO driver */
-#define BOARD_INITBUTTONSPINS_SW2_GPIO GPIO1               /*!<@brief GPIO peripheral base pointer */
-#define BOARD_INITBUTTONSPINS_SW2_GPIO_PIN 7U              /*!<@brief GPIO pin number */
-#define BOARD_INITBUTTONSPINS_SW2_GPIO_PIN_MASK (1U << 7U) /*!<@brief GPIO pin mask */
-
-/* Symbols to be used with PORT driver */
-#define BOARD_INITBUTTONSPINS_SW2_PORT PORT1               /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITBUTTONSPINS_SW2_PIN 7U                   /*!<@brief PORT pin number */
-#define BOARD_INITBUTTONSPINS_SW2_PIN_MASK (1U << 7U)      /*!<@brief PORT pin mask */
-                                                           /* @} */
-
-/*! @name PORT0_6 (number 115), SW3
-  @{ */
-
-/* Symbols to be used with GPIO driver */
-#define BOARD_INITBUTTONSPINS_SW3_GPIO GPIO0               /*!<@brief GPIO peripheral base pointer */
-#define BOARD_INITBUTTONSPINS_SW3_GPIO_PIN 6U              /*!<@brief GPIO pin number */
-#define BOARD_INITBUTTONSPINS_SW3_GPIO_PIN_MASK (1U << 6U) /*!<@brief GPIO pin mask */
-
-/* Symbols to be used with PORT driver */
-#define BOARD_INITBUTTONSPINS_SW3_PORT PORT0               /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITBUTTONSPINS_SW3_PIN 6U                   /*!<@brief PORT pin number */
-#define BOARD_INITBUTTONSPINS_SW3_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
-                                                           /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
@@ -153,31 +131,11 @@ void BOARD_InitCANPins(void);
  */
 void BOARD_InitSLCDPins(void);
 
-#define PCR_IBE_ibe1 0x01u           /*!<@brief Input Buffer Enable: Enables */
-#define PORT0_PCR7_MUX_mux110 0x06u  /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR10_MUX_mux110 0x06u /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR11_MUX_mux110 0x06u /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR14_MUX_mux110 0x06u /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR18_MUX_mux110 0x06u /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR22_MUX_mux110 0x06u /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR24_MUX_mux00 0x00u  /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
-#define PORT2_PCR25_MUX_mux00 0x00u  /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
-#define PORT2_PCR8_MUX_mux110 0x06u  /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT2_PCR9_MUX_mux110 0x06u  /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT4_PCR0_MUX_mux110 0x06u  /*!<@brief Pin Multiplex Control: Alternative 6 (chip-specific) */
-#define PORT4_PCR1_MUX_mux00 0x00u   /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
-#define PORT4_PCR3_MUX_mux00 0x00u   /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
-
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
 void BOARD_InitFlexioMculcdPins(void);
-
-#define PCR_IBE_ibe1 0x01u          /*!<@brief Input Buffer Enable: Enables */
-#define PORT2_PCR26_MUX_mux00 0x00u /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
-#define PORT4_PCR2_MUX_mux01 0x01u  /*!<@brief Pin Multiplex Control: Alternative 1 (chip-specific) */
-#define PORT4_PCR6_MUX_mux00 0x00u  /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
@@ -196,8 +154,6 @@ void BOARD_InitFlexioMculcdSmartdmaTrigger(void);
  *
  */
 void BOARD_InitFlexioCameraSmartdmaTrigger(void);
-
-#define PCR_IBE_ibe1 0x01u /*!<@brief Input Buffer Enable: Enables */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.

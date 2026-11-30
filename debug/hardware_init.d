@@ -1,5 +1,5 @@
 debug/hardware_init.o: board\hardware_init.c source\mcux_config.h \
-  source\mcuxsdk_version.h board\pin_mux.h drivers\fsl_clock.h \
+  source\mcuxsdk_version.h board\pin_mux.h board\peripherals.h \
   drivers\fsl_common.h device\fsl_device_registers.h device\MCXA175.h \
   device\periph5\PERI_ADC.h device\MCXA175_COMMON.h CMSIS\core_cm33.h \
   device\system_MCXA175.h device\MCXA175_features.h \
@@ -25,5 +25,5 @@ debug/hardware_init.o: board\hardware_init.c source\mcux_config.h \
   device\periph5\PERI_UTICK.h device\periph5\PERI_VBAT.h \
   device\periph5\PERI_WAKETIMER.h device\periph5\PERI_WUU.h \
   device\periph5\PERI_WWDT.h drivers\fsl_common_arm.h \
-  drivers\fsl_reset.h board\board.h board\clock_config.h \
-  drivers\fsl_gpio.h
+  drivers\fsl_clock.h drivers\fsl_reset.h drivers\fsl_lpi2c.h \
+  board\board.h board\clock_config.h drivers\fsl_gpio.h

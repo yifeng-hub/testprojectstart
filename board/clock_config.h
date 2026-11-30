@@ -554,7 +554,7 @@ void BOARD_BootClockFROHF180M(void);
 #define BOARD_BOOTCLOCKPLL180M_I3C_SLOW_TC_CLOCK      0UL            /* Clock consumers of I3C_SLOW_TC_clock output : I3C0 */
 #define BOARD_BOOTCLOCKPLL180M_I3C_SLOW_CLOCK         0UL            /* Clock consumers of I3C_SLOW_clock output : I3C0 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C0_CLOCK           0UL            /* Clock consumers of LPI2C0_clock output : LPI2C0 */
-#define BOARD_BOOTCLOCKPLL180M_LPI2C1_CLOCK           0UL            /* Clock consumers of LPI2C1_clock output : LPI2C1 */
+#define BOARD_BOOTCLOCKPLL180M_LPI2C1_CLOCK           1000000UL      /* Clock consumers of LPI2C1_clock output : LPI2C1 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C2_CLOCK           0UL            /* Clock consumers of LPI2C2_clock output : LPI2C2 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C3_CLOCK           0UL            /* Clock consumers of LPI2C3_clock output : LPI2C3 */
 #define BOARD_BOOTCLOCKPLL180M_LPSPI0_CLOCK           0UL            /* Clock consumers of LPSPI0_clock output : LPSPI0 */

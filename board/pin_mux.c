@@ -19,12 +19,15 @@ processor: MCXA175
 package_id: MCXA175VLH
 mcu_data: ksdk2_0
 processor_version: 26.09.10
+external_user_signals: {}
 pin_labels:
-- {pin_num: '1', pin_signal: P1_7/WUU0_IN9/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15/SmartDMA_PIO3/ADC0_A23, label: SW2, identifier: SW2}
+- {pin_num: '1', pin_signal: P1_7/WUU0_IN9/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15/SmartDMA_PIO3/ADC0_A23, label: Panel_Power, identifier: SW2;P;Panel_Power}
 - {pin_num: '53', pin_signal: P0_6/ISPMODE_N/LPI2C0_HREQ/LPSPI0_PCS1/CT_INP2/FLEXIO0_D6/SmartDMA_PIO2/CMP1_OUT/CLKOUT/ADC0_A15, label: SW3, identifier: SW3}
 - {pin_num: '4', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, label: LED_RED, identifier: LED_RED}
 - {pin_num: '34', pin_signal: P3_27/WUU0_IN30/TRIG_OUT7/LPI2C3_SCL/LPUART4_TXD/CT_INP13/CT3_MAT1/FLEXIO0_D27/PWM1_A3/SmartDMA_PIO27, label: LED_GREEN, identifier: LED_GREEN}
 - {pin_num: '3', pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, label: LED_BLUE, identifier: LED_BLUE}
+- {pin_num: '45', pin_signal: P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0, label: Pancel_Clock, identifier: PANCEL_CLOCK;Pancel_Clock}
+- {pin_num: '44', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1, label: Panel_Data, identifier: Panel_Data}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -53,11 +56,20 @@ BOARD_InitDEBUG_UARTPins:
 - options: {callFromInitBoot: 'true', coreID: cm33_core0, enableClock: 'true'}
 - pin_list:
   - {pin_num: '62', peripheral: GPIO1, signal: 'GPIO, 4', pin_signal: P1_4/WUU0_IN8/FREQME_CLK_IN0/LPSPI0_PCS3/LPUART2_RXD/CT1_MAT2/FLEXIO0_D12/SmartDMA_PIO0/ADC0_A20/CMP0_IN2,
-    direction: INPUT}
+    direction: INPUT, open_drain: disable, pull_select: down, pull_enable: disable}
   - {pin_num: '63', peripheral: GPIO1, signal: 'GPIO, 5', pin_signal: P1_5/FREQME_CLK_IN1/LPSPI0_PCS2/LPUART2_TXD/CT1_MAT3/FLEXIO0_D13/SmartDMA_PIO1/ADC0_A21/CMP1_IN2,
-    direction: INPUT}
+    direction: INPUT, pull_select: down}
   - {pin_num: '64', peripheral: GPIO1, signal: 'GPIO, 6', pin_signal: P1_6/TRIG_IN2/LPSPI0_PCS1/LPUART2_RTS_B/CT_INP6/CT4_MAT0/FLEXIO0_D14/SmartDMA_PIO2/ADC0_A22,
-    direction: INPUT}
+    direction: INPUT, pull_select: down}
+  - {pin_num: '1', peripheral: GPIO1, signal: 'GPIO, 7', pin_signal: P1_7/WUU0_IN9/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15/SmartDMA_PIO3/ADC0_A23, identifier: Panel_Power,
+    direction: OUTPUT, gpio_init_state: 'false', pull_enable: disable}
+  - {pin_num: '45', peripheral: GPIO3, signal: 'GPIO, 1', pin_signal: P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0,
+    identifier: Pancel_Clock, direction: OUTPUT}
+  - {pin_num: '44', peripheral: GPIO3, signal: 'GPIO, 6', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1,
+    direction: OUTPUT}
+  - {pin_num: '6', peripheral: LPI2C1, signal: SDA, pin_signal: P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10, open_drain: enable}
+  - {pin_num: '20', peripheral: ADC1, signal: 'A, 3', pin_signal: P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14/SmartDMA_PIO30/ADC1_A3}
+  - {pin_num: '7', peripheral: LPI2C1, signal: SCL, pin_signal: P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21/SmartDMA_PIO9/ADC1_A11, open_drain: enable}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -72,19 +84,70 @@ void BOARD_InitDEBUG_UARTPins(void)
 {
     /* PORT1: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GatePORT1);
+    /* PORT2: Peripheral clock is enabled */
+    CLOCK_EnableClock(kCLOCK_GatePORT2);
+    /* PORT3: Peripheral clock is enabled */
+    CLOCK_EnableClock(kCLOCK_GatePORT3);
     /* GPIO1: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GateGPIO1);
-    /* GPIO1 peripheral is released from reset */
-    RESET_ReleasePeripheralReset(kGPIO1_RST_SHIFT_RSTn);
+    /* GPIO3: Peripheral clock is enabled */
+    CLOCK_EnableClock(kCLOCK_GateGPIO3);
+    /* LPI2C1 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kLPI2C1_RST_SHIFT_RSTn);
     /* PORT1 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kPORT1_RST_SHIFT_RSTn);
+    /* GPIO1 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kGPIO1_RST_SHIFT_RSTn);
+    /* ADC1 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kADC1_RST_SHIFT_RSTn);
+    /* PORT2 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kPORT2_RST_SHIFT_RSTn);
+    /* GPIO3 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kGPIO3_RST_SHIFT_RSTn);
+    /* PORT3 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kPORT3_RST_SHIFT_RSTn);
+
+    /* PORT1_12 (pin 6) is configured as LPI2C1_SDA */
+    PORT_SetPinMux(PORT1, 12U, kPORT_MuxAlt2);
+
+    PORT1->PCR[12] = ((PORT1->PCR[12] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_ODE_MASK | PORT_PCR_IBE_MASK)))
+
+                      /* Open Drain Enable: Enables. */
+                      | PORT_PCR_ODE(PCR_ODE_ode1)
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_13 (pin 7) is configured as LPI2C1_SCL */
+    PORT_SetPinMux(PORT1, 13U, kPORT_MuxAlt2);
+
+    PORT1->PCR[13] = ((PORT1->PCR[13] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_ODE_MASK | PORT_PCR_IBE_MASK)))
+
+                      /* Open Drain Enable: Enables. */
+                      | PORT_PCR_ODE(PCR_ODE_ode1)
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
     /* PORT1_4 (pin 62) is configured as P1_4 */
     PORT_SetPinMux(PORT1, 4U, kPORT_MuxAlt0);
 
     PORT1->PCR[4] = ((PORT1->PCR[4] &
                       /* Mask bits to zero which are setting */
-                      (~(PORT_PCR_IBE_MASK)))
+                      (~(PORT_PCR_PS_MASK | PORT_PCR_PE_MASK | PORT_PCR_ODE_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pull Select: Enables internal pulldown resistor. */
+                     | PORT_PCR_PS(PCR_PS_ps0)
+
+                     /* Pull Enable: Disables. */
+                     | PORT_PCR_PE(PCR_PE_pe0)
+
+                     /* Open Drain Enable: Disables. */
+                     | PORT_PCR_ODE(PCR_ODE_ode0)
 
                      /* Input Buffer Enable: Enables. */
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
@@ -94,7 +157,10 @@ void BOARD_InitDEBUG_UARTPins(void)
 
     PORT1->PCR[5] = ((PORT1->PCR[5] &
                       /* Mask bits to zero which are setting */
-                      (~(PORT_PCR_IBE_MASK)))
+                      (~(PORT_PCR_PS_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pull Select: Enables internal pulldown resistor. */
+                     | PORT_PCR_PS(PCR_PS_ps0)
 
                      /* Input Buffer Enable: Enables. */
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
@@ -103,6 +169,52 @@ void BOARD_InitDEBUG_UARTPins(void)
     PORT_SetPinMux(PORT1, 6U, kPORT_MuxAlt0);
 
     PORT1->PCR[6] = ((PORT1->PCR[6] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_PS_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pull Select: Enables internal pulldown resistor. */
+                     | PORT_PCR_PS(PCR_PS_ps0)
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_7 (pin 1) is configured as P1_7 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Panel_Power_PORT, BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN, kPORT_MuxAlt0);
+
+    PORT1->PCR[7] = ((PORT1->PCR[7] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_PE_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pull Enable: Disables. */
+                     | PORT_PCR_PE(PCR_PE_pe0)
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    PORT2->PCR[6] = ((PORT2->PCR[6] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_MUX_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pin Multiplex Control: PORT2_6 (pin 20) is configured as ADC1_A3. */
+                     | PORT_PCR_MUX(PORT2_PCR6_MUX_mux00)
+
+                     /* Input Buffer Enable: Disables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe0));
+
+    /* PORT3_1 (pin 45) is configured as P3_1 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PORT, BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN, kPORT_MuxAlt0);
+
+    PORT3->PCR[1] = ((PORT3->PCR[1] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT3_6 (pin 44) is configured as P3_6 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Panel_Data_PORT, BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN, kPORT_MuxAlt0);
+
+    PORT3->PCR[6] = ((PORT3->PCR[6] &
                       /* Mask bits to zero which are setting */
                       (~(PORT_PCR_IBE_MASK)))
 
@@ -129,6 +241,27 @@ void BOARD_InitDEBUG_UARTPins(void)
     };
     /* Initialize GPIO functionality on pin PIO1_6 (pin 64)  */
     GPIO_PinInit(GPIO1, 6U, &gpio1_pin64_config);
+
+    gpio_pin_config_t Panel_Power_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO1_7 (pin 1)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO, BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN, &Panel_Power_config);
+
+    gpio_pin_config_t Pancel_Clock_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO3_1 (pin 45)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO, BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN, &Pancel_Clock_config);
+
+    gpio_pin_config_t Panel_Data_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO3_6 (pin 44)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO, BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN, &Panel_Data_config);
 }
 
 /* clang-format off */

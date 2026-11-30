@@ -32,7 +32,58 @@ extern "C" {
  */
 void BOARD_InitBootPins(void);
 
-#define PCR_IBE_ibe1 0x01u /*!<@brief Input Buffer Enable: Enables */
+#define PCR_IBE_ibe0 0x00u         /*!<@brief Input Buffer Enable: Disables */
+#define PCR_IBE_ibe1 0x01u         /*!<@brief Input Buffer Enable: Enables */
+#define PCR_ODE_ode0 0x00u         /*!<@brief Open Drain Enable: Disables */
+#define PCR_ODE_ode1 0x01u         /*!<@brief Open Drain Enable: Enables */
+#define PCR_PE_pe0 0x00u           /*!<@brief Pull Enable: Disables */
+#define PCR_PS_ps0 0x00u           /*!<@brief Pull Select: Enables internal pulldown resistor */
+#define PORT2_PCR6_MUX_mux00 0x00u /*!<@brief Pin Multiplex Control: Alternative 0 (GPIO) */
+
+/*! @name PORT1_7 (number 1), Panel_Power
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO GPIO1               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO_PIN 7U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO_PIN_MASK (1U << 7U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN 7U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN_MASK (1U << 7U)      /*!<@brief PORT pin mask */
+                                                                      /* @} */
+
+/*! @name PORT3_1 (number 45), Pancel_Clock
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO GPIO3               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO_PIN 1U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_GPIO_PIN_MASK (1U << 1U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PORT PORT3               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN 1U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Pancel_Clock_PIN_MASK (1U << 1U)      /*!<@brief PORT pin mask */
+                                                                       /* @} */
+
+/*! @name PORT3_6 (number 44), Panel_Data
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO GPIO3               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO_PIN 6U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_GPIO_PIN_MASK (1U << 6U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PORT PORT3               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN 6U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
+                                                                     /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.

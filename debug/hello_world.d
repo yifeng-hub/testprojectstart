@@ -1,7 +1,9 @@
 debug/hello_world.o: source\hello_world.c source\mcux_config.h \
-  source\mcuxsdk_version.h device\fsl_device_registers.h \
-  device\MCXA175.h device\periph5\PERI_ADC.h device\MCXA175_COMMON.h \
-  CMSIS\core_cm33.h device\system_MCXA175.h device\MCXA175_features.h \
+  source\mcuxsdk_version.h board\app.h \
+  utilities\debug_console_lite\fsl_debug_console.h drivers\fsl_common.h \
+  device\fsl_device_registers.h device\MCXA175.h \
+  device\periph5\PERI_ADC.h device\MCXA175_COMMON.h CMSIS\core_cm33.h \
+  device\system_MCXA175.h device\MCXA175_features.h \
   device\periph5\PERI_AOI.h device\periph5\PERI_CAN.h \
   device\periph5\PERI_CDOG.h device\periph5\PERI_CMC.h \
   device\periph5\PERI_CRC.h device\periph5\PERI_CTIMER.h \
@@ -23,13 +25,12 @@ debug/hello_world.o: source\hello_world.c source\mcux_config.h \
   device\periph5\PERI_TRDC.h device\periph5\PERI_USB.h \
   device\periph5\PERI_UTICK.h device\periph5\PERI_VBAT.h \
   device\periph5\PERI_WAKETIMER.h device\periph5\PERI_WUU.h \
-  device\periph5\PERI_WWDT.h \
-  utilities\debug_console_lite\fsl_debug_console.h drivers\fsl_common.h \
-  drivers\fsl_common_arm.h drivers\fsl_clock.h drivers\fsl_reset.h \
-  board\board.h board\clock_config.h drivers\fsl_gpio.h board\app.h \
-  rtos\include\FreeRTOS.h rtos\config\FreeRTOSConfig.h \
-  rtos\config\FreeRTOSConfig_Gen.h rtos\include\projdefs.h \
-  rtos\include\portable.h rtos\include\deprecated_definitions.h \
+  device\periph5\PERI_WWDT.h drivers\fsl_common_arm.h \
+  drivers\fsl_clock.h drivers\fsl_reset.h rtos\include\FreeRTOS.h \
+  rtos\config\FreeRTOSConfig.h rtos\config\FreeRTOSConfig_Gen.h \
+  rtos\include\projdefs.h rtos\include\portable.h \
+  rtos\include\deprecated_definitions.h \
   rtos\portable\GCC\ARM_CM33_NTZ\non_secure\portmacro.h \
   rtos\portable\GCC\ARM_CM33_NTZ\non_secure\portmacrocommon.h \
-  rtos\include\mpu_wrappers.h rtos\include\task.h rtos\include\list.h
+  rtos\include\mpu_wrappers.h rtos\include\task.h rtos\include\list.h \
+  source\panel_task.h
