@@ -546,7 +546,7 @@ void BOARD_BootClockFROHF180M(void);
 #define BOARD_BOOTCLOCKPLL180M_FLEXIO0_CLOCK          0UL            /* Clock consumers of FLEXIO0_clock output : FLEXIO0 */
 #define BOARD_BOOTCLOCKPLL180M_FREQME_REFERENCE_CLOCK 12000000UL     /* Clock consumers of FREQME_reference_clock output : FREQME0 */
 #define BOARD_BOOTCLOCKPLL180M_FREQME_TARGET_CLOCK    12000000UL     /* Clock consumers of FREQME_target_clock output : FREQME0 */
-#define BOARD_BOOTCLOCKPLL180M_FRO_12M_DIV_CLOCK      12000000UL     /* Clock consumers of FRO_12M_DIV_clock output : N/A */
+#define BOARD_BOOTCLOCKPLL180M_FRO_12M_DIV_CLOCK      1500000UL      /* Clock consumers of FRO_12M_DIV_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL180M_FRO_12M_CLOCK          12000000UL     /* Clock consumers of FRO_12M_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL180M_FRO_HF_DIV_CLOCK       45000000UL     /* Clock consumers of FRO_HF_DIV_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL180M_FRO_HF_CLOCK           45000000UL     /* Clock consumers of FRO_HF_clock output : N/A */
@@ -555,7 +555,7 @@ void BOARD_BootClockFROHF180M(void);
 #define BOARD_BOOTCLOCKPLL180M_I3C_SLOW_CLOCK         0UL            /* Clock consumers of I3C_SLOW_clock output : I3C0 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C0_CLOCK           0UL            /* Clock consumers of LPI2C0_clock output : LPI2C0 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C1_CLOCK           1000000UL      /* Clock consumers of LPI2C1_clock output : LPI2C1 */
-#define BOARD_BOOTCLOCKPLL180M_LPI2C2_CLOCK           0UL            /* Clock consumers of LPI2C2_clock output : LPI2C2 */
+#define BOARD_BOOTCLOCKPLL180M_LPI2C2_CLOCK           100000UL       /* Clock consumers of LPI2C2_clock output : LPI2C2 */
 #define BOARD_BOOTCLOCKPLL180M_LPI2C3_CLOCK           0UL            /* Clock consumers of LPI2C3_clock output : LPI2C3 */
 #define BOARD_BOOTCLOCKPLL180M_LPSPI0_CLOCK           0UL            /* Clock consumers of LPSPI0_clock output : LPSPI0 */
 #define BOARD_BOOTCLOCKPLL180M_LPSPI1_CLOCK           0UL            /* Clock consumers of LPSPI1_clock output : LPSPI1 */

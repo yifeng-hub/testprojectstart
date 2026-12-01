@@ -18,6 +18,8 @@
 "debug\hello_world.o"
 "debug\panel_task.o"
 "debug\battery_gauge.o"
+"debug\imu.o"
+"debug\imu_task.o"
 "debug\port.o"
 "debug\croutine.o"
 "debug\event_groups.o"

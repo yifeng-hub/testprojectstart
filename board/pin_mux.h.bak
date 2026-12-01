@@ -85,6 +85,15 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
                                                                      /* @} */
 
+/*! @name PORT1_9 (number 3), LED_BLUE
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_LED_BLUE_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_LED_BLUE_PIN 9U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_LED_BLUE_PIN_MASK (1U << 9U)      /*!<@brief PORT pin mask */
+                                                                   /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

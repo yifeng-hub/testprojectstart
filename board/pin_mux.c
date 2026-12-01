@@ -28,7 +28,7 @@ pin_labels:
 - {pin_num: '3', pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, label: IMU_SCL, identifier: LED_BLUE;IMU_SCL}
 - {pin_num: '45', pin_signal: P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0, label: Pancel_Clock, identifier: PANCEL_CLOCK;Pancel_Clock}
 - {pin_num: '44', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1, label: Panel_Data, identifier: Panel_Data}
-- {pin_num: '2', pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA, label: IMU_SDA, identifier: IMUSDA}
+- {pin_num: '2', pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA, label: IMU_SDA, identifier: IMU_SDA}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -68,12 +68,13 @@ BOARD_InitDEBUG_UARTPins:
     identifier: Pancel_Clock, direction: OUTPUT}
   - {pin_num: '44', peripheral: GPIO3, signal: 'GPIO, 6', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1,
     direction: OUTPUT}
-  - {pin_num: '6', peripheral: LPI2C1, signal: SDA, pin_signal: P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10, open_drain: enable}
   - {pin_num: '20', peripheral: ADC1, signal: 'A, 3', pin_signal: P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14/SmartDMA_PIO30/ADC1_A3}
   - {pin_num: '7', peripheral: LPI2C1, signal: SCL, pin_signal: P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21/SmartDMA_PIO9/ADC1_A11, open_drain: enable}
+  - {pin_num: '6', peripheral: LPI2C1, signal: SDA, pin_signal: P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10}
   - {pin_num: '2', peripheral: LPI2C2, signal: SDA, pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA}
   - {pin_num: '3', peripheral: LPI2C2, signal: SCL, pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, identifier: IMU_SCL}
-  - {pin_num: '57', peripheral: GPIO1, signal: 'GPIO, 1', pin_signal: P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3, direction: OUTPUT}
+  - {pin_num: '57', peripheral: GPIO1, signal: 'GPIO, 1', pin_signal: P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3, direction: OUTPUT,
+    gpio_init_state: 'false'}
   - {pin_num: '58', peripheral: CAN0, signal: TX, pin_signal: P1_2/TRIG_OUT0/LPSPI0_SDI/LPI2C1_SDAS/CT1_MAT0/CT_INP0/FLEXIO0_D10/CAN0_TXD/ADC0_A18}
   - {pin_num: '59', peripheral: CAN0, signal: RX, pin_signal: P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/FLEXIO0_D11/CAN0_RXD/ADC0_A19/CMP0_IN1}
   - {pin_num: '4', peripheral: GPIO1, signal: 'GPIO, 10', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, identifier: CAN0_SET,
@@ -144,10 +145,7 @@ void BOARD_InitDEBUG_UARTPins(void)
 
     PORT1->PCR[12] = ((PORT1->PCR[12] &
                        /* Mask bits to zero which are setting */
-                       (~(PORT_PCR_ODE_MASK | PORT_PCR_IBE_MASK)))
-
-                      /* Open Drain Enable: Enables. */
-                      | PORT_PCR_ODE(PCR_ODE_ode1)
+                       (~(PORT_PCR_IBE_MASK)))
 
                       /* Input Buffer Enable: Enables. */
                       | PORT_PCR_IBE(PCR_IBE_ibe1));
@@ -244,7 +242,7 @@ void BOARD_InitDEBUG_UARTPins(void)
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
     /* PORT1_8 (pin 2) is configured as LPI2C2_SDA */
-    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_IMUSDA_PORT, BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN, kPORT_MuxAlt3);
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_IMU_SDA_PORT, BOARD_INITDEBUG_UARTPINS_IMU_SDA_PIN, kPORT_MuxAlt3);
 
     PORT1->PCR[8] = ((PORT1->PCR[8] &
                       /* Mask bits to zero which are setting */

@@ -10,7 +10,7 @@
       <TargetName>testproject debug</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
+      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -894,6 +894,16 @@
               <FileName>battery_gauge.c</FileName>
               <FileType>1</FileType>
               <FilePath>source/battery_gauge.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/imu.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/imu_task.c</FilePath>
             </File>
             <File>
               <FileName>mcuxsdk_version.h</FileName>
@@ -1927,6 +1937,16 @@
               <FileName>battery_gauge.c</FileName>
               <FileType>1</FileType>
               <FilePath>source/battery_gauge.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/imu.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>source/imu_task.c</FilePath>
             </File>
             <File>
               <FileName>mcuxsdk_version.h</FileName>

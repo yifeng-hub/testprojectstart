@@ -89,10 +89,10 @@ void BOARD_InitBootPins(void);
   @{ */
 
 /* Symbols to be used with PORT driver */
-#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PORT PORT1               /*!<@brief PORT peripheral base pointer */
-#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN 8U                   /*!<@brief PORT pin number */
-#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN_MASK (1U << 8U)      /*!<@brief PORT pin mask */
-                                                                 /* @} */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SDA_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SDA_PIN 8U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SDA_PIN_MASK (1U << 8U)      /*!<@brief PORT pin mask */
+                                                                  /* @} */
 
 /*! @name PORT1_9 (number 3), IMU_SCL
   @{ */

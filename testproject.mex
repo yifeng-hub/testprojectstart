@@ -42,7 +42,7 @@
                <pin_label pin_num="3" pin_signal="P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL" label="IMU_SCL" identifier="LED_BLUE;IMU_SCL"/>
                <pin_label pin_num="45" pin_signal="P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0" label="Pancel_Clock" identifier="PANCEL_CLOCK;Pancel_Clock"/>
                <pin_label pin_num="44" pin_signal="P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1" label="Panel_Data" identifier="Panel_Data"/>
-               <pin_label pin_num="2" pin_signal="P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA" label="IMU_SDA" identifier="IMUSDA"/>
+               <pin_label pin_num="2" pin_signal="P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA" label="IMU_SDA" identifier="IMU_SDA"/>
             </pin_labels>
             <external_user_signals>
                <properties/>
@@ -57,12 +57,12 @@
                   <enableClock>true</enableClock>
                </options>
                <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="LPI2C1" description="Peripheral LPI2C1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
+                  <dependency resourceType="Peripheral" resourceId="ADC1" description="Peripheral ADC1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="Peripheral" resourceId="ADC1" description="Peripheral ADC1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
+                  <dependency resourceType="Peripheral" resourceId="LPI2C1" description="Peripheral LPI2C1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
@@ -133,17 +133,13 @@
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="LPI2C1" signal="SDA" pin_num="6" pin_signal="P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10">
-                     <pin_features>
-                        <pin_feature name="open_drain" value="enable"/>
-                     </pin_features>
-                  </pin>
                   <pin peripheral="ADC1" signal="A, 3" pin_num="20" pin_signal="P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14/SmartDMA_PIO30/ADC1_A3"/>
                   <pin peripheral="LPI2C1" signal="SCL" pin_num="7" pin_signal="P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21/SmartDMA_PIO9/ADC1_A11">
                      <pin_features>
                         <pin_feature name="open_drain" value="enable"/>
                      </pin_features>
                   </pin>
+                  <pin peripheral="LPI2C1" signal="SDA" pin_num="6" pin_signal="P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10"/>
                   <pin peripheral="LPI2C2" signal="SDA" pin_num="2" pin_signal="P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA"/>
                   <pin peripheral="LPI2C2" signal="SCL" pin_num="3" pin_signal="P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL">
                      <pin_features>
@@ -153,6 +149,7 @@
                   <pin peripheral="GPIO1" signal="GPIO, 1" pin_num="57" pin_signal="P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="gpio_init_state" value="false"/>
                      </pin_features>
                   </pin>
                   <pin peripheral="CAN0" signal="TX" pin_num="58" pin_signal="P1_2/TRIG_OUT0/LPSPI0_SDI/LPI2C1_SDAS/CT1_MAT0/CT_INP0/FLEXIO0_D10/CAN0_TXD/ADC0_A18"/>
@@ -658,7 +655,6 @@
                   <setting id="LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="LPI2C2_CLKDIV_MRCC0_MRCC_LPI2C2_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
-                  <setting id="MRCC.FLEXCAN0_CLKDIV.scale" value="1" locked="true"/>
                   <setting id="MRCC.FLEXCAN0_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
                   <setting id="MRCC.LPI2C1_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
                   <setting id="MRCC.LPI2C2_CLKDIV.scale" value="15" locked="false"/>
@@ -755,6 +751,16 @@
                   <data type="Version" maxValue="2.6.9">2.2.0</data>
                </feature>
             </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.flexcan" description="工具链/IDE工程中未找到FLEXCAN Driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.flexcan" description="工具链/IDE工程不支持FLEXCAN Driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">2.16.0</data>
+               </feature>
+            </dependency>
             <dependency resourceType="Tool" resourceId="Clocks" description="外围设备工具需要 Clocks 工具，但它已被禁用。" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data>true</data>
@@ -786,6 +792,41 @@
                   <dependency resourceType="PeripheralUnifiedSignal" resourceId="LPI2C1.lpi2c_sda" description="Signal serial data is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
                      <feature name="routed" evaluation="">
                         <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="LPI2C2_clock" description="LPI2C2_clock is inactive." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="LPI2C2.lpi2c_scl" description="Signal serial clock is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="LPI2C2.lpi2c_sda" description="Signal serial data is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="CAN0.can_rxd" description="Signal RX is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="CAN0.can_txd" description="Signal TX is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="FLEXCAN0_clock" description="FLEXCAN0_clock is inactive." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="FLEXCAN0_clock" description="FLEXCAN0_clock is inactive." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
                      </feature>
                   </dependency>
                </dependencies>
@@ -878,6 +919,214 @@
                            <setting name="blocking_buffer" value="false"/>
                            <setting name="enable_custom_buffer" value="false"/>
                            <setting name="dataSize" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="LPI2C2" uuid="278e1c35-ab0f-4422-acba-af7042a23304" type="lpi2c" type_id="lpi2c_2.2.0" mode="master" peripheral="LPI2C2" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="main">
+                        <setting name="clockSource" value="Lpi2cClock"/>
+                        <setting name="clockSourceFreq" value="ClocksTool_DefaultInit"/>
+                     </config_set>
+                     <config_set name="interrupt_vector"/>
+                     <config_set name="master" quick_selection="qs_master_transfer">
+                        <setting name="mode" value="transfer"/>
+                        <struct name="config">
+                           <setting name="enableMaster" value="true"/>
+                           <setting name="enableDoze" value="true"/>
+                           <setting name="debugEnable" value="false"/>
+                           <setting name="ignoreAck" value="false"/>
+                           <setting name="pinConfig" value="kLPI2C_2PinOpenDrain"/>
+                           <setting name="baudRate_Hz" value="100000"/>
+                           <setting name="busIdleTimeout_ns" value="0"/>
+                           <setting name="pinLowTimeout_ns" value="0"/>
+                           <setting name="sdaGlitchFilterWidth_ns" value="0"/>
+                           <setting name="sclGlitchFilterWidth_ns" value="0"/>
+                           <struct name="hostRequest">
+                              <setting name="enable" value="false"/>
+                              <setting name="source" value="kLPI2C_HostRequestExternalPin"/>
+                              <setting name="polarity" value="kLPI2C_HostRequestPinActiveHigh"/>
+                           </struct>
+                           <set name="edmaRequestSources">
+                              <selected/>
+                           </set>
+                        </struct>
+                        <struct name="transfer">
+                           <setting name="blocking" value="false"/>
+                           <setting name="enable_custom_handle" value="false"/>
+                           <struct name="callback">
+                              <setting name="name" value=""/>
+                              <setting name="userData" value=""/>
+                           </struct>
+                           <set name="flags">
+                              <selected/>
+                           </set>
+                           <setting name="slaveAddress" value="0"/>
+                           <setting name="direction" value="kLPI2C_Write"/>
+                           <setting name="subaddress" value="0"/>
+                           <setting name="subaddressSize" value="1"/>
+                           <setting name="blocking_buffer" value="false"/>
+                           <setting name="enable_custom_buffer" value="false"/>
+                           <setting name="dataSize" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="CAN0" uuid="bf8ef51a-75ea-47ed-9adb-e69702bd611e" type="flexcan" type_id="flexcan_2.16.0" mode="interrupts" peripheral="CAN0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="interruptsCfg">
+                        <setting name="messageBufferIrqs" value="0"/>
+                        <set name="interruptsEnable">
+                           <selected/>
+                        </set>
+                        <setting name="enable_irq" value="false"/>
+                        <struct name="interrupt_shared">
+                           <setting name="IRQn" value="CAN0_IRQn"/>
+                           <setting name="enable_interrrupt" value="enabled"/>
+                           <setting name="enable_priority" value="false"/>
+                           <setting name="priority" value="0"/>
+                           <setting name="enable_custom_name" value="false"/>
+                        </struct>
+                     </config_set>
+                     <config_set name="fsl_flexcan">
+                        <struct name="can_config">
+                           <setting name="clockSource" value="kFLEXCAN_ClkSrcOsc"/>
+                           <setting name="clockSourceFreq" value="ClocksTool_DefaultInit"/>
+                           <setting name="wakeupSrc" value="kFLEXCAN_WakeupSrcUnfiltered"/>
+                           <setting name="flexibleDataRate" value="true"/>
+                           <setting name="baudRate" value="1000000"/>
+                           <setting name="baudRateFD" value="5000000"/>
+                           <setting name="enableBRS" value="true"/>
+                           <setting name="dataSize" value="kFLEXCAN_64BperMB"/>
+                           <setting name="maxMbNum" value="7"/>
+                           <setting name="enableLoopBack" value="false"/>
+                           <setting name="enableTimerSync" value="true"/>
+                           <setting name="enableSelfWakeup" value="false"/>
+                           <setting name="enableIndividMask" value="false"/>
+                           <setting name="disableSelfReception" value="true"/>
+                           <setting name="enableListenOnlyMode" value="false"/>
+                           <setting name="enableSupervisorMode" value="false"/>
+                           <setting name="enableDoze" value="false"/>
+                           <setting name="enableTransceiverDelayMeasure" value="true"/>
+                           <setting name="enableRemoteRequestFrameStored" value="true"/>
+                           <setting name="payloadEndianness" value="kFLEXCAN_bigEndian"/>
+                           <setting name="enableThreeSamplingMode" value="false"/>
+                           <setting name="disableBusOffAutoRecovery" value="false"/>
+                           <setting name="txArbitrationStartDelay" value="0"/>
+                           <setting name="enableEntireArbitrationCompare" value="false"/>
+                           <setting name="improvedTimingCalculationEnable" value="true"/>
+                           <struct name="timingConfig">
+                              <setting name="phaseSeg1" value="4"/>
+                              <setting name="phaseSeg2" value="3"/>
+                              <setting name="rJumpwidth" value="2"/>
+                              <struct name="bitTime"/>
+                              <setting name="fphaseSeg1" value="4"/>
+                              <setting name="fphaseSeg2" value="4"/>
+                              <setting name="frJumpwidth" value="2"/>
+                              <struct name="fbitTime"/>
+                           </struct>
+                        </struct>
+                        <setting name="enableRxFifoDMA" value="false"/>
+                        <setting name="enableRxFIFO" value="false"/>
+                        <struct name="rxFIFO">
+                           <setting name="idFilterTable" value=""/>
+                           <setting name="idFilterNum" value="num0"/>
+                           <setting name="idFilterType" value="kFLEXCAN_RxFifoFilterTypeA"/>
+                           <setting name="priority" value="kFLEXCAN_RxFifoPrioLow"/>
+                        </struct>
+                        <setting name="enableEnhancedRxFIFO" value="false"/>
+                        <struct name="enhancedRxFIFO">
+                           <setting name="idFilterTable" value=""/>
+                           <setting name="idFilterPairNum" value="2"/>
+                           <setting name="extendIdFilterNum" value="0"/>
+                           <setting name="fifoWatermarkSelection" value="1"/>
+                           <setting name="dmaPerReadLength" value="kFLEXCAN_1WordPerRead"/>
+                           <setting name="priority" value="kFLEXCAN_RxFifoPrioLow"/>
+                        </struct>
+                        <array name="channels">
+                           <struct name="0">
+                              <setting name="mbID" value="0"/>
+                              <setting name="mbType" value="mbRx"/>
+                              <struct name="rxMb">
+                                 <setting name="id" value="0"/>
+                                 <setting name="format" value="kFLEXCAN_FrameFormatStandard"/>
+                                 <setting name="type" value="kFLEXCAN_FrameTypeData"/>
+                              </struct>
+                           </struct>
+                           <struct name="1">
+                              <setting name="mbID" value="1"/>
+                              <setting name="mbType" value="mbTx"/>
+                              <struct name="rxMb">
+                                 <setting name="id" value="0"/>
+                                 <setting name="format" value="kFLEXCAN_FrameFormatStandard"/>
+                                 <setting name="type" value="kFLEXCAN_FrameTypeData"/>
+                              </struct>
+                           </struct>
+                        </array>
+                        <setting name="enablePNConfig" value="false"/>
+                        <struct name="pn_config">
+                           <setting name="enableTimeout" value="false"/>
+                           <setting name="inputTimeoutValue" value="0"/>
+                           <setting name="enableMatch" value="false"/>
+                           <setting name="matchSrc" value="kFLEXCAN_PNMatSrcID"/>
+                           <setting name="matchNum" value="1"/>
+                           <setting name="idMatchMode" value="kFLEXCAN_PNMatModeEqual"/>
+                           <setting name="dataMatchMode" value="kFLEXCAN_PNMatModeEqual"/>
+                           <setting name="idFilterIDE" value="kFLEXCAN_FrameFormatStandard"/>
+                           <setting name="idFilterRTR" value="kFLEXCAN_DataFrameType"/>
+                           <setting name="idLowerValue" value="0"/>
+                           <setting name="idUpperValue" value="0"/>
+                           <setting name="lengthLower" value="0"/>
+                           <setting name="lengthUpper" value="0"/>
+                           <array name="payloadLower">
+                              <struct name="0">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="2">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="3">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="4">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="5">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="6">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="7">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                           </array>
+                           <array name="payloadUpper">
+                              <struct name="0">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="2">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="3">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="4">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="5">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="6">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                              <struct name="7">
+                                 <setting name="byte" value="0"/>
+                              </struct>
+                           </array>
                         </struct>
                      </config_set>
                   </instance>
