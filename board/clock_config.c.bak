@@ -1221,6 +1221,7 @@ settings:
 - {id: FROHFDIV_SYSCON_FROHFDIV_HALT, value: RUN}
 - {id: FROLFDIV_SYSCON_FROLFDIV_HALT, value: RUN}
 - {id: LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT, value: 'ON'}
+- {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.TRACE_CLKDIV.scale, value: '2', locked: true}
 - {id: PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT, value: RUN}
@@ -1265,7 +1266,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_AttachClk(kPll1Clk_to_MAIN_CLK);/* !< Switch MAIN_CLK to kPll1Clk */
             break;
         case kClockModule_ADCClk:
-            CLOCK_AttachClk(kNONE_to_ADC);                 /* !< Switch ADC to  */
+            CLOCK_AttachClk(kCLK_1M_to_ADC);               /* !< Switch ADC to CLK_1M */
+            CLOCK_HaltClockDiv(kCLOCK_DivADC);             /* !< Halt undefined divider  */
             break;
         case kClockModule_CLKOUT:
             CLOCK_AttachClk(kNONE_to_CLKOUT);              /* !< Switch CLKOUT to  */

@@ -23,11 +23,12 @@ external_user_signals: {}
 pin_labels:
 - {pin_num: '1', pin_signal: P1_7/WUU0_IN9/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15/SmartDMA_PIO3/ADC0_A23, label: Panel_Power, identifier: SW2;P;Panel_Power}
 - {pin_num: '53', pin_signal: P0_6/ISPMODE_N/LPI2C0_HREQ/LPSPI0_PCS1/CT_INP2/FLEXIO0_D6/SmartDMA_PIO2/CMP1_OUT/CLKOUT/ADC0_A15, label: SW3, identifier: SW3}
-- {pin_num: '4', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, label: LED_RED, identifier: LED_RED}
+- {pin_num: '4', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, label: CAN0_SET, identifier: LED_RED;CAN0_SET}
 - {pin_num: '34', pin_signal: P3_27/WUU0_IN30/TRIG_OUT7/LPI2C3_SCL/LPUART4_TXD/CT_INP13/CT3_MAT1/FLEXIO0_D27/PWM1_A3/SmartDMA_PIO27, label: LED_GREEN, identifier: LED_GREEN}
-- {pin_num: '3', pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, label: LED_BLUE, identifier: LED_BLUE}
+- {pin_num: '3', pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, label: IMU_SCL, identifier: LED_BLUE;IMU_SCL}
 - {pin_num: '45', pin_signal: P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0, label: Pancel_Clock, identifier: PANCEL_CLOCK;Pancel_Clock}
 - {pin_num: '44', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1, label: Panel_Data, identifier: Panel_Data}
+- {pin_num: '2', pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA, label: IMU_SDA, identifier: IMUSDA}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -70,6 +71,13 @@ BOARD_InitDEBUG_UARTPins:
   - {pin_num: '6', peripheral: LPI2C1, signal: SDA, pin_signal: P1_12/WUU0_IN12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20/SmartDMA_PIO8/ADC1_A10, open_drain: enable}
   - {pin_num: '20', peripheral: ADC1, signal: 'A, 3', pin_signal: P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14/SmartDMA_PIO30/ADC1_A3}
   - {pin_num: '7', peripheral: LPI2C1, signal: SCL, pin_signal: P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21/SmartDMA_PIO9/ADC1_A11, open_drain: enable}
+  - {pin_num: '2', peripheral: LPI2C2, signal: SDA, pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA}
+  - {pin_num: '3', peripheral: LPI2C2, signal: SCL, pin_signal: P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL, identifier: IMU_SCL}
+  - {pin_num: '57', peripheral: GPIO1, signal: 'GPIO, 1', pin_signal: P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3, direction: OUTPUT}
+  - {pin_num: '58', peripheral: CAN0, signal: TX, pin_signal: P1_2/TRIG_OUT0/LPSPI0_SDI/LPI2C1_SDAS/CT1_MAT0/CT_INP0/FLEXIO0_D10/CAN0_TXD/ADC0_A18}
+  - {pin_num: '59', peripheral: CAN0, signal: RX, pin_signal: P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/FLEXIO0_D11/CAN0_RXD/ADC0_A19/CMP0_IN1}
+  - {pin_num: '4', peripheral: GPIO1, signal: 'GPIO, 10', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, identifier: CAN0_SET,
+    direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -92,12 +100,16 @@ void BOARD_InitDEBUG_UARTPins(void)
     CLOCK_EnableClock(kCLOCK_GateGPIO1);
     /* GPIO3: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GateGPIO3);
-    /* LPI2C1 peripheral is released from reset */
-    RESET_ReleasePeripheralReset(kLPI2C1_RST_SHIFT_RSTn);
-    /* PORT1 peripheral is released from reset */
-    RESET_ReleasePeripheralReset(kPORT1_RST_SHIFT_RSTn);
     /* GPIO1 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kGPIO1_RST_SHIFT_RSTn);
+    /* PORT1 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kPORT1_RST_SHIFT_RSTn);
+    /* LPI2C1 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kLPI2C1_RST_SHIFT_RSTn);
+    /* FLEXCAN0 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kFLEXCAN0_RST_SHIFT_RSTn);
+    /* LPI2C2 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kLPI2C2_RST_SHIFT_RSTn);
     /* ADC1 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kADC1_RST_SHIFT_RSTn);
     /* PORT2 peripheral is released from reset */
@@ -106,6 +118,26 @@ void BOARD_InitDEBUG_UARTPins(void)
     RESET_ReleasePeripheralReset(kGPIO3_RST_SHIFT_RSTn);
     /* PORT3 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kPORT3_RST_SHIFT_RSTn);
+
+    /* PORT1_1 (pin 57) is configured as P1_1 */
+    PORT_SetPinMux(PORT1, 1U, kPORT_MuxAlt0);
+
+    PORT1->PCR[1] = ((PORT1->PCR[1] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_10 (pin 4) is configured as P1_10 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_CAN0_SET_PORT, BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN, kPORT_MuxAlt0);
+
+    PORT1->PCR[10] = ((PORT1->PCR[10] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_IBE_MASK)))
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
     /* PORT1_12 (pin 6) is configured as LPI2C1_SDA */
     PORT_SetPinMux(PORT1, 12U, kPORT_MuxAlt2);
@@ -132,6 +164,26 @@ void BOARD_InitDEBUG_UARTPins(void)
 
                       /* Input Buffer Enable: Enables. */
                       | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_2 (pin 58) is configured as CAN0_TXD */
+    PORT_SetPinMux(PORT1, 2U, kPORT_MuxAlt11);
+
+    PORT1->PCR[2] = ((PORT1->PCR[2] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_3 (pin 59) is configured as CAN0_RXD */
+    PORT_SetPinMux(PORT1, 3U, kPORT_MuxAlt11);
+
+    PORT1->PCR[3] = ((PORT1->PCR[3] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
 
     /* PORT1_4 (pin 62) is configured as P1_4 */
     PORT_SetPinMux(PORT1, 4U, kPORT_MuxAlt0);
@@ -191,6 +243,26 @@ void BOARD_InitDEBUG_UARTPins(void)
                      /* Input Buffer Enable: Enables. */
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
+    /* PORT1_8 (pin 2) is configured as LPI2C2_SDA */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_IMUSDA_PORT, BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN, kPORT_MuxAlt3);
+
+    PORT1->PCR[8] = ((PORT1->PCR[8] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_9 (pin 3) is configured as LPI2C2_SCL */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_IMU_SCL_PORT, BOARD_INITDEBUG_UARTPINS_IMU_SCL_PIN, kPORT_MuxAlt3);
+
+    PORT1->PCR[9] = ((PORT1->PCR[9] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
     PORT2->PCR[6] = ((PORT2->PCR[6] &
                       /* Mask bits to zero which are setting */
                       (~(PORT_PCR_MUX_MASK | PORT_PCR_IBE_MASK)))
@@ -221,6 +293,13 @@ void BOARD_InitDEBUG_UARTPins(void)
                      /* Input Buffer Enable: Enables. */
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
+    gpio_pin_config_t gpio1_pin57_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO1_1 (pin 57)  */
+    GPIO_PinInit(GPIO1, 1U, &gpio1_pin57_config);
+
     gpio_pin_config_t gpio1_pin62_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U
@@ -248,6 +327,13 @@ void BOARD_InitDEBUG_UARTPins(void)
     };
     /* Initialize GPIO functionality on pin PIO1_7 (pin 1)  */
     GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Panel_Power_GPIO, BOARD_INITDEBUG_UARTPINS_Panel_Power_PIN, &Panel_Power_config);
+
+    gpio_pin_config_t CAN0_SET_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO1_10 (pin 4)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_CAN0_SET_GPIO, BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN, &CAN0_SET_config);
 
     gpio_pin_config_t Pancel_Clock_config = {
         .pinDirection = kGPIO_DigitalOutput,

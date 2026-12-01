@@ -37,11 +37,12 @@
             <pin_labels>
                <pin_label pin_num="1" pin_signal="P1_7/WUU0_IN9/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15/SmartDMA_PIO3/ADC0_A23" label="Panel_Power" identifier="SW2;P;Panel_Power"/>
                <pin_label pin_num="53" pin_signal="P0_6/ISPMODE_N/LPI2C0_HREQ/LPSPI0_PCS1/CT_INP2/FLEXIO0_D6/SmartDMA_PIO2/CMP1_OUT/CLKOUT/ADC0_A15" label="SW3" identifier="SW3"/>
-               <pin_label pin_num="4" pin_signal="P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8" label="LED_RED" identifier="LED_RED"/>
+               <pin_label pin_num="4" pin_signal="P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8" label="CAN0_SET" identifier="LED_RED;CAN0_SET"/>
                <pin_label pin_num="34" pin_signal="P3_27/WUU0_IN30/TRIG_OUT7/LPI2C3_SCL/LPUART4_TXD/CT_INP13/CT3_MAT1/FLEXIO0_D27/PWM1_A3/SmartDMA_PIO27" label="LED_GREEN" identifier="LED_GREEN"/>
-               <pin_label pin_num="3" pin_signal="P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL" label="LED_BLUE" identifier="LED_BLUE"/>
+               <pin_label pin_num="3" pin_signal="P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL" label="IMU_SCL" identifier="LED_BLUE;IMU_SCL"/>
                <pin_label pin_num="45" pin_signal="P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0" label="Pancel_Clock" identifier="PANCEL_CLOCK;Pancel_Clock"/>
                <pin_label pin_num="44" pin_signal="P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1" label="Panel_Data" identifier="Panel_Data"/>
+               <pin_label pin_num="2" pin_signal="P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA" label="IMU_SDA" identifier="IMUSDA"/>
             </pin_labels>
             <external_user_signals>
                <properties/>
@@ -62,6 +63,16 @@
                      </feature>
                   </dependency>
                   <dependency resourceType="Peripheral" resourceId="ADC1" description="Peripheral ADC1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPI2C2" description="Peripheral LPI2C2 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="CAN0" description="Peripheral CAN0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
@@ -131,6 +142,25 @@
                   <pin peripheral="LPI2C1" signal="SCL" pin_num="7" pin_signal="P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21/SmartDMA_PIO9/ADC1_A11">
                      <pin_features>
                         <pin_feature name="open_drain" value="enable"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPI2C2" signal="SDA" pin_num="2" pin_signal="P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA"/>
+                  <pin peripheral="LPI2C2" signal="SCL" pin_num="3" pin_signal="P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17/SmartDMA_PIO5/I3C0_SCL">
+                     <pin_features>
+                        <pin_feature name="identifier" value="IMU_SCL"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO1" signal="GPIO, 1" pin_num="57" pin_signal="P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="CAN0" signal="TX" pin_num="58" pin_signal="P1_2/TRIG_OUT0/LPSPI0_SDI/LPI2C1_SDAS/CT1_MAT0/CT_INP0/FLEXIO0_D10/CAN0_TXD/ADC0_A18"/>
+                  <pin peripheral="CAN0" signal="RX" pin_num="59" pin_signal="P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/FLEXIO0_D11/CAN0_RXD/ADC0_A19/CMP0_IN1"/>
+                  <pin peripheral="GPIO1" signal="GPIO, 10" pin_num="4" pin_signal="P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8">
+                     <pin_features>
+                        <pin_feature name="identifier" value="CAN0_SET"/>
+                        <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -600,13 +630,15 @@
                   <clock_output id="CLK_1M_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
                   <clock_output id="CLK_45M_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="CPU_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN0_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="FREQME_reference_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
                   <clock_output id="FREQME_target_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FRO_12M_DIV_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO_12M_DIV_clock.outFreq" value="1.5 MHz" locked="false" accuracy=""/>
                   <clock_output id="FRO_12M_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
                   <clock_output id="FRO_HF_DIV_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="FRO_HF_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="LPI2C1_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPI2C2_clock.outFreq" value="100 kHz" locked="true" accuracy="0.001"/>
                   <clock_output id="MAIN_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
                   <clock_output id="PLL1_DIV_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="PLL1_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
@@ -620,11 +652,17 @@
                   <setting id="PLL_MODE" value="Normal" locked="false"/>
                   <setting id="SCGMode" value="PLL1" locked="false"/>
                   <setting id="VDD_CORE" value="voltage_1v2" locked="false"/>
+                  <setting id="FLEXCAN0_CLKDIV_MRCC0_MRCC_FLEXCAN0_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="FROHFDIV_SYSCON_FROHFDIV_HALT" value="RUN" locked="false"/>
                   <setting id="FROLFDIV_SYSCON_FROLFDIV_HALT" value="RUN" locked="false"/>
                   <setting id="LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="LPI2C2_CLKDIV_MRCC0_MRCC_LPI2C2_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
+                  <setting id="MRCC.FLEXCAN0_CLKDIV.scale" value="1" locked="true"/>
+                  <setting id="MRCC.FLEXCAN0_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
                   <setting id="MRCC.LPI2C1_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
+                  <setting id="MRCC.LPI2C2_CLKDIV.scale" value="15" locked="false"/>
+                  <setting id="MRCC.LPI2C2_CLKSEL.sel" value="SYSCON.FRO_12M_DIV_clock" locked="false"/>
                   <setting id="MRCC.TRACE_CLKDIV.scale" value="2" locked="true"/>
                   <setting id="PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT" value="RUN" locked="false"/>
                   <setting id="SCG.FREQ_SEL.scale" value="4" locked="true"/>
@@ -632,6 +670,7 @@
                   <setting id="SCG.NDIV.scale" value="1" locked="true"/>
                   <setting id="SCG.PLL1_CLKSEL.sel" value="SCG.FRO_12M_clock" locked="false"/>
                   <setting id="SCG.SCGSCS_CLKSEL.sel" value="SCG.PLL1_clock" locked="false"/>
+                  <setting id="SYSCON.FROLFDIV.scale" value="8" locked="false"/>
                   <setting id="SYSCON.PLL1CLKDIV.scale" value="4" locked="true"/>
                </clock_settings>
                <called_from_default_init>true</called_from_default_init>

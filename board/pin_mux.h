@@ -85,6 +85,39 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
                                                                      /* @} */
 
+/*! @name PORT1_8 (number 2), IMU_SDA
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN 8U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_IMUSDA_PIN_MASK (1U << 8U)      /*!<@brief PORT pin mask */
+                                                                 /* @} */
+
+/*! @name PORT1_9 (number 3), IMU_SCL
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SCL_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SCL_PIN 9U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SCL_PIN_MASK (1U << 9U)      /*!<@brief PORT pin mask */
+                                                                  /* @} */
+
+/*! @name PORT1_10 (number 4), CAN0_SET
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_GPIO GPIO1                /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_INIT_GPIO_VALUE 0U        /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_GPIO_PIN 10U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_GPIO_PIN_MASK (1U << 10U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_PORT PORT1                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN 10U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN_MASK (1U << 10U)      /*!<@brief PORT pin mask */
+                                                                    /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

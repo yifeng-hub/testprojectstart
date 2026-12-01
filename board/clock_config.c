@@ -1199,13 +1199,15 @@ outputs:
 - {id: CLK_1M_clock.outFreq, value: 1 MHz}
 - {id: CLK_45M_clock.outFreq, value: 45 MHz}
 - {id: CPU_clock.outFreq, value: 180 MHz}
+- {id: FLEXCAN0_clock.outFreq, value: 45 MHz}
 - {id: FREQME_reference_clock.outFreq, value: 12 MHz}
 - {id: FREQME_target_clock.outFreq, value: 12 MHz}
-- {id: FRO_12M_DIV_clock.outFreq, value: 12 MHz}
+- {id: FRO_12M_DIV_clock.outFreq, value: 1.5 MHz}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_DIV_clock.outFreq, value: 45 MHz}
 - {id: FRO_HF_clock.outFreq, value: 45 MHz}
 - {id: LPI2C1_clock.outFreq, value: 1 MHz}
+- {id: LPI2C2_clock.outFreq, value: 100 kHz, locked: true, accuracy: '0.001'}
 - {id: MAIN_clock.outFreq, value: 180 MHz}
 - {id: PLL1_DIV_clock.outFreq, value: 45 MHz}
 - {id: PLL1_clock.outFreq, value: 180 MHz}
@@ -1218,11 +1220,17 @@ settings:
 - {id: PLL_MODE, value: Normal}
 - {id: SCGMode, value: PLL1}
 - {id: VDD_CORE, value: voltage_1v2}
+- {id: FLEXCAN0_CLKDIV_MRCC0_MRCC_FLEXCAN0_CLKDIV_HALT, value: 'ON'}
 - {id: FROHFDIV_SYSCON_FROHFDIV_HALT, value: RUN}
 - {id: FROLFDIV_SYSCON_FROLFDIV_HALT, value: RUN}
 - {id: LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT, value: 'ON'}
+- {id: LPI2C2_CLKDIV_MRCC0_MRCC_LPI2C2_CLKDIV_HALT, value: 'ON'}
 - {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
+- {id: MRCC.FLEXCAN0_CLKDIV.scale, value: '1', locked: true}
+- {id: MRCC.FLEXCAN0_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
+- {id: MRCC.LPI2C2_CLKDIV.scale, value: '15'}
+- {id: MRCC.LPI2C2_CLKSEL.sel, value: SYSCON.FRO_12M_DIV_clock}
 - {id: MRCC.TRACE_CLKDIV.scale, value: '2', locked: true}
 - {id: PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT, value: RUN}
 - {id: SCG.FREQ_SEL.scale, value: '4', locked: true}
@@ -1230,6 +1238,7 @@ settings:
 - {id: SCG.NDIV.scale, value: '1', locked: true}
 - {id: SCG.PLL1_CLKSEL.sel, value: SCG.FRO_12M_clock}
 - {id: SCG.SCGSCS_CLKSEL.sel, value: SCG.PLL1_clock}
+- {id: SYSCON.FROLFDIV.scale, value: '8'}
 - {id: SYSCON.PLL1CLKDIV.scale, value: '4', locked: true}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
@@ -1253,7 +1262,7 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_SetupFROHFClocking(45000000U); /*!< Enable FRO HF 45000000Hz output */
             break;
         case kClockModule_SIRC:
-            CLOCK_SetClockDiv(kCLOCK_DivFRO_LF, 1U);       /* !< Set SYSCON.FROLFDIV divider to value 1 */
+            CLOCK_SetClockDiv(kCLOCK_DivFRO_LF, 8U);       /* !< Set SYSCON.FROLFDIV divider to value 8 */
             CLOCK_SetupFRO12MClocking();                /*!< Setup FRO12M clock */
             break;
         case kClockModule_PLL:
@@ -1297,7 +1306,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_AttachClk(kNONE_to_DAC0);                /* !< Switch DAC0 to  */
             break;
         case kClockModule_FLEXCAN0Clk:
-            CLOCK_AttachClk(kNONE_to_FLEXCAN0);            /* !< Switch FLEXCAN0 to  */
+            CLOCK_AttachClk(kFRO_HF_DIV_to_FLEXCAN0);      /* !< Switch FLEXCAN0 to FRO_HF_DIV */
+            CLOCK_SetClockDiv(kCLOCK_DivFLEXCAN0, 1U);     /* !< Set MRCC.FLEXCAN0_CLKDIV divider to value 1 */
             break;
         case kClockModule_FLEXIO0Clk:
             CLOCK_AttachClk(kNONE_to_FLEXIO0);             /* !< Switch FLEXIO0 to  */
@@ -1313,7 +1323,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_SetClockDiv(kCLOCK_DivLPI2C1, 1U);       /* !< Set MRCC.LPI2C1_CLKDIV divider to value 1 */
             break;
         case kClockModule_LPI2C2Clk:
-            CLOCK_AttachClk(kNONE_to_LPI2C2);              /* !< Switch LPI2C2 to  */
+            CLOCK_AttachClk(kFRO_LF_DIV_to_LPI2C2);        /* !< Switch LPI2C2 to FRO_LF_DIV */
+            CLOCK_SetClockDiv(kCLOCK_DivLPI2C2, 15U);      /* !< Set MRCC.LPI2C2_CLKDIV divider to value 15 */
             break;
         case kClockModule_LPI2C3Clk:
             CLOCK_AttachClk(kNONE_to_LPI2C3);              /* !< Switch LPI2C3 to  */
