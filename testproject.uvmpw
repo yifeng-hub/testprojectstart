@@ -1,18 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <ProjectWorkspace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_mpw.xsd">
-    
-  <SchemaVersion>2.1</SchemaVersion>
-    
+
+  <SchemaVersion>1.0</SchemaVersion>
+
   <Header>### uVision Project, (C) Keil Software</Header>
-    
-  <WorkspaceName>WorkSpace</WorkspaceName>
-    
+
+  <WorkspaceName>D:\workspace\company\testprojectstart\testproject.uvmpw</WorkspaceName>
+
   <project>
-        
-    <PathAndName>testproject.uvprojx</PathAndName>
-        
+    <PathAndName>.\testproject.uvprojx</PathAndName>
     <NodeIsActive>1</NodeIsActive>
-      
+    <NodeIsExpanded>1</NodeIsExpanded>
   </project>
-  
+
 </ProjectWorkspace>

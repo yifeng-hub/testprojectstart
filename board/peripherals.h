@@ -19,6 +19,7 @@
 #include "fsl_common.h"
 #include "fsl_clock.h"
 #include "fsl_lpi2c.h"
+#include "fsl_flexcan.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -37,6 +38,19 @@ extern "C" {
 #define LPI2C1_MASTER_BUFFER_SIZE 1
 /* Definition of follower address */
 #define LPI2C1_MASTER_SLAVE_ADDRESS 0
+/* BOARD_InitPeripherals defines for LPI2C2 */
+/* Definition of peripheral ID */
+#define LPI2C2_PERIPHERAL LPI2C2
+/* Definition of clock source */
+#define LPI2C2_CLOCK_FREQ 100000UL
+/* Transfer buffer size */
+#define LPI2C2_MASTER_BUFFER_SIZE 1
+/* Definition of follower address */
+#define LPI2C2_MASTER_SLAVE_ADDRESS 0
+/* Definition of peripheral ID */
+#define CAN0_PERIPHERAL CAN0
+/* Definition of the clock source frequency */
+#define CAN0_CLOCK_SOURCE 45000000UL
 
 /***********************************************************************************************************************
  * Global variables
@@ -45,6 +59,14 @@ extern const lpi2c_master_config_t LPI2C1_masterConfig;
 extern lpi2c_master_transfer_t LPI2C1_masterTransfer;
 extern uint8_t LPI2C1_masterBuffer[LPI2C1_MASTER_BUFFER_SIZE];
 extern lpi2c_master_handle_t LPI2C1_masterHandle;
+extern const lpi2c_master_config_t LPI2C2_masterConfig;
+extern lpi2c_master_transfer_t LPI2C2_masterTransfer;
+extern uint8_t LPI2C2_masterBuffer[LPI2C2_MASTER_BUFFER_SIZE];
+extern lpi2c_master_handle_t LPI2C2_masterHandle;
+extern flexcan_config_t CAN0_config;
+extern flexcan_timing_config_t CAN0_timing_config;
+/* Message buffer 0 configuration structure */
+extern const flexcan_rx_mb_config_t CAN0_rx_mb_config_0;
 
 /***********************************************************************************************************************
  * Initialization functions

@@ -15,6 +15,7 @@
 "debug\fsl_reset.o"
 "debug\fsl_spc.o"
 "debug\fsl_lpi2c.o"
+"debug\fsl_flexcan.o"
 "debug\hello_world.o"
 "debug\panel_task.o"
 "debug\battery_gauge.o"

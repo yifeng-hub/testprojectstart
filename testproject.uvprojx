@@ -875,6 +875,11 @@
               <FileType>1</FileType>
               <FilePath>.\drivers\fsl_lpi2c.c</FilePath>
             </File>
+            <File>
+              <FileName>fsl_flexcan.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\drivers\fsl_flexcan.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1917,6 +1922,11 @@
               <FileName>fsl_lpi2c.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\drivers\fsl_lpi2c.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_flexcan.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\drivers\fsl_flexcan.c</FilePath>
             </File>
           </Files>
         </Group>

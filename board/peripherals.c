@@ -171,12 +171,297 @@ static void LPI2C1_init(void) {
 }
 
 /***********************************************************************************************************************
+ * LPI2C2 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'LPI2C2'
+- type: 'lpi2c'
+- mode: 'master'
+- custom_name_enabled: 'false'
+- type_id: 'lpi2c_2.2.0'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'LPI2C2'
+- config_sets:
+  - main:
+    - clockSource: 'Lpi2cClock'
+    - clockSourceFreq: 'ClocksTool_DefaultInit'
+  - interrupt_vector: []
+  - master:
+    - mode: 'transfer'
+    - config:
+      - enableMaster: 'true'
+      - enableDoze: 'true'
+      - debugEnable: 'false'
+      - ignoreAck: 'false'
+      - pinConfig: 'kLPI2C_2PinOpenDrain'
+      - baudRate_Hz: '100000'
+      - busIdleTimeout_ns: '0'
+      - pinLowTimeout_ns: '0'
+      - sdaGlitchFilterWidth_ns: '0'
+      - sclGlitchFilterWidth_ns: '0'
+      - hostRequest:
+        - enable: 'false'
+        - source: 'kLPI2C_HostRequestExternalPin'
+        - polarity: 'kLPI2C_HostRequestPinActiveHigh'
+      - edmaRequestSources: ''
+    - transfer:
+      - blocking: 'false'
+      - enable_custom_handle: 'false'
+      - callback:
+        - name: ''
+        - userData: ''
+      - flags: ''
+      - slaveAddress: '0'
+      - direction: 'kLPI2C_Write'
+      - subaddress: '0'
+      - subaddressSize: '1'
+      - blocking_buffer: 'false'
+      - enable_custom_buffer: 'false'
+      - dataSize: '1'
+    - quick_selection: 'qs_master_transfer'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const lpi2c_master_config_t LPI2C2_masterConfig = {
+  .enableMaster = true,
+  .enableDoze = true,
+  .debugEnable = false,
+  .ignoreAck = false,
+  .pinConfig = kLPI2C_2PinOpenDrain,
+  .baudRate_Hz = 100000UL,
+  .busIdleTimeout_ns = 0UL,
+  .pinLowTimeout_ns = 0UL,
+  .sdaGlitchFilterWidth_ns = 0U,
+  .sclGlitchFilterWidth_ns = 0U,
+  .hostRequest = {
+    .enable = false,
+    .source = kLPI2C_HostRequestExternalPin,
+    .polarity = kLPI2C_HostRequestPinActiveHigh
+  }
+};
+lpi2c_master_transfer_t LPI2C2_masterTransfer = {
+  .flags = kLPI2C_TransferDefaultFlag,
+  .slaveAddress = 0,
+  .direction = kLPI2C_Write,
+  .subaddress = 0,
+  .subaddressSize = 1,
+  .data = LPI2C2_masterBuffer,
+  .dataSize = 1
+};
+lpi2c_master_handle_t LPI2C2_masterHandle;
+uint8_t LPI2C2_masterBuffer[LPI2C2_MASTER_BUFFER_SIZE];
+
+static void LPI2C2_init(void) {
+  LPI2C_MasterInit(LPI2C2_PERIPHERAL, &LPI2C2_masterConfig, LPI2C2_CLOCK_FREQ);
+  LPI2C_MasterTransferCreateHandle(LPI2C2_PERIPHERAL, &LPI2C2_masterHandle, NULL, NULL);
+}
+
+/***********************************************************************************************************************
+ * CAN0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'CAN0'
+- type: 'flexcan'
+- mode: 'interrupts'
+- custom_name_enabled: 'false'
+- type_id: 'flexcan_2.16.0'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'CAN0'
+- config_sets:
+  - interruptsCfg:
+    - messageBufferIrqs: '0'
+    - interruptsEnable: ''
+    - enable_irq: 'false'
+    - interrupt_shared:
+      - IRQn: 'CAN0_IRQn'
+      - enable_interrrupt: 'enabled'
+      - enable_priority: 'false'
+      - priority: '0'
+      - enable_custom_name: 'false'
+  - fsl_flexcan:
+    - can_config:
+      - clockSource: 'kFLEXCAN_ClkSrcOsc'
+      - clockSourceFreq: 'ClocksTool_DefaultInit'
+      - wakeupSrc: 'kFLEXCAN_WakeupSrcUnfiltered'
+      - flexibleDataRate: 'true'
+      - baudRate: '1000000'
+      - baudRateFD: '5000000'
+      - enableBRS: 'true'
+      - dataSize: 'kFLEXCAN_64BperMB'
+      - maxMbNum: '7'
+      - enableLoopBack: 'false'
+      - enableTimerSync: 'true'
+      - enableSelfWakeup: 'false'
+      - enableIndividMask: 'false'
+      - disableSelfReception: 'true'
+      - enableListenOnlyMode: 'false'
+      - enableSupervisorMode: 'false'
+      - enableDoze: 'false'
+      - enableTransceiverDelayMeasure: 'true'
+      - enableRemoteRequestFrameStored: 'true'
+      - payloadEndianness: 'kFLEXCAN_bigEndian'
+      - enableThreeSamplingMode: 'false'
+      - disableBusOffAutoRecovery: 'false'
+      - txArbitrationStartDelay: '0'
+      - enableEntireArbitrationCompare: 'false'
+      - improvedTimingCalculationEnable: 'true'
+      - timingConfig:
+        - phaseSeg1: '4'
+        - phaseSeg2: '3'
+        - rJumpwidth: '2'
+        - bitTime: []
+        - fphaseSeg1: '4'
+        - fphaseSeg2: '4'
+        - frJumpwidth: '2'
+        - fbitTime: []
+    - enableRxFifoDMA: 'false'
+    - enableRxFIFO: 'false'
+    - rxFIFO:
+      - idFilterTable: ''
+      - idFilterNum: 'num0'
+      - idFilterType: 'kFLEXCAN_RxFifoFilterTypeA'
+      - priority: 'kFLEXCAN_RxFifoPrioLow'
+    - enableEnhancedRxFIFO: 'false'
+    - enhancedRxFIFO:
+      - idFilterTable: ''
+      - idFilterPairNum: '2'
+      - extendIdFilterNum: '0'
+      - fifoWatermarkSelection: '1'
+      - dmaPerReadLength: 'kFLEXCAN_1WordPerRead'
+      - priority: 'kFLEXCAN_RxFifoPrioLow'
+    - channels:
+      - 0:
+        - mbID: '0'
+        - mbType: 'mbRx'
+        - rxMb:
+          - id: '0'
+          - format: 'kFLEXCAN_FrameFormatStandard'
+          - type: 'kFLEXCAN_FrameTypeData'
+      - 1:
+        - mbID: '1'
+        - mbType: 'mbTx'
+        - rxMb:
+          - id: '0'
+          - format: 'kFLEXCAN_FrameFormatStandard'
+          - type: 'kFLEXCAN_FrameTypeData'
+    - enablePNConfig: 'false'
+    - pn_config:
+      - enableTimeout: 'false'
+      - inputTimeoutValue: '0'
+      - enableMatch: 'false'
+      - matchSrc: 'kFLEXCAN_PNMatSrcID'
+      - matchNum: '1'
+      - idMatchMode: 'kFLEXCAN_PNMatModeEqual'
+      - dataMatchMode: 'kFLEXCAN_PNMatModeEqual'
+      - idFilterIDE: 'kFLEXCAN_FrameFormatStandard'
+      - idFilterRTR: 'kFLEXCAN_DataFrameType'
+      - idLowerValue: '0'
+      - idUpperValue: '0'
+      - lengthLower: '0'
+      - lengthUpper: '0'
+      - payloadLower:
+        - 0:
+          - byte: '0'
+        - 1:
+          - byte: '0'
+        - 2:
+          - byte: '0'
+        - 3:
+          - byte: '0'
+        - 4:
+          - byte: '0'
+        - 5:
+          - byte: '0'
+        - 6:
+          - byte: '0'
+        - 7:
+          - byte: '0'
+      - payloadUpper:
+        - 0:
+          - byte: '0'
+        - 1:
+          - byte: '0'
+        - 2:
+          - byte: '0'
+        - 3:
+          - byte: '0'
+        - 4:
+          - byte: '0'
+        - 5:
+          - byte: '0'
+        - 6:
+          - byte: '0'
+        - 7:
+          - byte: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+flexcan_config_t CAN0_config = {
+  .wakeupSrc = kFLEXCAN_WakeupSrcUnfiltered,
+  .bitRate = 1000000UL,
+  .bitRateFD = 5000000UL,
+  .maxMbNum = 7U,
+  .enableLoopBack = false,
+  .enableTimerSync = true,
+  .enableSelfWakeup = false,
+  .enableIndividMask = false,
+  .disableSelfReception = true,
+  .enableListenOnlyMode = false,
+  .enableSupervisorMode = false,
+  .enableDoze = false,
+  .enablePretendedeNetworking = false,
+  .enableTransceiverDelayMeasure = true,
+  .enableRemoteRequestFrameStored = true,
+  .payloadEndianness = kFLEXCAN_bigEndian,
+  .enableThreeSamplingMode = false,
+  .disableBusOffAutoRecovery = false,
+  .txArbitrationStartDelay = 0U,
+  .enableEntireArbitrationCompare = false,
+  .timingConfig = {
+    .preDivider = 4,
+    .propSeg = 0,
+    .phaseSeg1 = 3,
+    .phaseSeg2 = 2,
+    .rJumpwidth = 1,
+    .fpreDivider = 0,
+    .fpropSeg = 0,
+    .fphaseSeg1 = 3,
+    .fphaseSeg2 = 3,
+    .frJumpwidth = 1
+  }
+};
+/* Message buffer 0 configuration structure */
+const flexcan_rx_mb_config_t CAN0_rx_mb_config_0 = {
+  .id = FLEXCAN_ID_STD(0UL),
+  .format = kFLEXCAN_FrameFormatStandard,
+  .type = kFLEXCAN_FrameTypeData
+};
+flexcan_timing_config_t CAN0_timing_config;
+
+static void CAN0_init(void) {
+  (void)memset(&(CAN0_config.timingConfig), 0, sizeof(flexcan_timing_config_t));
+  if (FLEXCAN_FDCalculateImprovedTimingValues(CAN0_PERIPHERAL, CAN0_config.bitRate, CAN0_config.bitRateFD, CAN0_CLOCK_SOURCE, &CAN0_timing_config)) {
+    /* Update configuration with improved timing in case any exists, or use original timing configuration. */
+    memcpy(&(CAN0_config.timingConfig), &CAN0_timing_config, sizeof(flexcan_timing_config_t));
+  }
+  FLEXCAN_FDInit(CAN0_PERIPHERAL, &CAN0_config, CAN0_CLOCK_SOURCE, kFLEXCAN_64BperMB, true);
+  /* Message buffer 0 initialization */
+  FLEXCAN_SetFDRxMbConfig(CAN0_PERIPHERAL, 0, &CAN0_rx_mb_config_0, true);
+  /* Message buffer 1 initialization */
+  FLEXCAN_SetFDTxMbConfig(CAN0_PERIPHERAL, 1, true);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   LPI2C1_init();
+  LPI2C2_init();
+  CAN0_init();
 }
 
 /***********************************************************************************************************************
