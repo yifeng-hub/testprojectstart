@@ -542,7 +542,7 @@ void BOARD_BootClockFROHF180M(void);
 #define BOARD_BOOTCLOCKPLL180M_CTIMER3_CLOCK          0UL            /* Clock consumers of CTIMER3_clock output : CTIMER3 */
 #define BOARD_BOOTCLOCKPLL180M_CTIMER4_CLOCK          0UL            /* Clock consumers of CTIMER4_clock output : CTIMER4 */
 #define BOARD_BOOTCLOCKPLL180M_DAC0_CLOCK             0UL            /* Clock consumers of DAC0_clock output : DAC0 */
-#define BOARD_BOOTCLOCKPLL180M_FLEXCAN0_CLOCK         0UL            /* Clock consumers of FLEXCAN0_clock output : CAN0 */
+#define BOARD_BOOTCLOCKPLL180M_FLEXCAN0_CLOCK         45000000UL     /* Clock consumers of FLEXCAN0_clock output : CAN0 */
 #define BOARD_BOOTCLOCKPLL180M_FLEXIO0_CLOCK          0UL            /* Clock consumers of FLEXIO0_clock output : FLEXIO0 */
 #define BOARD_BOOTCLOCKPLL180M_FREQME_REFERENCE_CLOCK 12000000UL     /* Clock consumers of FREQME_reference_clock output : FREQME0 */
 #define BOARD_BOOTCLOCKPLL180M_FREQME_TARGET_CLOCK    12000000UL     /* Clock consumers of FREQME_target_clock output : FREQME0 */

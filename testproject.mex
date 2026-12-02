@@ -635,7 +635,7 @@
                   <clock_output id="FRO_HF_DIV_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="FRO_HF_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="LPI2C1_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
-                  <clock_output id="LPI2C2_clock.outFreq" value="100 kHz" locked="true" accuracy="0.001"/>
+                  <clock_output id="LPI2C2_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="MAIN_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
                   <clock_output id="PLL1_DIV_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
                   <clock_output id="PLL1_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
@@ -657,8 +657,7 @@
                   <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
                   <setting id="MRCC.FLEXCAN0_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
                   <setting id="MRCC.LPI2C1_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
-                  <setting id="MRCC.LPI2C2_CLKDIV.scale" value="15" locked="false"/>
-                  <setting id="MRCC.LPI2C2_CLKSEL.sel" value="SYSCON.FRO_12M_DIV_clock" locked="false"/>
+                  <setting id="MRCC.LPI2C2_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
                   <setting id="MRCC.TRACE_CLKDIV.scale" value="2" locked="true"/>
                   <setting id="PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT" value="RUN" locked="false"/>
                   <setting id="SCG.FREQ_SEL.scale" value="4" locked="true"/>

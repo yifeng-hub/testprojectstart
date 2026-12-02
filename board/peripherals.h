@@ -42,7 +42,7 @@ extern "C" {
 /* Definition of peripheral ID */
 #define LPI2C2_PERIPHERAL LPI2C2
 /* Definition of clock source */
-#define LPI2C2_CLOCK_FREQ 100000UL
+#define LPI2C2_CLOCK_FREQ 45000000UL
 /* Transfer buffer size */
 #define LPI2C2_MASTER_BUFFER_SIZE 1
 /* Definition of follower address */

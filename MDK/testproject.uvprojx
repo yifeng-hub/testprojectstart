@@ -10,7 +10,7 @@
       <TargetName>testproject debug</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
+      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -859,6 +859,26 @@
               <FileName>fsl_reset.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\drivers/fsl_reset.h</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_cmc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\drivers/fsl_cmc.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_cmc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\drivers/fsl_cmc.h</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_wuu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\drivers/fsl_wuu.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_wuu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\drivers/fsl_wuu.h</FilePath>
             </File>
             <File>
               <FileName>fsl_spc.c</FileName>
@@ -1907,6 +1927,26 @@
               <FileName>fsl_reset.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\drivers/fsl_reset.h</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_cmc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\drivers/fsl_cmc.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_cmc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\drivers/fsl_cmc.h</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_wuu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\drivers/fsl_wuu.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_wuu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\drivers/fsl_wuu.h</FilePath>
             </File>
             <File>
               <FileName>fsl_spc.c</FileName>

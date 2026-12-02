@@ -13,7 +13,6 @@
 #include <string.h>
 
 #include "fsl_common.h"
-#include "fsl_clock.h"
 #include "fsl_lpi2c.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -41,7 +40,6 @@
 #define IMU_CFG_SOFT_RESET         0x01U
 #define IMU_CFG_I3C_DISABLE        0x00U
 
-#define IMU_I2C_BAUDRATE           400000U
 #define IMU_NUM_CANDIDATES         2U
 #define IMU_ACC_MAG_MIN            7.85F  /* 静止判据: |a| 接近 1g (m/s^2) */
 #define IMU_ACC_MAG_MAX            11.77F
@@ -175,21 +173,12 @@ void IMU_Reset(void)
 bool IMU_Init(void)
 {
     const uint8_t candidates[IMU_NUM_CANDIDATES] = {IMU_I2C_ADDR_HIGH, IMU_I2C_ADDR_LOW};
-    lpi2c_master_config_t masterConfig;
     uint8_t id = 0U;
     uint8_t addr = 0U;
     uint8_t index;
     bool ok = true;
 
     IMU_Reset();
-
-    /* LPI2C2 引脚在 pin_mux.c 已配为 P1_8(SDA)/P1_9(SCL) ALT3；
-     * LPI2C_MasterInit 内部会自动开时钟门控并释放复位。
-     * 注意 peripherals.c 只初始化了 LPI2C1，因此这里必须自行初始化 LPI2C2。 */
-    LPI2C_MasterGetDefaultConfig(&masterConfig);
-    masterConfig.baudRate_Hz = IMU_I2C_BAUDRATE;
-    masterConfig.pinConfig   = kLPI2C_2PinOpenDrain;
-    LPI2C_MasterInit(LPI2C2, &masterConfig, CLOCK_GetLpi2cClkFreq(2U));
 
     imu_delay_ms(20U); /* 等待传感器供电与 LPI2C2 稳定 */
 

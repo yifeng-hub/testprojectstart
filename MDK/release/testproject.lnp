@@ -13,6 +13,8 @@
 "release\fsl_inputmux.o"
 "release\fsl_lpuart.o"
 "release\fsl_reset.o"
+"release\fsl_cmc.o"
+"release\fsl_wuu.o"
 "release\fsl_spc.o"
 "release\fsl_lpi2c.o"
 "release\fsl_flexcan.o"

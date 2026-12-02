@@ -13,6 +13,8 @@
 "debug\fsl_inputmux.o"
 "debug\fsl_lpuart.o"
 "debug\fsl_reset.o"
+"debug\fsl_cmc.o"
+"debug\fsl_wuu.o"
 "debug\fsl_spc.o"
 "debug\fsl_lpi2c.o"
 "debug\fsl_flexcan.o"

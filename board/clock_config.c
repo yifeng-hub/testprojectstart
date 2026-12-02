@@ -1207,7 +1207,7 @@ outputs:
 - {id: FRO_HF_DIV_clock.outFreq, value: 45 MHz}
 - {id: FRO_HF_clock.outFreq, value: 45 MHz}
 - {id: LPI2C1_clock.outFreq, value: 1 MHz}
-- {id: LPI2C2_clock.outFreq, value: 100 kHz, locked: true, accuracy: '0.001'}
+- {id: LPI2C2_clock.outFreq, value: 45 MHz}
 - {id: MAIN_clock.outFreq, value: 180 MHz}
 - {id: PLL1_DIV_clock.outFreq, value: 45 MHz}
 - {id: PLL1_clock.outFreq, value: 180 MHz}
@@ -1228,8 +1228,7 @@ settings:
 - {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.FLEXCAN0_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
-- {id: MRCC.LPI2C2_CLKDIV.scale, value: '15'}
-- {id: MRCC.LPI2C2_CLKSEL.sel, value: SYSCON.FRO_12M_DIV_clock}
+- {id: MRCC.LPI2C2_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.TRACE_CLKDIV.scale, value: '2', locked: true}
 - {id: PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT, value: RUN}
 - {id: SCG.FREQ_SEL.scale, value: '4', locked: true}
@@ -1322,8 +1321,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_SetClockDiv(kCLOCK_DivLPI2C1, 1U);       /* !< Set MRCC.LPI2C1_CLKDIV divider to value 1 */
             break;
         case kClockModule_LPI2C2Clk:
-            CLOCK_AttachClk(kFRO_LF_DIV_to_LPI2C2);        /* !< Switch LPI2C2 to FRO_LF_DIV */
-            CLOCK_SetClockDiv(kCLOCK_DivLPI2C2, 15U);      /* !< Set MRCC.LPI2C2_CLKDIV divider to value 15 */
+            CLOCK_AttachClk(kFRO_HF_DIV_to_LPI2C2);        /* !< Switch LPI2C2 to FRO_HF_DIV */
+            CLOCK_SetClockDiv(kCLOCK_DivLPI2C2, 1U);       /* !< Set MRCC.LPI2C2_CLKDIV divider to value 1 */
             break;
         case kClockModule_LPI2C3Clk:
             CLOCK_AttachClk(kNONE_to_LPI2C3);              /* !< Switch LPI2C3 to  */
