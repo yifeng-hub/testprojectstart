@@ -4,6 +4,7 @@
 "debug\hardware_init.o"
 "debug\peripherals.o"
 "debug\pin_mux.o"
+"debug\bsp_voice.o"
 "debug\fsl_adapter_lpuart.o"
 "debug\system_mcxa175.o"
 "debug\fsl_clock.o"

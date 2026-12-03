@@ -36,4 +36,4 @@ debug/hello_world.o: ..\source\hello_world.c ..\source\mcux_config.h \
   ..\rtos\include\mpu_wrappers.h ..\rtos\include\task.h \
   ..\rtos\include\list.h ..\source\panel_task.h ..\source\imu_task.h \
   ..\drivers\fsl_gpio.h ..\drivers\fsl_port.h ..\drivers\fsl_cmc.h \
-  ..\drivers\fsl_wuu.h
+  ..\drivers\fsl_wuu.h ..\board\bsp_voice.h

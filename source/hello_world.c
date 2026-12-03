@@ -9,6 +9,7 @@
 #include "fsl_cmc.h"
 #include "fsl_gpio.h"
 #include "fsl_wuu.h"
+#include "bsp_voice.h"
 
 #define POWER_MODE_PIN        4U
 #define POWER_MODE_WAKE_INPUT 8U
@@ -143,7 +144,11 @@ int main(void)
 
     /* 3. 确认长按开机后，再初始化 180MHz 主频、UART、I2C、CANFD 等全部外设 */
     BOARD_InitHardware();
-
+		BSP_Voice_Init();
+    BSP_Voice_SetPower(true);
+		BSP_Voice_SetVolume(3U);
+		BSP_Voice_Play(0x01U);
+	
     /* 面板任务：按键 / 显示 / 电量计 */
     if (!Panel_TaskCreate())
     {

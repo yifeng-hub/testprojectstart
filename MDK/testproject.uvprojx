@@ -430,6 +430,11 @@
               <FileType>5</FileType>
               <FilePath>..\board\pin_mux.h</FilePath>
             </File>
+            <File>
+              <FileName>bsp_voice.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\board\bsp_voice.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1497,6 +1502,11 @@
               <FileName>pin_mux.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\board\pin_mux.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_voice.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\board\bsp_voice.c</FilePath>
             </File>
           </Files>
         </Group>
