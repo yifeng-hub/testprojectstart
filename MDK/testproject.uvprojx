@@ -435,6 +435,11 @@
               <FileType>1</FileType>
               <FilePath>..\board\bsp_voice.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_canfd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\board\bsp_canfd.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -924,6 +929,11 @@
               <FileName>imu_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\imu_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>canfd_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\canfd_task.c</FilePath>
             </File>
             <File>
               <FileName>battery_gauge.c</FileName>
@@ -1508,6 +1518,11 @@
               <FileType>1</FileType>
               <FilePath>..\board\bsp_voice.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_canfd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\board\bsp_canfd.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1997,6 +2012,11 @@
               <FileName>imu_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\imu_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>canfd_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\canfd_task.c</FilePath>
             </File>
             <File>
               <FileName>battery_gauge.c</FileName>

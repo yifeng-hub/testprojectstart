@@ -4,6 +4,7 @@
 #include "task.h"
 #include "panel_task.h"
 #include "imu_task.h"
+#include "canfd_task.h"
 #include "fsl_gpio.h"
 #include "fsl_port.h"
 #include "fsl_cmc.h"
@@ -144,10 +145,10 @@ int main(void)
 
     /* 3. 确认长按开机后，再初始化 180MHz 主频、UART、I2C、CANFD 等全部外设 */
     BOARD_InitHardware();
-		BSP_Voice_Init();
+    BSP_Voice_Init();
     BSP_Voice_SetPower(true);
-		BSP_Voice_SetVolume(3U);
-		BSP_Voice_Play(0x01U);
+    BSP_Voice_SetVolume(3U);
+    BSP_Voice_Play(0x01U);
 	
     /* 面板任务：按键 / 显示 / 电量计 */
     if (!Panel_TaskCreate())
@@ -162,6 +163,15 @@ int main(void)
     if (!IMU_TaskCreate())
     {
         PRINTF("IMU task creation failed!\r\n");
+        for (;;)
+        {
+        }
+    }
+
+    /* CANFD 任务：周期发送 48 字节 CANFD 测试报文 */
+    if (!CANFD_TaskCreate())
+    {
+        PRINTF("CANFD task creation failed!\r\n");
         for (;;)
         {
         }
