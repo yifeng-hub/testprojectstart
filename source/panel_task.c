@@ -155,46 +155,97 @@ static void panel_write_display(const uint8_t display[PANEL_DISPLAY_SIZE])
     GPIO_PortClear(GPIO3, 1UL << PANEL_CLOCK_PIN);
 }
 
-/* ======================== UI 逻辑与组帧 ======================== */
+/**
+ * @brief 执行关机动作：熄灭面板、切断语音供电、等待按键释放后复位进入 Deep Sleep
+ */
+static void panel_shutdown_to_deepsleep(void)
+{
+    /* 1. 清空显存并复位 C8720（因为休眠时 P1_7 仍需拉低给按键供电，必须先软件关灯） */
+    memset(s_frame, 0, PANEL_DISPLAY_SIZE);
+    panel_write_display(s_frame);
+    c8720_write_cmd(C8720_CMD_RESET);
 
+    /* 3. 阻塞等待用户松开 Mode 键，避免系统复位后立即被 Power_Init() 判定为长按开机 */
+    while ((GPIO1->PDIR & (1UL << PANEL_MODE_PIN)) != 0U)
+    {
+        vTaskDelay(pdMS_TO_TICKS(10U));
+    }
+    vTaskDelay(pdMS_TO_TICKS(50U)); /* 松手后留 50ms 消抖裕量 */
+
+    /* 4. 触发芯片软复位：硬件自动降回 1.0V MD 模式，重新进入 main() -> Power_Init() 深睡 */
+    NVIC_SystemReset();
+}
+
+/* ======================== UI 逻辑与组帧 ======================== */
 /**
  * @brief 对按键输入进行 20ms 消抖，并在按下沿更新模式或挡位
  * @param keys   当前读取到的原始按键掩码
  * @param now_ms 当前系统毫秒时间戳
+ * @note  - Mode 键：短按（<2s）松开时切换模式；持续按住达到 2s 立即关机
+ *        - 加/减键：稳定按下沿调节挡位
  */
 static void panel_process_keys(uint8_t keys, uint32_t now_ms)
 {
-    static uint8_t s_raw_keys    = 0U; /* 上次采样到的原始按键值 */
-    static uint8_t s_stable_keys = 0U; /* 消抖确认后的稳定按键值 */
-    static uint32_t s_debounce   = 0U; /* 电平变化时的时间戳 */
+    static uint8_t s_raw_keys         = 0U;
+    static uint8_t s_stable_keys      = 0U;
+    static uint32_t s_debounce        = 0U;
+    static bool s_mode_pressing       = false;
+    static bool s_mode_long_triggered = false;
+    static uint32_t s_mode_press_ms   = 0U;
 
-    /* 电平有变化则重新开始消抖计时 */
+    /* 1. 原始电平变化则重置消抖计时 */
     if (keys != s_raw_keys)
     {
         s_raw_keys = keys;
         s_debounce = now_ms;
-        return;
     }
 
-    /* 未达到消抖时间，或稳定状态未改变（持续按住/松开），直接返回 */
-    if (((uint32_t)(now_ms - s_debounce) < PANEL_DEBOUNCE_MS) || (keys == s_stable_keys))
+    /* 2. 达到消抖时间后，处理状态边沿变化 */
+    if (((uint32_t)(now_ms - s_debounce) >= PANEL_DEBOUNCE_MS) && (keys != s_stable_keys))
     {
-        return;
-    }
-    s_stable_keys = keys;
+        const uint8_t prev_keys = s_stable_keys;
+        s_stable_keys = keys;
 
-    /* 仅在按键稳定按下沿执行对应动作 */
-    if (keys == PANEL_KEY_MODE)
-    {
-        g_panel_mode = (g_panel_mode == Soft_Mode) ? Strong : Soft_Mode;
+        if (keys == PANEL_KEY_MODE)
+        {
+            /* Mode 键刚按下：记录按下时刻，暂不切换模式 */
+            s_mode_pressing       = true;
+            s_mode_long_triggered = false;
+            s_mode_press_ms       = now_ms;
+        }
+        else if ((keys == 0U) && (prev_keys == PANEL_KEY_MODE))
+        {
+            /* Mode 键松开：若按住时间不足 2s，则执行正常的模式切换 */
+            if (s_mode_pressing && !s_mode_long_triggered)
+            {
+                g_panel_mode = (g_panel_mode == Soft_Mode) ? Strong : Soft_Mode;
+            }
+            s_mode_pressing = false;
+        }
+        else
+        {
+            /* 其他组合键或加/减键按下，取消 Mode 单键计时 */
+            s_mode_pressing = false;
+
+            if ((keys == PANEL_KEY_PLUS) && (g_panel_gear < PANEL_MAX_GEAR))
+            {
+                g_panel_gear++;
+            }
+            else if ((keys == PANEL_KEY_MINUS) && (g_panel_gear > PANEL_MIN_GEAR))
+            {
+                g_panel_gear--;
+            }
+        }
     }
-    else if ((keys == PANEL_KEY_PLUS) && (g_panel_gear < PANEL_MAX_GEAR))
+
+    /* 3. Mode 键持续按住期间，实时判断是否达到 2000ms 关机阈值 */
+    if (s_mode_pressing && !s_mode_long_triggered && (s_stable_keys == PANEL_KEY_MODE))
     {
-        g_panel_gear++;
-    }
-    else if ((keys == PANEL_KEY_MINUS) && (g_panel_gear > PANEL_MIN_GEAR))
-    {
-        g_panel_gear--;
+        if ((uint32_t)(now_ms - s_mode_press_ms) >= 2000U)
+        {
+            s_mode_long_triggered = true;
+            panel_shutdown_to_deepsleep();
+        }
     }
 }
 
