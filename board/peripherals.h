@@ -16,7 +16,10 @@
 /***********************************************************************************************************************
  * Included files
  **********************************************************************************************************************/
+#include "fsl_edma.h"
+#include "stdlib.h"
 #include "fsl_common.h"
+#include "fsl_lpadc.h"
 #include "fsl_clock.h"
 #include "fsl_lpi2c.h"
 #include "fsl_flexcan.h"
@@ -29,6 +32,16 @@ extern "C" {
  * Definitions
  **********************************************************************************************************************/
 /* Definitions for BOARD_InitPeripherals functional group */
+/* Used DMA device. */
+#define DMA0_DMA_BASEADDR (EDMA_Type *)DMA0
+
+  /* Channel CH0 definitions */
+/* DMA0 eDMA source request. */
+#define DMA0_CH0_DMA_REQUEST kDma0RequestMuxAdc1FifoRequest
+/* Selected eDMA channel number. */
+#define DMA0_CH0_DMA_CHANNEL 0
+/* Alias for ADC1 peripheral */
+#define ADC1_PERIPHERAL ADC1
 /* BOARD_InitPeripherals defines for LPI2C1 */
 /* Definition of peripheral ID */
 #define LPI2C1_PERIPHERAL LPI2C1
@@ -55,6 +68,10 @@ extern "C" {
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
+extern edma_config_t DMA0_config;
+extern const lpadc_config_t ADC1_config;
+extern lpadc_conv_command_config_t ADC1_commandsConfig[1];
+extern lpadc_conv_trigger_config_t ADC1_triggersConfig[1];
 extern const lpi2c_master_config_t LPI2C1_masterConfig;
 extern lpi2c_master_transfer_t LPI2C1_masterTransfer;
 extern uint8_t LPI2C1_masterBuffer[LPI2C1_MASTER_BUFFER_SIZE];

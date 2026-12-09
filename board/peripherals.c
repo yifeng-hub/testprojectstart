@@ -61,6 +61,111 @@ component:
  * BOARD_InitPeripherals functional group
  **********************************************************************************************************************/
 /***********************************************************************************************************************
+ * DMA0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'DMA0'
+- type: 'edma4'
+- mode: 'general'
+- custom_name_enabled: 'false'
+- type_id: 'edma4_2.9.0'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'DMA0'
+- config_sets:
+  - fsl_edma:
+    - dmamux_devices: []
+    - common_settings:
+      - vars: []
+      - enableHaltOnError: 'true'
+      - enableDebugMode: 'false'
+      - enableRoundRobinArbitration: 'fixedPriority'
+      - enableGlobalChannelLink: 'true'
+      - enableMasterIdReplication: 'false'
+    - dma_table:
+      - 0: []
+    - edma_channels:
+      - 0:
+        - apiMode: 'nontrans'
+        - edma_channel:
+          - channel_prefix_id: 'CH0'
+          - uid: '1796802191458'
+          - eDMAn: '0'
+          - eDMA_source: 'kDma0RequestMuxAdc1FifoRequest'
+          - init_channel_priority: 'false'
+          - edma_channel_Preemption:
+            - enableChannelPreemption: 'false'
+            - enablePreemptAbility: 'false'
+            - channelPriority: '0'
+          - masterIdReplicationEnable: 'noInit'
+          - protectionLevel: 'noInit'
+        - resetChannel: 'true'
+        - enableChannelRequest: 'true'
+        - enableAsyncRequest: 'false'
+        - nontransEnable: 'false'
+        - nontrans_config:
+          - uid: '1796802191475'
+          - tcdID: 'CH0_transfer'
+          - ssize: 'kEDMA_TransferSize1Bytes'
+          - saddr_expr: '&srcAddr0[0]'
+          - saddr_def: 'AT_NONCACHEABLE_SECTION_ALIGN_INIT(extern uint32_t srcAddr0[], N_bytes);'
+          - soff: 'sizeof(srcAddr0[0])'
+          - soff_def: ''
+          - smod: 'kEDMA_ModuloDisable'
+          - dsize: 'kEDMA_TransferSize1Bytes'
+          - daddr_expr: '&destAddr0[0]'
+          - daddr_def: 'AT_NONCACHEABLE_SECTION_ALIGN_INIT(extern uint32_t destAddr0[], N_bytes);'
+          - doff: 'sizeof(destAddr0[0])'
+          - doff_def: ''
+          - dmod: 'kEDMA_ModuloDisable'
+          - nbytes: '1'
+          - MLconfig:
+            - offsetType: 'disabled'
+            - mloff: '0'
+          - enableChannelLinkMinor: 'false'
+          - linkedChannelMinor: '1796802191458'
+          - citer: '1'
+          - slast: '0'
+          - dlast: '0'
+          - enableChannelLinkMajor: 'false'
+          - linkedChannelMajor: '1796802191458'
+        - enableAutoStop: 'false'
+        - init_bandwidth: 'false'
+        - bandwidth: 'kEDMA_BandwidthStallNone'
+        - no_init_uid: '1796802191476'
+        - channel_enabled_interrupts: ''
+        - init_interruptsEnable: 'false'
+        - interrupt_channel:
+          - IRQn: 'DMA_CH0_IRQn'
+          - enable_interrrupt: 'enabled'
+          - enable_priority: 'false'
+          - priority: '0'
+          - enable_custom_name: 'false'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+edma_config_t DMA0_config = {
+  .enableMasterIdReplication = false,
+  .enableGlobalChannelLink = true,
+  .enableHaltOnError = true,
+  .enableDebugMode = false,
+  .enableRoundRobinArbitration = false
+};
+
+static void DMA0_init(void) {
+
+  /* Channel CH0 initialization */
+  /* Set the kDma0RequestMuxAdc1FifoRequest request */
+  EDMA_SetChannelMux(DMA0_DMA_BASEADDR, DMA0_CH0_DMA_CHANNEL, DMA0_CH0_DMA_REQUEST);
+  /* DMA0 channel 0 reset */
+  EDMA_ResetChannel(DMA0_DMA_BASEADDR, DMA0_CH0_DMA_CHANNEL);
+  /* DMA0 hardware channel 0 request auto stop */
+  EDMA_EnableAutoStopRequest(DMA0_DMA_BASEADDR, DMA0_CH0_DMA_CHANNEL, false);
+  /* DMA0 channel 0 peripheral request */
+  EDMA_EnableChannelRequest(DMA0_DMA_BASEADDR, DMA0_CH0_DMA_CHANNEL);
+}
+
+/***********************************************************************************************************************
  * NVIC initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -83,6 +188,121 @@ instance:
 /* Empty initialization function (commented out)
 static void NVIC_init(void) {
 } */
+
+/***********************************************************************************************************************
+ * ADC1 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'ADC1'
+- type: 'lpadc'
+- mode: 'LPADC'
+- custom_name_enabled: 'false'
+- type_id: 'lpadc_2.8.1'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'ADC1'
+- config_sets:
+  - fsl_lpadc:
+    - lpadcConfig:
+      - clockSource: 'AsynchronousFunctionClock'
+      - clockSourceFreq: 'BOARD_BootClockPLL180M'
+      - enableJustifiedLeft: 'false'
+      - enableInDozeMode: 'true'
+      - conversionAverageMode: 'kLPADC_ConversionAverage1'
+      - offsetCalibration: 'no'
+      - autoCalibrate: 'false'
+      - enableAnalogPreliminary: 'true'
+      - powerUpDelay: '0x80'
+      - referenceVoltageSource: 'kLPADC_ReferenceVoltageAlt1'
+      - powerLevelMode: 'kLPADC_PowerLevelAlt1'
+      - triggerPriorityPolicy: 'kLPADC_ConvPreemptImmediatelyNotAutoResumed'
+      - enableConvPause: 'false'
+      - convPauseDelay: '0'
+      - FIFOWatermark: '0'
+      - FIFOWatermarkDMA: 'true'
+    - lpadcConvCommandConfig:
+      - 0:
+        - user_commandId: ''
+        - commandId: '1'
+        - chainedNextCommandNumber: '1'
+        - sampleChannelMode: 'kLPADC_SampleChannelSingleEndSideA'
+        - channelNumber: 'A.3'
+        - enableAutoChannelIncrement: 'false'
+        - loopCount: '0'
+        - hardwareAverageMode: 'kLPADC_HardwareAverageCount1'
+        - sampleTimeMode: 'kLPADC_SampleTimeADCK131'
+        - hardwareCompareMode: 'kLPADC_HardwareCompareDisabled'
+        - hardwareCompareValueHigh: '0'
+        - hardwareCompareValueLow: '0'
+        - conversionResoultuionMode: 'kLPADC_ConversionResolutionStandard'
+        - enableWaitTrigger: 'false'
+    - lpadcConvTriggerConfig:
+      - 0:
+        - user_triggerId: ''
+        - triggerId: '0'
+        - targetCommandId: '1'
+        - delayPower: '0'
+        - priority: 'false'
+        - enableHardwareTrigger: 'true'
+    - IRQ_cfg:
+      - interrupt_type: ''
+      - enable_irq: 'false'
+      - adc_interrupt:
+        - IRQn: 'ADC1_IRQn'
+        - enable_interrrupt: 'enabled'
+        - enable_priority: 'false'
+        - priority: '0'
+        - enable_custom_name: 'false'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const lpadc_config_t ADC1_config = {
+  .enableInDozeMode = true,
+  .conversionAverageMode = kLPADC_ConversionAverage1,
+  .enableAnalogPreliminary = true,
+  .powerUpDelay = 0x80UL,
+  .referenceVoltageSource = kLPADC_ReferenceVoltageAlt1,
+  .powerLevelMode = kLPADC_PowerLevelAlt1,
+  .triggerPriorityPolicy = kLPADC_ConvPreemptImmediatelyNotAutoResumed,
+  .enableConvPause = false,
+  .convPauseDelay = 0UL,
+  .FIFOWatermark = 0UL,
+};
+lpadc_conv_command_config_t ADC1_commandsConfig[1] = {
+  {
+    .sampleChannelMode = kLPADC_SampleChannelSingleEndSideA,
+    .channelNumber = 3U,
+    .chainedNextCommandNumber = 1,
+    .enableAutoChannelIncrement = false,
+    .loopCount = 0UL,
+    .hardwareAverageMode = kLPADC_HardwareAverageCount1,
+    .sampleTimeMode = kLPADC_SampleTimeADCK131,
+    .hardwareCompareMode = kLPADC_HardwareCompareDisabled,
+    .hardwareCompareValueHigh = 0UL,
+    .hardwareCompareValueLow = 0UL,
+    .conversionResolutionMode = kLPADC_ConversionResolutionStandard,
+    .enableWaitTrigger = false
+  }
+};
+lpadc_conv_trigger_config_t ADC1_triggersConfig[1] = {
+  {
+    .targetCommandId = 1,
+    .delayPower = 0UL,
+    .priority = 1,
+    .enableHardwareTrigger = true
+  }
+};
+
+static void ADC1_init(void) {
+  /* Initialize LPADC converter */
+  LPADC_Init(ADC1_PERIPHERAL, &ADC1_config);
+  /* Enable DMA request on FIFO watermark event */
+  LPADC_EnableFIFOWatermarkDMA(ADC1_PERIPHERAL, true);
+  /* Configure conversion command 1. */
+  LPADC_SetConvCommandConfig(ADC1_PERIPHERAL, 1, &ADC1_commandsConfig[0]);
+  /* Configure trigger 0. */
+  LPADC_SetConvTriggerConfig(ADC1_PERIPHERAL, 0, &ADC1_triggersConfig[0]);
+}
 
 /***********************************************************************************************************************
  * LPI2C1 initialization code
@@ -458,7 +678,13 @@ static void CAN0_init(void) {
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
+  /* Global initialization */
+  (void)memset(DMA0_config.channelConfig, 0, FSL_FEATURE_EDMA_INSTANCE_CHANNELn(DMA0_DMA_BASEADDR) * sizeof(edma_channel_config_t *));
+  EDMA_Init(DMA0_DMA_BASEADDR, &DMA0_config);
+
   /* Initialize components */
+  DMA0_init();
+  ADC1_init();
   LPI2C1_init();
   LPI2C2_init();
   CAN0_init();

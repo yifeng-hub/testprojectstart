@@ -60,10 +60,10 @@ I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
 I (..\utilities\debug_console_lite\fsl_debug_console.h)(0x6B0F7636)
 I (..\board\board.h)(0x6B0F7636)
-I (..\board\clock_config.h)(0x6B0F968B)
+I (..\board\clock_config.h)(0x6B19084C)
 I (..\drivers\fsl_gpio.h)(0x6B0F7636)
 F (..\board\board.h)(0x6B0F7636)()
-F (..\board\clock_config.c)(0x6B0F968B)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/clock_config.o -MMD)
+F (..\board\clock_config.c)(0x6B19084C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/clock_config.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
@@ -120,14 +120,15 @@ I (..\device\periph5\PERI_WUU.h)(0x6B0F7636)
 I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
 I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
-I (..\board\clock_config.h)(0x6B0F968B)
+I (..\board\clock_config.h)(0x6B19084C)
 I (..\drivers\fsl_spc.h)(0x6B0F7636)
-F (..\board\clock_config.h)(0x6B0F968B)()
+F (..\board\clock_config.h)(0x6B19084C)()
 F (..\board\hardware_init.c)(0x6B0F7636)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/hardware_init.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
-I (..\board\pin_mux.h)(0x6B10FDCF)
-I (..\board\peripherals.h)(0x6B0F8FF6)
+I (..\board\pin_mux.h)(0x6B19084C)
+I (..\board\peripherals.h)(0x6B19084C)
+I (..\drivers\fsl_edma.h)(0x6B069225)
 I (..\drivers\fsl_common.h)(0x6B0F7636)
 I (..\device\fsl_device_registers.h)(0x6B0F7636)
 I (..\device\MCXA175.h)(0x6B0F7636)
@@ -182,15 +183,19 @@ I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
 I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
+I (..\drivers\fsl_edma_core.h)(0x6B069225)
+I (..\drivers\fsl_edma_soc.h)(0x6B069225)
+I (..\drivers\fsl_lpadc.h)(0x6B069226)
 I (..\drivers\fsl_lpi2c.h)(0x6B0F7636)
 I (..\drivers\fsl_flexcan.h)(0x6B0F7636)
 I (..\board\board.h)(0x6B0F7636)
-I (..\board\clock_config.h)(0x6B0F968B)
+I (..\board\clock_config.h)(0x6B19084C)
 I (..\drivers\fsl_gpio.h)(0x6B0F7636)
-F (..\board\peripherals.c)(0x6B0F7636)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/peripherals.o -MMD)
+F (..\board\peripherals.c)(0x6B19084C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/peripherals.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
-I (..\board\peripherals.h)(0x6B0F8FF6)
+I (..\board\peripherals.h)(0x6B19084C)
+I (..\drivers\fsl_edma.h)(0x6B069225)
 I (..\drivers\fsl_common.h)(0x6B0F7636)
 I (..\device\fsl_device_registers.h)(0x6B0F7636)
 I (..\device\MCXA175.h)(0x6B0F7636)
@@ -245,9 +250,12 @@ I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
 I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
+I (..\drivers\fsl_edma_core.h)(0x6B069225)
+I (..\drivers\fsl_edma_soc.h)(0x6B069225)
+I (..\drivers\fsl_lpadc.h)(0x6B069226)
 I (..\drivers\fsl_lpi2c.h)(0x6B0F7636)
 I (..\drivers\fsl_flexcan.h)(0x6B0F7636)
-F (..\board\pin_mux.c)(0x6B10FDCF)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/pin_mux.o -MMD)
+F (..\board\pin_mux.c)(0x6B19084C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/pin_mux.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
 I (..\drivers\fsl_common.h)(0x6B0F7636)
@@ -306,8 +314,8 @@ I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
 I (..\drivers\fsl_port.h)(0x6B0F7636)
 I (..\drivers\fsl_gpio.h)(0x6B0F7636)
-I (..\board\pin_mux.h)(0x6B10FDCF)
-F (..\board\pin_mux.h)(0x6B10FDCF)()
+I (..\board\pin_mux.h)(0x6B19084C)
+F (..\board\pin_mux.h)(0x6B19084C)()
 F (..\board\bsp_voice.c)(0x6B1130E5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/bsp_voice.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
@@ -1260,7 +1268,183 @@ I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
 I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
-F (..\source\hello_world.c)(0x6B1268E3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/hello_world.o -MMD)
+F (..\drivers\fsl_edma.c)(0x6B069225)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/fsl_edma.o -MMD)
+I (..\source\mcux_config.h)(0x6B0F7636)
+I (..\source\mcuxsdk_version.h)(0x6B0F7636)
+I (..\drivers\fsl_edma.h)(0x6B069225)
+I (..\drivers\fsl_common.h)(0x6B0F7636)
+I (..\device\fsl_device_registers.h)(0x6B0F7636)
+I (..\device\MCXA175.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ADC.h)(0x6B0F7636)
+I (..\device\MCXA175_COMMON.h)(0x6B0F7636)
+I (..\CMSIS\core_cm33.h)(0x6B0F7636)
+I (..\device\system_MCXA175.h)(0x6B0F7636)
+I (..\device\MCXA175_features.h)(0x6B0F7636)
+I (..\device\periph5\PERI_AOI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CAN.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CDOG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CRC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DEBUGMAILBOX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DIGTMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EIM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EQDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ERM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FLEXIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FREQME.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GLIKEY.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GPIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_I3C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_INPUTMUX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPCMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPDAC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPI2C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPSPI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPTMR.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPUART.h)(0x6B0F7636)
+I (..\device\periph5\PERI_MRCC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OPAMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OSTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PORT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PWM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_RTC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SCG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SMARTDMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SPC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SYSCON.h)(0x6B0F7636)
+I (..\device\periph5\PERI_TRDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_USB.h)(0x6B0F7636)
+I (..\device\periph5\PERI_UTICK.h)(0x6B0F7636)
+I (..\device\periph5\PERI_VBAT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WAKETIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WUU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
+I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
+I (..\drivers\fsl_clock.h)(0x6B0F7636)
+I (..\drivers\fsl_reset.h)(0x6B0F7636)
+I (..\drivers\fsl_edma_core.h)(0x6B069225)
+I (..\drivers\fsl_edma_soc.h)(0x6B069225)
+F (..\drivers\fsl_edma_soc.c)(0x6B069225)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/fsl_edma_soc.o -MMD)
+I (..\source\mcux_config.h)(0x6B0F7636)
+I (..\source\mcuxsdk_version.h)(0x6B0F7636)
+I (..\drivers\fsl_edma_soc.h)(0x6B069225)
+I (..\drivers\fsl_common.h)(0x6B0F7636)
+I (..\device\fsl_device_registers.h)(0x6B0F7636)
+I (..\device\MCXA175.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ADC.h)(0x6B0F7636)
+I (..\device\MCXA175_COMMON.h)(0x6B0F7636)
+I (..\CMSIS\core_cm33.h)(0x6B0F7636)
+I (..\device\system_MCXA175.h)(0x6B0F7636)
+I (..\device\MCXA175_features.h)(0x6B0F7636)
+I (..\device\periph5\PERI_AOI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CAN.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CDOG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CRC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DEBUGMAILBOX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DIGTMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EIM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EQDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ERM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FLEXIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FREQME.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GLIKEY.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GPIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_I3C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_INPUTMUX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPCMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPDAC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPI2C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPSPI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPTMR.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPUART.h)(0x6B0F7636)
+I (..\device\periph5\PERI_MRCC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OPAMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OSTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PORT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PWM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_RTC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SCG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SMARTDMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SPC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SYSCON.h)(0x6B0F7636)
+I (..\device\periph5\PERI_TRDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_USB.h)(0x6B0F7636)
+I (..\device\periph5\PERI_UTICK.h)(0x6B0F7636)
+I (..\device\periph5\PERI_VBAT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WAKETIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WUU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
+I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
+I (..\drivers\fsl_clock.h)(0x6B0F7636)
+I (..\drivers\fsl_reset.h)(0x6B0F7636)
+F (..\drivers\fsl_lpadc.c)(0x6B069226)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/fsl_lpadc.o -MMD)
+I (..\source\mcux_config.h)(0x6B0F7636)
+I (..\source\mcuxsdk_version.h)(0x6B0F7636)
+I (..\drivers\fsl_lpadc.h)(0x6B069226)
+I (..\drivers\fsl_common.h)(0x6B0F7636)
+I (..\device\fsl_device_registers.h)(0x6B0F7636)
+I (..\device\MCXA175.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ADC.h)(0x6B0F7636)
+I (..\device\MCXA175_COMMON.h)(0x6B0F7636)
+I (..\CMSIS\core_cm33.h)(0x6B0F7636)
+I (..\device\system_MCXA175.h)(0x6B0F7636)
+I (..\device\MCXA175_features.h)(0x6B0F7636)
+I (..\device\periph5\PERI_AOI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CAN.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CDOG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CRC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_CTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DEBUGMAILBOX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DIGTMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_DMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EIM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_EQDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_ERM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FLEXIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FMU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_FREQME.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GLIKEY.h)(0x6B0F7636)
+I (..\device\periph5\PERI_GPIO.h)(0x6B0F7636)
+I (..\device\periph5\PERI_I3C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_INPUTMUX.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPCMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPDAC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPI2C.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPSPI.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPTMR.h)(0x6B0F7636)
+I (..\device\periph5\PERI_LPUART.h)(0x6B0F7636)
+I (..\device\periph5\PERI_MRCC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OPAMP.h)(0x6B0F7636)
+I (..\device\periph5\PERI_OSTIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PORT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_PWM.h)(0x6B0F7636)
+I (..\device\periph5\PERI_RTC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SCG.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SMARTDMA.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SPC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_SYSCON.h)(0x6B0F7636)
+I (..\device\periph5\PERI_TRDC.h)(0x6B0F7636)
+I (..\device\periph5\PERI_USB.h)(0x6B0F7636)
+I (..\device\periph5\PERI_UTICK.h)(0x6B0F7636)
+I (..\device\periph5\PERI_VBAT.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WAKETIMER.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WUU.h)(0x6B0F7636)
+I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
+I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
+I (..\drivers\fsl_clock.h)(0x6B0F7636)
+I (..\drivers\fsl_reset.h)(0x6B0F7636)
+F (..\source\hello_world.c)(0x6B161C1B)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/hello_world.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
 I (..\board\app.h)(0x6B125A1F)
@@ -1337,7 +1521,7 @@ I (..\drivers\fsl_port.h)(0x6B0F7636)
 I (..\drivers\fsl_cmc.h)(0x6ADCEC90)
 I (..\drivers\fsl_wuu.h)(0x6ADCEC90)
 I (..\board\bsp_voice.h)(0x6B1100F9)
-F (..\source\panel_task.c)(0x6B1268E3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/panel_task.o -MMD)
+F (..\source\panel_task.c)(0x6B161C1B)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/panel_task.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
 I (..\source\panel_task.h)(0x6B0F7636)
@@ -1407,7 +1591,7 @@ I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
 I (..\drivers\fsl_gpio.h)(0x6B0F7636)
-I (..\source\battery_gauge.h)(0x6B0F7636)
+I (..\source\battery_gauge.h)(0x6B191491)
 F (..\source\imu_task.c)(0x6B0F7636)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/imu_task.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
@@ -1424,10 +1608,10 @@ I (..\rtos\portable\GCC\ARM_CM33_NTZ\non_secure\portmacrocommon.h)(0x6B0F7636)
 I (..\rtos\include\mpu_wrappers.h)(0x6B0F7636)
 I (..\rtos\include\task.h)(0x6B0F7636)
 I (..\rtos\include\list.h)(0x6B0F7636)
-F (..\source\battery_gauge.c)(0x6B0F7636)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/battery_gauge.o -MMD)
+F (..\source\battery_gauge.c)(0x6B191AEF)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/battery_gauge.o -MMD)
 I (..\source\mcux_config.h)(0x6B0F7636)
 I (..\source\mcuxsdk_version.h)(0x6B0F7636)
-I (..\source\battery_gauge.h)(0x6B0F7636)
+I (..\source\battery_gauge.h)(0x6B191491)
 I (..\rtos\include\FreeRTOS.h)(0x6B0F7636)
 I (..\rtos\config\FreeRTOSConfig.h)(0x6B0F7636)
 I (..\rtos\config\FreeRTOSConfig_Gen.h)(0x6B0F7636)
@@ -1439,7 +1623,8 @@ I (..\rtos\portable\GCC\ARM_CM33_NTZ\non_secure\portmacrocommon.h)(0x6B0F7636)
 I (..\rtos\include\mpu_wrappers.h)(0x6B0F7636)
 I (..\rtos\include\task.h)(0x6B0F7636)
 I (..\rtos\include\list.h)(0x6B0F7636)
-I (..\board\peripherals.h)(0x6B0F8FF6)
+I (..\board\peripherals.h)(0x6B19084C)
+I (..\drivers\fsl_edma.h)(0x6B069225)
 I (..\drivers\fsl_common.h)(0x6B0F7636)
 I (..\device\fsl_device_registers.h)(0x6B0F7636)
 I (..\device\MCXA175.h)(0x6B0F7636)
@@ -1494,6 +1679,9 @@ I (..\device\periph5\PERI_WWDT.h)(0x6B0F7636)
 I (..\drivers\fsl_common_arm.h)(0x6B0F7636)
 I (..\drivers\fsl_clock.h)(0x6B0F7636)
 I (..\drivers\fsl_reset.h)(0x6B0F7636)
+I (..\drivers\fsl_edma_core.h)(0x6B069225)
+I (..\drivers\fsl_edma_soc.h)(0x6B069225)
+I (..\drivers\fsl_lpadc.h)(0x6B069226)
 I (..\drivers\fsl_lpi2c.h)(0x6B0F7636)
 I (..\drivers\fsl_flexcan.h)(0x6B0F7636)
 F (..\source\imu.c)(0x6B0FAA49)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../board -I ../CMSIS -I ../CMSIS/m-profile -I ../component/uart -I ../device -I ../device/periph5 -I ../drivers -I ../source -I ../utilities -I ../utilities/debug_console_lite -I ../utilities/str -I ../rtos/include -I ../rtos/portable -I ../rtos/config -I ../rtos -I ../rtos/portable/GCC/ARM_CM33_NTZ/non_secure -I ../MDK -include ../source/mcux_config.h -include ../source/mcuxsdk_version.h -fno-common -fdata-sections -fno-builtin -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DDEBUG -DSDK_DEBUGCONSOLE="1" -DMCUX_META_BUILD -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES -DSDK_OS_FREE_RTOS-o debug/imu.o -MMD)

@@ -85,6 +85,15 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITDEBUG_UARTPINS_Panel_Data_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
                                                                      /* @} */
 
+/*! @name PORT2_6 (number 20), BAT_ADC
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_BAT_ADC_PORT PORT2               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_BAT_ADC_PIN 6U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_BAT_ADC_PIN_MASK (1U << 6U)      /*!<@brief PORT pin mask */
+                                                                  /* @} */
+
 /*! @name PORT1_8 (number 2), IMU_SDA
   @{ */
 

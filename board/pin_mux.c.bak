@@ -29,6 +29,10 @@ pin_labels:
 - {pin_num: '45', pin_signal: P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9/PWM1_X1/SmartDMA_PIO1/FREQME_CLK_OUT0, label: Pancel_Clock, identifier: PANCEL_CLOCK;Pancel_Clock}
 - {pin_num: '44', pin_signal: P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A3/FLEXIO0_D14/PWM1_A0/SmartDMA_PIO6/FREQME_CLK_OUT1, label: Panel_Data, identifier: Panel_Data}
 - {pin_num: '2', pin_signal: P1_8/WUU0_IN10/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16/SmartDMA_PIO4/I3C0_SDA, label: IMU_SDA, identifier: IMU_SDA}
+- {pin_num: '52', pin_signal: P0_3/TDI/LPUART0_TXD/LPSPI0_SDO/CT0_MAT1/UTICK_CAP1/FLEXIO0_D3/CMP0_OUT/CMP1_IN1/ADC0_A14, label: Voice_SET, identifier: Voice;Voice_SET}
+- {pin_num: '57', pin_signal: P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3, label: IMU_SET, identifier: IMU_SET}
+- {pin_num: '55', pin_signal: P0_17/LPI2C0_SCL/LPSPI0_PCS3/CT0_MAT1/UTICK_CAP3/FLEXIO0_D1/SmartDMA_PIO7/I3C0_SCL, label: Voice_DATA, identifier: Voice_DATA}
+- {pin_num: '56', pin_signal: P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/FLEXIO0_D8/ADC0_A16/CMP0_IN3, label: Voice_BUSY, identifier: Voice_BUSY}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -79,6 +83,11 @@ BOARD_InitDEBUG_UARTPins:
   - {pin_num: '59', peripheral: CAN0, signal: RX, pin_signal: P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/FLEXIO0_D11/CAN0_RXD/ADC0_A19/CMP0_IN1}
   - {pin_num: '4', peripheral: GPIO1, signal: 'GPIO, 10', pin_signal: P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18/SmartDMA_PIO6/CAN0_TXD/ADC1_A8, identifier: CAN0_SET,
     direction: OUTPUT}
+  - {pin_num: '52', peripheral: GPIO0, signal: 'GPIO, 3', pin_signal: P0_3/TDI/LPUART0_TXD/LPSPI0_SDO/CT0_MAT1/UTICK_CAP1/FLEXIO0_D3/CMP0_OUT/CMP1_IN1/ADC0_A14, identifier: Voice_SET,
+    direction: OUTPUT, pull_select: down}
+  - {pin_num: '55', peripheral: GPIO0, signal: 'GPIO, 17', pin_signal: P0_17/LPI2C0_SCL/LPSPI0_PCS3/CT0_MAT1/UTICK_CAP3/FLEXIO0_D1/SmartDMA_PIO7/I3C0_SCL, direction: OUTPUT}
+  - {pin_num: '56', peripheral: GPIO1, signal: 'GPIO, 0', pin_signal: P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/FLEXIO0_D8/ADC0_A16/CMP0_IN3,
+    direction: INPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -91,16 +100,24 @@ BOARD_InitDEBUG_UARTPins:
  * END ****************************************************************************************************************/
 void BOARD_InitDEBUG_UARTPins(void)
 {
+    /* PORT0: Peripheral clock is enabled */
+    CLOCK_EnableClock(kCLOCK_GatePORT0);
     /* PORT1: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GatePORT1);
     /* PORT2: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GatePORT2);
     /* PORT3: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GatePORT3);
+    /* GPIO0: Peripheral clock is enabled */
+    CLOCK_EnableClock(kCLOCK_GateGPIO0);
     /* GPIO1: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GateGPIO1);
     /* GPIO3: Peripheral clock is enabled */
     CLOCK_EnableClock(kCLOCK_GateGPIO3);
+    /* GPIO0 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kGPIO0_RST_SHIFT_RSTn);
+    /* PORT0 peripheral is released from reset */
+    RESET_ReleasePeripheralReset(kPORT0_RST_SHIFT_RSTn);
     /* GPIO1 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kGPIO1_RST_SHIFT_RSTn);
     /* PORT1 peripheral is released from reset */
@@ -120,8 +137,41 @@ void BOARD_InitDEBUG_UARTPins(void)
     /* PORT3 peripheral is released from reset */
     RESET_ReleasePeripheralReset(kPORT3_RST_SHIFT_RSTn);
 
+    /* PORT0_17 (pin 55) is configured as P0_17 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Voice_DATA_PORT, BOARD_INITDEBUG_UARTPINS_Voice_DATA_PIN, kPORT_MuxAlt0);
+
+    PORT0->PCR[17] = ((PORT0->PCR[17] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_IBE_MASK)))
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT0_3 (pin 52) is configured as P0_3 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Voice_SET_PORT, BOARD_INITDEBUG_UARTPINS_Voice_SET_PIN, kPORT_MuxAlt0);
+
+    PORT0->PCR[3] = ((PORT0->PCR[3] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_PS_MASK | PORT_PCR_IBE_MASK)))
+
+                     /* Pull Select: Enables internal pulldown resistor. */
+                     | PORT_PCR_PS(PCR_PS_ps0)
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT1_0 (pin 56) is configured as P1_0 */
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PORT, BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PIN, kPORT_MuxAlt0);
+
+    PORT1->PCR[0] = ((PORT1->PCR[0] &
+                      /* Mask bits to zero which are setting */
+                      (~(PORT_PCR_IBE_MASK)))
+
+                     /* Input Buffer Enable: Enables. */
+                     | PORT_PCR_IBE(PCR_IBE_ibe1));
+
     /* PORT1_1 (pin 57) is configured as P1_1 */
-    PORT_SetPinMux(PORT1, 1U, kPORT_MuxAlt0);
+    PORT_SetPinMux(BOARD_INITDEBUG_UARTPINS_IMU_SET_PORT, BOARD_INITDEBUG_UARTPINS_IMU_SET_PIN, kPORT_MuxAlt0);
 
     PORT1->PCR[1] = ((PORT1->PCR[1] &
                       /* Mask bits to zero which are setting */
@@ -291,12 +341,33 @@ void BOARD_InitDEBUG_UARTPins(void)
                      /* Input Buffer Enable: Enables. */
                      | PORT_PCR_IBE(PCR_IBE_ibe1));
 
-    gpio_pin_config_t gpio1_pin57_config = {
+    gpio_pin_config_t Voice_SET_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO0_3 (pin 52)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Voice_SET_GPIO, BOARD_INITDEBUG_UARTPINS_Voice_SET_PIN, &Voice_SET_config);
+
+    gpio_pin_config_t Voice_DATA_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO0_17 (pin 55)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Voice_DATA_GPIO, BOARD_INITDEBUG_UARTPINS_Voice_DATA_PIN, &Voice_DATA_config);
+
+    gpio_pin_config_t Voice_BUSY_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO1_0 (pin 56)  */
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_Voice_BUSY_GPIO, BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PIN, &Voice_BUSY_config);
+
+    gpio_pin_config_t IMU_SET_config = {
         .pinDirection = kGPIO_DigitalOutput,
         .outputLogic = 0U
     };
     /* Initialize GPIO functionality on pin PIO1_1 (pin 57)  */
-    GPIO_PinInit(GPIO1, 1U, &gpio1_pin57_config);
+    GPIO_PinInit(BOARD_INITDEBUG_UARTPINS_IMU_SET_GPIO, BOARD_INITDEBUG_UARTPINS_IMU_SET_PIN, &IMU_SET_config);
 
     gpio_pin_config_t gpio1_pin62_config = {
         .pinDirection = kGPIO_DigitalInput,

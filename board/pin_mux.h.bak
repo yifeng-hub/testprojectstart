@@ -103,6 +103,21 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITDEBUG_UARTPINS_IMU_SCL_PIN_MASK (1U << 9U)      /*!<@brief PORT pin mask */
                                                                   /* @} */
 
+/*! @name PORT1_1 (number 57), IMU_SET
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_GPIO GPIO1               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_GPIO_PIN 1U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_GPIO_PIN_MASK (1U << 1U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_PIN 1U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_IMU_SET_PIN_MASK (1U << 1U)      /*!<@brief PORT pin mask */
+                                                                  /* @} */
+
 /*! @name PORT1_10 (number 4), CAN0_SET
   @{ */
 
@@ -117,6 +132,50 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN 10U                   /*!<@brief PORT pin number */
 #define BOARD_INITDEBUG_UARTPINS_CAN0_SET_PIN_MASK (1U << 10U)      /*!<@brief PORT pin mask */
                                                                     /* @} */
+
+/*! @name PORT0_3 (number 52), Voice_SET
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_GPIO GPIO0               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_GPIO_PIN 3U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_GPIO_PIN_MASK (1U << 3U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_PORT PORT0               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_PIN 3U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_SET_PIN_MASK (1U << 3U)      /*!<@brief PORT pin mask */
+                                                                    /* @} */
+
+/*! @name PORT0_17 (number 55), Voice_DATA
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_GPIO GPIO0                /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_INIT_GPIO_VALUE 0U        /*!<@brief GPIO output initial state */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_GPIO_PIN 17U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_GPIO_PIN_MASK (1U << 17U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_PORT PORT0                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_PIN 17U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_DATA_PIN_MASK (1U << 17U)      /*!<@brief PORT pin mask */
+                                                                      /* @} */
+
+/*! @name PORT1_0 (number 56), Voice_BUSY
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_GPIO GPIO1               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_GPIO_PIN 0U              /*!<@brief GPIO pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_GPIO_PIN_MASK (1U << 0U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PORT PORT1               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PIN 0U                   /*!<@brief PORT pin number */
+#define BOARD_INITDEBUG_UARTPINS_Voice_BUSY_PIN_MASK (1U << 0U)      /*!<@brief PORT pin mask */
+                                                                     /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.

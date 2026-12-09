@@ -1228,7 +1228,6 @@ settings:
 - {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.FLEXCAN0_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
-- {id: MRCC.LPI2C2_CLKDIV.scale, value: '1'}
 - {id: MRCC.LPI2C2_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.TRACE_CLKDIV.scale, value: '2', locked: true}
 - {id: PLL1CLKDIV_SYSCON_PLL1CLKDIV_HALT, value: RUN}

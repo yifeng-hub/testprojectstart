@@ -47,6 +47,7 @@
                <pin_label pin_num="57" pin_signal="P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9/ADC0_A17/CMP1_IN3" label="IMU_SET" identifier="IMU_SET"/>
                <pin_label pin_num="55" pin_signal="P0_17/LPI2C0_SCL/LPSPI0_PCS3/CT0_MAT1/UTICK_CAP3/FLEXIO0_D1/SmartDMA_PIO7/I3C0_SCL" label="Voice_DATA" identifier="Voice_DATA"/>
                <pin_label pin_num="56" pin_signal="P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/FLEXIO0_D8/ADC0_A16/CMP0_IN3" label="Voice_BUSY" identifier="Voice_BUSY"/>
+               <pin_label pin_num="20" pin_signal="P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14/SmartDMA_PIO30/ADC1_A3" label="BAT_ADC" identifier="BAT_ADC"/>
             </pin_labels>
             <external_user_signals>
                <properties/>
@@ -644,6 +645,7 @@
                </dependencies>
                <clock_sources/>
                <clock_outputs>
+                  <clock_output id="ADC_clock.outFreq" value="22.5 MHz" locked="false" accuracy=""/>
                   <clock_output id="BUS_clock.outFreq" value="90 MHz" locked="false" accuracy=""/>
                   <clock_output id="CLK_1M_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
                   <clock_output id="CLK_45M_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
@@ -670,12 +672,14 @@
                   <setting id="PLL_MODE" value="Normal" locked="false"/>
                   <setting id="SCGMode" value="PLL1" locked="false"/>
                   <setting id="VDD_CORE" value="voltage_1v2" locked="false"/>
+                  <setting id="ADC_CLKDIV_MRCC0_MRCC_ADC_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="FLEXCAN0_CLKDIV_MRCC0_MRCC_FLEXCAN0_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="FROHFDIV_SYSCON_FROHFDIV_HALT" value="RUN" locked="false"/>
                   <setting id="FROLFDIV_SYSCON_FROLFDIV_HALT" value="RUN" locked="false"/>
                   <setting id="LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT" value="ON" locked="false"/>
                   <setting id="LPI2C2_CLKDIV_MRCC0_MRCC_LPI2C2_CLKDIV_HALT" value="ON" locked="false"/>
-                  <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
+                  <setting id="MRCC.ADC_CLKDIV.scale" value="2" locked="true"/>
+                  <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.FRO_HF_clock" locked="false"/>
                   <setting id="MRCC.FLEXCAN0_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
                   <setting id="MRCC.LPI2C1_CLKSEL.sel" value="SCG.CLK_1M_clock" locked="false"/>
                   <setting id="MRCC.LPI2C2_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
@@ -761,6 +765,16 @@
       </dcdx>
       <periphs name="Peripherals" version="15.0" enabled="true" update_project_code="true">
          <dependencies>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpadc" description="工具链/IDE工程中未找到LPADC Driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpadc" description="工具链/IDE工程不支持LPADC Driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="greaterOrEqual">
+                  <data type="Version" maxValue="2.11.99">2.8.1</data>
+               </feature>
+            </dependency>
             <dependency resourceType="SWComponent" resourceId="platform.drivers.lpi2c" description="工具链/IDE工程中未找到LPI2C Driver。工程不会被编译！" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data type="Boolean">true</data>
@@ -781,9 +795,14 @@
                   <data type="Version">2.16.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="外围设备工具需要 Clocks 工具，但它已被禁用。" problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.edma4" description="工具链/IDE工程中未找到EDMA Driver (deprecated)。工程不会被编译！" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
-                  <data>true</data>
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.edma4" description="工具链/IDE工程不支持EDMA Driver (deprecated)版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="greaterOrEqual">
+                  <data type="Version" maxValue="2.10.99">2.9.0</data>
                </feature>
             </dependency>
          </dependencies>
@@ -799,6 +818,16 @@
                <description></description>
                <options/>
                <dependencies>
+                  <dependency resourceType="ClockOutput" resourceId="ADC_clock" description="ADC_clock is inactive." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="ADC1.adc_se.3A" description="Signal channel 3A is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
                   <dependency resourceType="ClockOutput" resourceId="LPI2C1_clock" description="LPI2C1_clock is inactive." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
                      <feature name="frequency" evaluation="greaterThan">
                         <data type="Frequency" unit="Hz">0</data>
@@ -857,7 +886,7 @@
                         <array name="interrupts"/>
                      </config_set>
                   </instance>
-                  <instance name="ADC1" uuid="8dad3a0f-65d5-40d0-b963-aff58f03e69e" type="lpadc" type_id="lpadc_2.8.1" mode="LPADC" peripheral="ADC1" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                  <instance name="ADC1" uuid="8dad3a0f-65d5-40d0-b963-aff58f03e69e" type="lpadc" type_id="lpadc_2.8.1" mode="LPADC" peripheral="ADC1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
                      <config_set name="fsl_lpadc">
                         <struct name="lpadcConfig">
                            <setting name="clockSource" value="AsynchronousFunctionClock"/>
@@ -867,7 +896,7 @@
                            <setting name="conversionAverageMode" value="kLPADC_ConversionAverage1"/>
                            <setting name="offsetCalibration" value="no"/>
                            <setting name="autoCalibrate" value="false"/>
-                           <setting name="enableAnalogPreliminary" value="false"/>
+                           <setting name="enableAnalogPreliminary" value="true"/>
                            <setting name="powerUpDelay" value="0x80"/>
                            <setting name="referenceVoltageSource" value="kLPADC_ReferenceVoltageAlt1"/>
                            <setting name="powerLevelMode" value="kLPADC_PowerLevelAlt1"/>
@@ -875,10 +904,36 @@
                            <setting name="enableConvPause" value="false"/>
                            <setting name="convPauseDelay" value="0"/>
                            <setting name="FIFOWatermark" value="0"/>
-                           <setting name="FIFOWatermarkDMA" value="false"/>
+                           <setting name="FIFOWatermarkDMA" value="true"/>
                         </struct>
-                        <array name="lpadcConvCommandConfig"/>
-                        <array name="lpadcConvTriggerConfig"/>
+                        <array name="lpadcConvCommandConfig">
+                           <struct name="0">
+                              <setting name="user_commandId" value=""/>
+                              <setting name="commandId" value="1"/>
+                              <setting name="chainedNextCommandNumber" value="1"/>
+                              <setting name="sampleChannelMode" value="kLPADC_SampleChannelSingleEndSideA"/>
+                              <setting name="channelNumber" value="A.3"/>
+                              <setting name="enableAutoChannelIncrement" value="false"/>
+                              <setting name="loopCount" value="0"/>
+                              <setting name="hardwareAverageMode" value="kLPADC_HardwareAverageCount1"/>
+                              <setting name="sampleTimeMode" value="kLPADC_SampleTimeADCK131"/>
+                              <setting name="hardwareCompareMode" value="kLPADC_HardwareCompareDisabled"/>
+                              <setting name="hardwareCompareValueHigh" value="0"/>
+                              <setting name="hardwareCompareValueLow" value="0"/>
+                              <setting name="conversionResoultuionMode" value="kLPADC_ConversionResolutionStandard"/>
+                              <setting name="enableWaitTrigger" value="false"/>
+                           </struct>
+                        </array>
+                        <array name="lpadcConvTriggerConfig">
+                           <struct name="0">
+                              <setting name="user_triggerId" value=""/>
+                              <setting name="triggerId" value="0"/>
+                              <setting name="targetCommandId" value="1"/>
+                              <setting name="delayPower" value="0"/>
+                              <setting name="priority" value="false"/>
+                              <setting name="enableHardwareTrigger" value="true"/>
+                           </struct>
+                        </array>
                         <struct name="IRQ_cfg">
                            <set name="interrupt_type">
                               <selected/>
@@ -1148,6 +1203,88 @@
                               </struct>
                            </array>
                         </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="DMA0" uuid="61f69d89-b1f5-4bbd-a335-fc58a5f55c87" type="edma4" type_id="edma4_2.9.0" mode="general" peripheral="DMA0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="fsl_edma">
+                        <array name="dmamux_devices"/>
+                        <struct name="common_settings">
+                           <struct name="vars"/>
+                           <setting name="enableHaltOnError" value="true"/>
+                           <setting name="enableDebugMode" value="false"/>
+                           <setting name="enableRoundRobinArbitration" value="fixedPriority"/>
+                           <setting name="enableGlobalChannelLink" value="true"/>
+                           <setting name="enableMasterIdReplication" value="false"/>
+                        </struct>
+                        <array name="dma_table">
+                           <struct name="0"/>
+                        </array>
+                        <array name="edma_channels">
+                           <struct name="0">
+                              <setting name="apiMode" value="nontrans"/>
+                              <struct name="edma_channel">
+                                 <setting name="channel_prefix_id" value="CH0"/>
+                                 <setting name="uid" value="1796802191458"/>
+                                 <setting name="eDMAn" value="0"/>
+                                 <setting name="eDMA_source" value="kDma0RequestMuxAdc1FifoRequest"/>
+                                 <setting name="init_channel_priority" value="false"/>
+                                 <struct name="edma_channel_Preemption">
+                                    <setting name="enableChannelPreemption" value="false"/>
+                                    <setting name="enablePreemptAbility" value="false"/>
+                                    <setting name="channelPriority" value="0"/>
+                                 </struct>
+                                 <setting name="masterIdReplicationEnable" value="noInit"/>
+                                 <setting name="protectionLevel" value="noInit"/>
+                              </struct>
+                              <setting name="resetChannel" value="true"/>
+                              <setting name="enableChannelRequest" value="true"/>
+                              <setting name="enableAsyncRequest" value="false"/>
+                              <setting name="nontransEnable" value="false"/>
+                              <struct name="nontrans_config">
+                                 <setting name="uid" value="1796802191475"/>
+                                 <setting name="tcdID" value="CH0_transfer"/>
+                                 <setting name="ssize" value="kEDMA_TransferSize1Bytes"/>
+                                 <setting name="saddr_expr" value="&amp;srcAddr0[0]"/>
+                                 <setting name="saddr_def" value="AT_NONCACHEABLE_SECTION_ALIGN_INIT(extern uint32_t srcAddr0[], N_bytes);"/>
+                                 <setting name="soff" value="sizeof(srcAddr0[0])"/>
+                                 <setting name="soff_def" value=""/>
+                                 <setting name="smod" value="kEDMA_ModuloDisable"/>
+                                 <setting name="dsize" value="kEDMA_TransferSize1Bytes"/>
+                                 <setting name="daddr_expr" value="&amp;destAddr0[0]"/>
+                                 <setting name="daddr_def" value="AT_NONCACHEABLE_SECTION_ALIGN_INIT(extern uint32_t destAddr0[], N_bytes);"/>
+                                 <setting name="doff" value="sizeof(destAddr0[0])"/>
+                                 <setting name="doff_def" value=""/>
+                                 <setting name="dmod" value="kEDMA_ModuloDisable"/>
+                                 <setting name="nbytes" value="1"/>
+                                 <struct name="MLconfig">
+                                    <setting name="offsetType" value="disabled"/>
+                                    <setting name="mloff" value="0"/>
+                                 </struct>
+                                 <setting name="enableChannelLinkMinor" value="false"/>
+                                 <setting name="linkedChannelMinor" value="1796802191458"/>
+                                 <setting name="citer" value="1"/>
+                                 <setting name="slast" value="0"/>
+                                 <setting name="dlast" value="0"/>
+                                 <setting name="enableChannelLinkMajor" value="false"/>
+                                 <setting name="linkedChannelMajor" value="1796802191458"/>
+                              </struct>
+                              <setting name="enableAutoStop" value="false"/>
+                              <setting name="init_bandwidth" value="false"/>
+                              <setting name="bandwidth" value="kEDMA_BandwidthStallNone"/>
+                              <setting name="no_init_uid" value="1796802191476"/>
+                              <set name="channel_enabled_interrupts">
+                                 <selected/>
+                              </set>
+                              <setting name="init_interruptsEnable" value="false"/>
+                              <struct name="interrupt_channel">
+                                 <setting name="IRQn" value="DMA_CH0_IRQn"/>
+                                 <setting name="enable_interrrupt" value="enabled"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                                 <setting name="enable_custom_name" value="false"/>
+                              </struct>
+                           </struct>
+                        </array>
                      </config_set>
                   </instance>
                </instances>

@@ -1195,6 +1195,7 @@ void BOARD_BootClockFROHF180M(void)
 name: BOARD_BootClockPLL180M
 called_from_default_init: true
 outputs:
+- {id: ADC_clock.outFreq, value: 22.5 MHz}
 - {id: BUS_clock.outFreq, value: 90 MHz}
 - {id: CLK_1M_clock.outFreq, value: 1 MHz}
 - {id: CLK_45M_clock.outFreq, value: 45 MHz}
@@ -1220,12 +1221,14 @@ settings:
 - {id: PLL_MODE, value: Normal}
 - {id: SCGMode, value: PLL1}
 - {id: VDD_CORE, value: voltage_1v2}
+- {id: ADC_CLKDIV_MRCC0_MRCC_ADC_CLKDIV_HALT, value: 'ON'}
 - {id: FLEXCAN0_CLKDIV_MRCC0_MRCC_FLEXCAN0_CLKDIV_HALT, value: 'ON'}
 - {id: FROHFDIV_SYSCON_FROHFDIV_HALT, value: RUN}
 - {id: FROLFDIV_SYSCON_FROLFDIV_HALT, value: RUN}
 - {id: LPI2C1_CLKDIV_MRCC0_MRCC_LPI2C1_CLKDIV_HALT, value: 'ON'}
 - {id: LPI2C2_CLKDIV_MRCC0_MRCC_LPI2C2_CLKDIV_HALT, value: 'ON'}
-- {id: MRCC.ADC_CLKSEL.sel, value: SCG.CLK_1M_clock}
+- {id: MRCC.ADC_CLKDIV.scale, value: '2', locked: true}
+- {id: MRCC.ADC_CLKSEL.sel, value: SCG.FRO_HF_clock}
 - {id: MRCC.FLEXCAN0_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
 - {id: MRCC.LPI2C1_CLKSEL.sel, value: SCG.CLK_1M_clock}
 - {id: MRCC.LPI2C2_CLKSEL.sel, value: SYSCON.FRO_HF_DIV_clock}
@@ -1273,8 +1276,8 @@ void BOARD_BootClockPLL180M_InitClockModule(clock_module_t module)
             CLOCK_AttachClk(kPll1Clk_to_MAIN_CLK);/* !< Switch MAIN_CLK to kPll1Clk */
             break;
         case kClockModule_ADCClk:
-            CLOCK_AttachClk(kCLK_1M_to_ADC);               /* !< Switch ADC to CLK_1M */
-            CLOCK_HaltClockDiv(kCLOCK_DivADC);             /* !< Halt undefined divider  */
+            CLOCK_AttachClk(kFRO_HF_to_ADC);               /* !< Switch ADC to FRO_HF */
+            CLOCK_SetClockDiv(kCLOCK_DivADC, 2U);          /* !< Set MRCC.ADC_CLKDIV divider to value 2 */
             break;
         case kClockModule_CLKOUT:
             CLOCK_AttachClk(kNONE_to_CLKOUT);              /* !< Switch CLKOUT to  */

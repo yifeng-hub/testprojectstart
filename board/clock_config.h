@@ -523,7 +523,7 @@ void BOARD_BootClockFROHF180M(void);
 #define BOARD_BOOTCLOCKPLL180M_CORE_CLOCK         180000000U  /*!< Core clock frequency: 180000000Hz */
 
 /* Clock outputs (values are in Hz): */
-#define BOARD_BOOTCLOCKPLL180M_ADC_CLOCK              0UL            /* Clock consumers of ADC_clock output : ADC0, ADC1 */
+#define BOARD_BOOTCLOCKPLL180M_ADC_CLOCK              22500000UL     /* Clock consumers of ADC_clock output : ADC0, ADC1 */
 #define BOARD_BOOTCLOCKPLL180M_BUS_CLOCK              90000000UL     /* Clock consumers of BUS_clock output : OPAMP0 */
 #define BOARD_BOOTCLOCKPLL180M_CLK16K_0_CLOCK         0UL            /* Clock consumers of CLK16K_0_clock output : CMP0, LPTMR0, RTC0, TDET0, WAKETIMER0, WUU0 */
 #define BOARD_BOOTCLOCKPLL180M_CLK16K_1_CLOCK         0UL            /* Clock consumers of CLK16K_1_clock output : CMP1, WAKETIMER0 */
