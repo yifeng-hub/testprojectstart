@@ -25,6 +25,7 @@
 "debug\hello_world.o"
 "debug\panel_task.o"
 "debug\imu_task.o"
+"debug\bluetooth_task.o"
 "debug\battery_gauge.o"
 "debug\imu.o"
 "debug\heap_4.o"

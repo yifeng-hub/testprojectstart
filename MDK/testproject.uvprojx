@@ -941,6 +941,11 @@
               <FilePath>..\source\imu_task.c</FilePath>
             </File>
             <File>
+              <FileName>bluetooth_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\bluetooth_task.c</FilePath>
+            </File>
+            <File>
               <FileName>battery_gauge.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\battery_gauge.c</FilePath>
@@ -2027,6 +2032,11 @@
               <FileName>imu_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\imu_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>bluetooth_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\bluetooth_task.c</FilePath>
             </File>
             <File>
               <FileName>battery_gauge.c</FileName>

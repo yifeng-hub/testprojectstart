@@ -29,5 +29,5 @@ debug/hardware_init.o: ..\board\hardware_init.c ..\source\mcux_config.h \
   ..\drivers\fsl_common_arm.h ..\drivers\fsl_clock.h \
   ..\drivers\fsl_reset.h ..\drivers\fsl_edma_core.h \
   ..\drivers\fsl_edma_soc.h ..\drivers\fsl_lpadc.h \
-  ..\drivers\fsl_lpi2c.h ..\drivers\fsl_flexcan.h ..\board\board.h \
-  ..\board\clock_config.h ..\drivers\fsl_gpio.h
+  ..\drivers\fsl_lpi2c.h ..\drivers\fsl_flexcan.h ..\drivers\fsl_port.h \
+  ..\board\board.h ..\board\clock_config.h ..\drivers\fsl_gpio.h
