@@ -18,7 +18,7 @@
           <Vendor>NXP</Vendor>
           <PackID>NXP.MCXA175_DFP.26.09.00</PackID>
           <PackURL>https://mcuxpresso.nxp.com/cmsis_pack/repo/</PackURL>
-          <Cpu>IRAM(0x20000000,0x01e000) IRAM2(0x04000000,0x2000) IROM(0x03000000,0x2000) IROM2(0x00000000,0x07e000) XRAM(0x04002000,0x2000) CPUTYPE("Cortex-M33") FPU3(SFPU) DSP CLOCK(12000000) ELITTLE</Cpu>
+          <Cpu>IRAM(0x20000000,0x01e000) IRAM2(0x04000000,0x2000) IROM(0x03000000,0x2000) IROM2(0x00010000,0x030000) XRAM(0x04002000,0x2000) CPUTYPE("Cortex-M33") FPU3(SFPU) DSP CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
           <FlashDriverDll>UL2V8M(-S0 -C0 -P0 -FD20000000 -FC1000 -FN1 -FF0MCXA_512 -FS00 -FL07E000 -FP0($$Device:MCXA175VLH$devices\MCXA175\arm\MCXA_512.FLM))</FlashDriverDll>
@@ -368,7 +368,7 @@
             <noStLib>0</noStLib>
             <RepFail>1</RepFail>
             <useFile>0</useFile>
-            <TextAddressRange>0x00000000</TextAddressRange>
+            <TextAddressRange>0x00010000</TextAddressRange>
             <DataAddressRange>0x20040000</DataAddressRange>
             <pXoBase></pXoBase>
             <ScatterFile>..\device\arm\MCXA175_flash.scf</ScatterFile>
@@ -1111,7 +1111,7 @@
           <Vendor>NXP</Vendor>
           <PackID>NXP.MCXA175_DFP.26.09.00</PackID>
           <PackURL>https://mcuxpresso.nxp.com/cmsis_pack/repo/</PackURL>
-          <Cpu>IRAM(0x20000000,0x01e000) IRAM2(0x04000000,0x2000) IROM(0x03000000,0x2000) IROM2(0x00000000,0x07e000) XRAM(0x04002000,0x2000) CPUTYPE("Cortex-M33") FPU3(SFPU) DSP CLOCK(12000000) ELITTLE</Cpu>
+          <Cpu>IRAM(0x20000000,0x01e000) IRAM2(0x04000000,0x2000) IROM(0x03000000,0x2000) IROM2(0x00010000,0x030000) XRAM(0x04002000,0x2000) CPUTYPE("Cortex-M33") FPU3(SFPU) DSP CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
           <FlashDriverDll>UL2V8M(-S0 -C0 -P0 -FD20000000 -FC1000 -FN1 -FF0MCXA_512 -FS00 -FL07E000 -FP0($$Device:MCXA175VLH$devices\MCXA175\arm\MCXA_512.FLM))</FlashDriverDll>
@@ -1461,7 +1461,7 @@
             <noStLib>0</noStLib>
             <RepFail>1</RepFail>
             <useFile>0</useFile>
-            <TextAddressRange>0x00000000</TextAddressRange>
+            <TextAddressRange>0x00010000</TextAddressRange>
             <DataAddressRange>0x20040000</DataAddressRange>
             <pXoBase></pXoBase>
             <ScatterFile>..\device/arm/MCXA175_flash.scf</ScatterFile>

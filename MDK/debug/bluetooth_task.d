@@ -27,8 +27,8 @@ debug/bluetooth_task.o: ..\source\bluetooth_task.c \
   ..\device\periph5\PERI_UTICK.h ..\device\periph5\PERI_VBAT.h \
   ..\device\periph5\PERI_WAKETIMER.h ..\device\periph5\PERI_WUU.h \
   ..\device\periph5\PERI_WWDT.h ..\drivers\fsl_common_arm.h \
-  ..\drivers\fsl_reset.h \
-  ..\utilities\debug_console_lite\fsl_debug_console.h \
+  ..\drivers\fsl_reset.h ..\drivers\fsl_edma.h \
+  ..\drivers\fsl_edma_core.h ..\drivers\fsl_edma_soc.h \
   ..\drivers\fsl_lpuart.h ..\drivers\fsl_port.h \
   ..\rtos\include\FreeRTOS.h ..\rtos\config\FreeRTOSConfig.h \
   ..\rtos\config\FreeRTOSConfig_Gen.h ..\rtos\include\projdefs.h \

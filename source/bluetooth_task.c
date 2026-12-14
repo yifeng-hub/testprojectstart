@@ -4,7 +4,7 @@
 #include <string.h>
 
 #include "fsl_clock.h"
-#include "fsl_debug_console.h"
+#include "fsl_edma.h"
 #include "fsl_lpuart.h"
 #include "fsl_port.h"
 #include "fsl_reset.h"
@@ -12,64 +12,116 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
-/* 蓝牙硬件引脚定义（对应原理图 MCXA175VLH -> MX-01P） */
-#define BT_UART_BASE            LPUART4
-#define BT_UART_INSTANCE        4U
-#define BT_UART_PORT            PORT3
-#define BT_UART_TX_PIN          27U     /* P3_27 (Pin 34): MCU_UART4_TX */
-#define BT_UART_RX_PIN          28U     /* P3_28 (Pin 33): MCU_UART4_RX */
-#define BT_UART_BAUD            115200U /* MX-01P 出厂默认波特率 115200bps */
+/* 蓝牙硬件引脚与串口定义（对应原理图 MCXA175VLH -> MX-01P） */
+#define BT_UART_BASE              LPUART4
+#define BT_UART_INSTANCE          4U
+#define BT_UART_PORT              PORT3
+#define BT_UART_TX_PIN            27U     /* P3_27 (Pin 34): MCU_UART4_TX */
+#define BT_UART_RX_PIN            28U     /* P3_28 (Pin 33): MCU_UART4_RX */
+#define BT_UART_BAUD              115200U /* MX-01P 出厂默认波特率 115200bps */
 
-#define BT_RING_BUF_SIZE        256U
-#define BT_RX_LINE_MAX          64U
+/* 蓝牙 RX DMA0 通道配置（DMA0_CH0 已被电量计 ADC1 使用，这里使用 DMA0_CH1） */
+#define BT_RX_DMA_BASE            DMA0
+#define BT_RX_DMA_CHANNEL         1U
+#define BT_RX_DMA_REQUEST         kDma0RequestLPUART4Rx
+#define BT_RX_DMA_RING_SIZE       256U
 
-/* 蓝牙任务参数 */
+/* 非阻塞接收空闲判帧时间 (ms)：距最后一个字节超过此时间则认为一包收完整 */
+#define BT_RX_IDLE_MS             10U
+
+/* 蓝牙任务参数（1ms 周期轮询，收发全程微秒级非阻塞） */
 #define BLUETOOTH_TASK_STACK      512U
 #define BLUETOOTH_TASK_PRIORITY   (tskIDLE_PRIORITY + 1U)
-#define BLUETOOTH_TASK_PERIOD_MS  1000U
+#define BLUETOOTH_TASK_PERIOD_MS  1U
+#define BLUETOOTH_TEST_TX_MS      1000U
 
-char g_bt_name[32];
+uint8_t g_bt_tx_buf[BT_TX_BUF_SIZE + 1U];
+size_t  g_bt_tx_len = 0U;
+uint8_t g_bt_rx_buf[BT_RX_BUF_SIZE + 1U];
+size_t  g_bt_rx_len = 0U;
 
 static lpuart_handle_t s_uart;
-static uint8_t s_ring[BT_RING_BUF_SIZE];
-static char s_bt_rx_raw[BT_RX_LINE_MAX]; /* 保存最近一次原始回包，便于调试观察 */
+static volatile bool s_tx_busy = false;
+static bool s_uart_ready       = false;
+static bluetooth_packet_handler_t s_packet_handler = NULL;
+
+/* DMA0_CH1 循环接收环形缓冲区及软件读指针 */
+static uint8_t s_rx_dma_ring[BT_RX_DMA_RING_SIZE];
+static size_t s_rx_dma_read_idx = 0U;
+
+/* 非阻塞拼包暂存区 */
+static uint8_t s_rx_acc[BT_RX_BUF_SIZE];
+static size_t s_rx_acc_len       = 0U;
+static TickType_t s_rx_last_tick = 0U;
 
 static void uart_callback(LPUART_Type *base, lpuart_handle_t *handle, status_t status, void *userData)
 {
     (void)base;
     (void)handle;
-    (void)status;
     (void)userData;
+
+    if (status == kStatus_LPUART_TxIdle)
+    {
+        s_tx_busy = false;
+    }
 }
 
-static size_t bt_ring_read(uint8_t *dst, size_t max_len)
+static void bt_rx_dma_init(void)
 {
-    size_t avail = LPUART_TransferGetRxRingBufferLength(BT_UART_BASE, &s_uart);
-    if ((avail == 0U) || (max_len == 0U))
+    edma_transfer_config_t transferConfig;
+
+    s_rx_dma_read_idx = 0U;
+    s_rx_acc_len      = 0U;
+    (void)memset(s_rx_dma_ring, 0, sizeof(s_rx_dma_ring));
+
+    /* DMA0 已由 BOARD_InitPeripherals() 完成全局初始化，此处仅配置 CH1 循环接收 */
+    EDMA_DisableChannelRequest(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL);
+    EDMA_ResetChannel(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL);
+    EDMA_SetChannelMux(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL, BT_RX_DMA_REQUEST);
+
+    EDMA_PrepareTransfer(&transferConfig,
+                         (void *)(uintptr_t)LPUART_GetDataRegisterAddress(BT_UART_BASE),
+                         sizeof(uint8_t),
+                         (void *)(uintptr_t)s_rx_dma_ring,
+                         sizeof(uint8_t),
+                         sizeof(uint8_t),
+                         sizeof(s_rx_dma_ring),
+                         kEDMA_PeripheralToMemory);
+    EDMA_SetTransferConfig(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL, &transferConfig, NULL);
+    EDMA_SetMajorOffsetConfig(BT_RX_DMA_BASE,
+                              BT_RX_DMA_CHANNEL,
+                              0,
+                              -(int32_t)sizeof(s_rx_dma_ring));
+    EDMA_EnableAutoStopRequest(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL, false);
+    EDMA_EnableChannelRequest(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL);
+
+    LPUART_EnableRxDMA(BT_UART_BASE, true);
+}
+
+static size_t bt_dma_ring_read(uint8_t *dst, size_t max_len)
+{
+    if ((dst == NULL) || (max_len == 0U))
     {
         return 0U;
     }
 
-    if (avail > max_len)
+    /* 若硬件出现接收溢出，及时清除标志避免后续 RX DMA 请求停滞 */
+    if ((LPUART_GetStatusFlags(BT_UART_BASE) & (uint32_t)kLPUART_RxOverrunFlag) != 0U)
     {
-        avail = max_len;
+        (void)LPUART_ClearStatusFlags(BT_UART_BASE, (uint32_t)kLPUART_RxOverrunFlag);
     }
 
-    lpuart_transfer_t xfer = {
-        .data     = dst,
-        .dataSize = avail,
-    };
-    size_t received = 0U;
-    (void)LPUART_TransferReceiveNonBlocking(BT_UART_BASE, &s_uart, &xfer, &received);
-    return received;
-}
+    uint32_t remaining = EDMA_GetRemainingMajorLoopCount(BT_RX_DMA_BASE, BT_RX_DMA_CHANNEL);
+    size_t write_idx   = (sizeof(s_rx_dma_ring) - remaining) % sizeof(s_rx_dma_ring);
+    size_t count       = 0U;
 
-static void bt_ring_flush(void)
-{
-    uint8_t dump[32];
-    while (bt_ring_read(dump, sizeof(dump)) > 0U)
+    while ((s_rx_dma_read_idx != write_idx) && (count < max_len))
     {
+        dst[count++]      = s_rx_dma_ring[s_rx_dma_read_idx];
+        s_rx_dma_read_idx = (s_rx_dma_read_idx + 1U) % sizeof(s_rx_dma_ring);
     }
+
+    return count;
 }
 
 bool BluetoothInit(void)
@@ -100,111 +152,151 @@ bool BluetoothInit(void)
         return false;
     }
 
-    /* 3. 创建异步传输句柄并启动环形接收缓冲区 */
+    /* 3. 创建异步发送句柄（仅 TX 使用中断），并启动 DMA0_CH1 循环接收 */
+    s_tx_busy = false;
     LPUART_TransferCreateHandle(BT_UART_BASE, &s_uart, uart_callback, NULL);
-    LPUART_TransferStartRingBuffer(BT_UART_BASE, &s_uart, s_ring, sizeof(s_ring));
+    bt_rx_dma_init();
+
+    s_uart_ready = true;
+    return true;
+}
+
+void Bluetooth_SetPacketHandler(bluetooth_packet_handler_t handler)
+{
+    s_packet_handler = handler;
+}
+
+bool Bluetooth_IsTxBusy(void)
+{
+    return s_tx_busy;
+}
+
+bool Bluetooth_Send(const void *data, size_t len)
+{
+    if (!s_uart_ready || (data == NULL) || (len == 0U) || (len > BT_TX_BUF_SIZE))
+    {
+        return false;
+    }
+
+    taskENTER_CRITICAL();
+    if (s_tx_busy)
+    {
+        taskEXIT_CRITICAL();
+        return false;
+    }
+    s_tx_busy = true;
+    taskEXIT_CRITICAL();
+
+    /* 拷贝到静态发送缓冲区（支持调用方传栈变量或 g_bt_tx_buf），异步发完前保持有效 */
+    (void)memmove(g_bt_tx_buf, data, len);
+    g_bt_tx_buf[len] = '\0';
+    g_bt_tx_len      = len;
+
+    lpuart_transfer_t xfer = {
+        .data     = g_bt_tx_buf,
+        .dataSize = len,
+    };
+
+    if (LPUART_TransferSendNonBlocking(BT_UART_BASE, &s_uart, &xfer) != kStatus_Success)
+    {
+        s_tx_busy = false;
+        return false;
+    }
 
     return true;
 }
 
-bool Bluetooth_QueryName(char *name_buf, size_t buf_size, uint32_t timeout_ms)
+size_t Bluetooth_Receive(void *buf, size_t max_len)
 {
-    static const uint8_t kCmdQueryName[] = "AT+NAME?\r\n";
-
-    if ((name_buf == NULL) || (buf_size < 2U))
+    if (!s_uart_ready)
     {
-        return false;
+        return 0U;
     }
 
-    /* 清空历史残留字节（例如上电时的 +READY\r\n） */
-    bt_ring_flush();
-    (void)memset(s_bt_rx_raw, 0, sizeof(s_bt_rx_raw));
-
-    /* 发送查询设备名称指令：AT+NAME?\r\n */
-    if (LPUART_WriteBlocking(BT_UART_BASE, kCmdQueryName, sizeof(kCmdQueryName) - 1U) != kStatus_Success)
+    /* 1. 非阻塞快取：将 DMA 环形缓冲区的新字节追加到暂存区 */
+    if (s_rx_acc_len < BT_RX_BUF_SIZE)
     {
-        return false;
-    }
-
-    /* 轮询环形缓冲区直到收到 "\r\n" 或超时 */
-    size_t rx_len = 0U;
-    uint32_t elapsed_ms = 0U;
-
-    while (elapsed_ms < timeout_ms)
-    {
-        if (rx_len < (sizeof(s_bt_rx_raw) - 1U))
+        size_t got = bt_dma_ring_read(&s_rx_acc[s_rx_acc_len], BT_RX_BUF_SIZE - s_rx_acc_len);
+        if (got > 0U)
         {
-            size_t got = bt_ring_read((uint8_t *)&s_bt_rx_raw[rx_len],
-                                      sizeof(s_bt_rx_raw) - 1U - rx_len);
-            rx_len += got;
-            s_bt_rx_raw[rx_len] = '\0';
+            s_rx_acc_len  += got;
+            s_rx_last_tick = xTaskGetTickCount();
+        }
+    }
 
-            if (strstr(s_bt_rx_raw, "\r\n") != NULL)
+    /* 2. 未收到数据或未满且空闲未超 BT_RX_IDLE_MS：说明包未收完，直接返回 0 不阻塞 */
+    if (s_rx_acc_len == 0U)
+    {
+        return 0U;
+    }
+
+    TickType_t idle_ticks = xTaskGetTickCount() - s_rx_last_tick;
+    if ((s_rx_acc_len < BT_RX_BUF_SIZE) && (idle_ticks < pdMS_TO_TICKS(BT_RX_IDLE_MS)))
+    {
+        return 0U;
+    }
+
+    /* 3. 一包收完整：同步到全局 g_bt_rx_buf 并返回完整长度 */
+    size_t total_len = s_rx_acc_len;
+    (void)memcpy(g_bt_rx_buf, s_rx_acc, total_len);
+    g_bt_rx_buf[total_len] = '\0';
+    g_bt_rx_len            = total_len;
+    s_rx_acc_len           = 0U;
+
+    if ((buf != NULL) && (max_len > 0U))
+    {
+        size_t out_len = (total_len > max_len) ? max_len : total_len;
+        if ((uint8_t *)buf != g_bt_rx_buf)
+        {
+            (void)memcpy(buf, g_bt_rx_buf, out_len);
+            if (out_len < max_len)
             {
-                break;
+                ((uint8_t *)buf)[out_len] = '\0';
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(10U));
-        elapsed_ms += 10U;
+        return out_len;
     }
 
-    /* 解析响应：手册格式为 "+NAME: string\r\n"（兼容无空格的 "+NAME:string\r\n"） */
-    const char *tag = strstr(s_bt_rx_raw, "+NAME:");
-    if (tag == NULL)
-    {
-        return false;
-    }
-
-    const char *start = tag + 6U;
-    while (*start == ' ')
-    {
-        start++;
-    }
-
-    const char *end = strstr(start, "\r\n");
-    size_t name_len = (end != NULL) ? (size_t)(end - start) : strlen(start);
-    if (name_len >= buf_size)
-    {
-        name_len = buf_size - 1U;
-    }
-
-    (void)memcpy(name_buf, start, name_len);
-    name_buf[name_len] = '\0';
-    return (name_len > 0U);
+    return total_len;
 }
 
+/**
+ * @brief 蓝牙任务主体：1ms 周期非阻塞收发
+ */
 static void Bluetooth_Task(void *argument)
 {
     (void)argument;
 
     if (!BluetoothInit())
     {
-        PRINTF("[BT] LPUART4 init failed!\r\n");
         vTaskDelete(NULL);
     }
 
-    /* 等待 MX-01P 上电启动完成（手册要求收到 +READY\r\n 后再发 AT 指令） */
     vTaskDelay(pdMS_TO_TICKS(500U));
 
-    bool name_ok = false;
-    TickType_t last_wake = xTaskGetTickCount();
+    TickType_t last_tx_tick = xTaskGetTickCount();
+    TickType_t wake         = last_tx_tick;
 
     for (;;)
     {
-        if (!name_ok)
+        /* 示例：每 1000ms 非阻塞发送一次查询命令 */
+        if ((xTaskGetTickCount() - last_tx_tick) >= pdMS_TO_TICKS(BLUETOOTH_TEST_TX_MS))
         {
-            if (Bluetooth_QueryName(g_bt_name, sizeof(g_bt_name), 500U))
+            static const char kTestCmd[] = "AT+NAME=TAIXITEST\r\n";
+            if (Bluetooth_Send(kTestCmd, sizeof(kTestCmd) - 1U))
             {
-                name_ok = true;
-                PRINTF("[BT] Default Name: %s\r\n", g_bt_name);
-            }
-            else
-            {
-                PRINTF("[BT] Query name timeout/failed, raw=\"%s\"\r\n", s_bt_rx_raw);
+                last_tx_tick = xTaskGetTickCount();
             }
         }
 
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(BLUETOOTH_TASK_PERIOD_MS));
+        /* 每 1ms 非阻塞拉取 DMA 接收缓冲：未收完整返回 0，完整时返回整包字节数 */
+        size_t rx_len = Bluetooth_Receive(g_bt_rx_buf, BT_RX_BUF_SIZE);
+        if ((rx_len > 0U) && (s_packet_handler != NULL))
+        {
+            s_packet_handler(g_bt_rx_buf, rx_len);
+        }
+
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(BLUETOOTH_TASK_PERIOD_MS));
     }
 }
 

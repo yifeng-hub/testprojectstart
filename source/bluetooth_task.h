@@ -9,23 +9,46 @@
 extern "C" {
 #endif
 
-/* 最近一次查询到的蓝牙名称（方便在调试器 Watch 窗口直接查看） */
-extern char g_bt_name[32];
+#define BT_TX_BUF_SIZE          128U
+#define BT_RX_BUF_SIZE          128U
+
+/* 通用发送/接收缓冲区及最近一次收发字节数（支持字符串或任意二进制数据） */
+extern uint8_t g_bt_tx_buf[BT_TX_BUF_SIZE + 1U];
+extern size_t  g_bt_tx_len;
+extern uint8_t g_bt_rx_buf[BT_RX_BUF_SIZE + 1U];
+extern size_t  g_bt_rx_len;
 
 /**
- * @brief 初始化蓝牙 LPUART4 (P3_27 TX / P3_28 RX) 串口及环形接收缓冲
+ * @brief 初始化蓝牙 LPUART4 (P3_27 TX / P3_28 RX)、中断异步发送及 DMA0_CH1 循环接收
  * @return true: 初始化成功; false: 初始化失败
  */
 bool BluetoothInit(void);
 
 /**
- * @brief 发送 AT+NAME?\r\n 查询 MX-01P 当前蓝牙名称
- * @param name_buf   输出名称缓冲区
- * @param buf_size   缓冲区大小（字节）
- * @param timeout_ms 等待响应超时时间（毫秒）
- * @return true: 查询并解析成功; false: 超时或响应格式不匹配
+ * @brief 查询当前异步发送是否忙
+ * @return true: 正在发送中; false: 空闲可发送
  */
-bool Bluetooth_QueryName(char *name_buf, size_t buf_size, uint32_t timeout_ms);
+bool Bluetooth_IsTxBusy(void);
+
+/**
+ * @brief 非阻塞通用蓝牙发送：通过 LPUART_TransferSendNonBlocking 启动后台中断发送并立即返回
+ * @param data 待发送数据指针（字符串、sprintf/snprintf 结果、二进制数组、结构体）
+ * @param len  待发送字节数（1 ~ BT_TX_BUF_SIZE）
+ * @return true: 已启动发送; false: 参数无效、未初始化或上一次尚未发完
+ */
+bool Bluetooth_Send(const void *data, size_t len);
+
+/**
+ * @brief 纯非阻塞通用蓝牙接收：从 DMA0_CH1 环形缓冲快取并自动按空闲超时拼完整包
+ * @param buf     输出缓冲区；传 NULL 时仅写入全局 g_bt_rx_buf
+ * @param max_len buf 最大容量（buf 为 NULL 时忽略）
+ * @return 0: 无数据或当前包尚未收完整; >0: 本次收到的完整一包字节数
+ */
+size_t Bluetooth_Receive(void *buf, size_t max_len);
+
+/* 在创建蓝牙任务前设置非阻塞整包处理函数。数据仅在回调期间有效。 */
+typedef void (*bluetooth_packet_handler_t)(const uint8_t *data, size_t len);
+void Bluetooth_SetPacketHandler(bluetooth_packet_handler_t handler);
 
 /**
  * @brief 创建蓝牙任务 (Bluetooth_Task)

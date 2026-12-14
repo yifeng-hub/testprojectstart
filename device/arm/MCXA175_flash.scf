@@ -29,7 +29,7 @@
 #if (defined(__stack_size__))
   #define Stack_Size                   __stack_size__
 #else
-  #define Stack_Size                   0x0400
+  #define Stack_Size                   0x1000
 #endif
 
 #if (defined(__heap_size__))
@@ -42,7 +42,7 @@
 #define  m_interrupts_size             0x00000400
 
 #define  m_text_start                  0x00000400
-#define  m_text_size                   0x0007DC00
+#define  m_text_size                   0x0002FC00
 
 #define  m_data_start                  0x20000000
 #define  m_data_size                   0x0001E000
