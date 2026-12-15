@@ -965,6 +965,11 @@
               <FileType>5</FileType>
               <FilePath>..\source\mcux_config.h</FilePath>
             </File>
+            <File>
+              <FileName>bluetooth.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\bluetooth.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -2057,6 +2062,11 @@
               <FileName>mcux_config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\source\mcux_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>bluetooth.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\bluetooth.c</FilePath>
             </File>
           </Files>
         </Group>

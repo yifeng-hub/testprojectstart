@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-#define BT_TX_BUF_SIZE          128U
-#define BT_RX_BUF_SIZE          128U
+#define BT_TX_BUF_SIZE          256U
+#define BT_RX_BUF_SIZE          256U
 
 /* 通用发送/接收缓冲区及最近一次收发字节数（支持字符串或任意二进制数据） */
 extern uint8_t g_bt_tx_buf[BT_TX_BUF_SIZE + 1U];
@@ -45,10 +45,6 @@ bool Bluetooth_Send(const void *data, size_t len);
  * @return 0: 无数据或当前包尚未收完整; >0: 本次收到的完整一包字节数
  */
 size_t Bluetooth_Receive(void *buf, size_t max_len);
-
-/* 在创建蓝牙任务前设置非阻塞整包处理函数。数据仅在回调期间有效。 */
-typedef void (*bluetooth_packet_handler_t)(const uint8_t *data, size_t len);
-void Bluetooth_SetPacketHandler(bluetooth_packet_handler_t handler);
 
 /**
  * @brief 创建蓝牙任务 (Bluetooth_Task)
