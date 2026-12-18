@@ -40,10 +40,10 @@
 /* 非阻塞接收空闲判帧时间 (ms)：距最后一个字节超过此时间则认为一包收完整 */
 #define BT_RX_IDLE_MS             10U
 
-/* 蓝牙任务参数（1ms 周期轮询，收发全程微秒级非阻塞） */
+/* 蓝牙任务参数（10ms 周期轮询，收发全程微秒级非阻塞） */
 #define BLUETOOTH_TASK_STACK      512U
 #define BLUETOOTH_TASK_PRIORITY   (tskIDLE_PRIORITY + 1U)
-#define BLUETOOTH_TASK_PERIOD_MS  1U
+#define BLUETOOTH_TASK_PERIOD_MS  10U
 #define BLUETOOTH_TEST_TX_MS      1000U
 
 /*============================================================================
