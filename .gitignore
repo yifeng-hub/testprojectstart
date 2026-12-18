@@ -1,0 +1,60 @@
+# S2 mainboard: source, project configuration and documentation only
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local packaging, test output and hardware captures
+.tmp/
+Artifacts/
+Tests/**/build/
+*.exe
+*.spec
+
+# Compiler output
+*.o
+*.obj
+*.elf
+*.axf
+*.bin
+*.hex
+*.map
+*.lst
+*.out
+*.a
+*.lib
+*.d
+*.crf
+*.dep
+*.sct.bak
+build/
+Build/
+debug/
+Debug/
+release/
+Release/
+Objects/
+Listings/
+
+# Local IDE and debugger state
+*.uvguix.*
+*.uvoptx
+*.uvmpw
+DebugConfig/
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.swp
+*~
+*.tmp
+*.log
+*.bak
+*.htm
+.DS_Store
+Thumbs.db

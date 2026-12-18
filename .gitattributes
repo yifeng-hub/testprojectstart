@@ -1,0 +1,2 @@
+# PDF 按二进制处理，避免全局 astextplain 将交叉引用表作为源码检查。
+*.pdf binary

@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-10",
+  "scope": "host simulation only; no hardware or motor actuation",
+  "compiler": "MSVC /std:c11 /W4 /WX",
+  "reproduce": "powershell -ExecutionPolicy Bypass -File Tests/Control/run_requirements_probe.ps1",
+  "working_tree": "includes uncommitted migration changes",
+  "records": [
+    {
+      "case": "deadband_after_slew",
+      "configured_step_nm": 0.05,
+      "maximum_sent_step_nm": 0.4
+    },
+    {
+      "case": "normal_to_probe",
+      "previous_sent_nm": 3.0,
+      "new_sent_nm": 0.0,
+      "sent_step_nm": 3.0
+    },
+    {
+      "case": "soft_low_physical_limit",
+      "config_accepted": true,
+      "gear1_limit_nm": 1.0,
+      "gear8_limit_nm": 0.0
+    },
+    {
+      "case": "demo_without_imu",
+      "step_accepted": false
+    },
+    {
+      "case": "exercise",
+      "output_valid": true,
+      "left_torque_nm": 0.0,
+      "right_torque_nm": 0.0
+    }
+  ],
+  "sha256": {
+    "Application/Src/Control/mode_actuator.c": "5a69d9a3fc4a2fcbb2161922e4a260d61a5eabb7604d1baeedd688efca17976f",
+    "Application/Src/Control/mode_adjust.c": "505cdae4a028fefbbfeab1f1c9323077eac5f3f966ead6722eb633726cf7ac8f",
+    "Application/Src/Control/mode_control.c": "286e21fcaa02482943be61cb6b7443aea1de93e7a54530f0b0f691111493a2cb",
+    "Application/Src/Control/mode_demo.c": "69ea4ec495e16d6f4e20b884624a01ade2cc698889cde189cf8f064a88050559",
+    "Application/Src/Control/mode_gait.c": "c127151bda12883df5ea43f30a8068c1b335c4dc3836e5e83f131aa56cc6559d",
+    "Application/Src/Control/mode_legacy_state.c": "27ed61d437c6d5458cae3a46622d446804e04bfe616ae1642a059deb355e22bc",
+    "Application/Src/Control/mode_prepare.c": "cc0128caf2655ffe6949c4c87447f8c6bfaee80fbf83d160daa5597e013c09a5",
+    "Application/Src/Control/mode_small.c": "4dfdddf23bcd868c66704b57d3c3bf337eca04c89cfcbf48ab4952a2c62a49b2",
+    "Application/Src/Control/mode_weak.c": "c336650b5b89ff14519f2cf0a5ea0ececcd92e95167fdec51d7670d107773077",
+    "Application/Src/Control/wear_detection.c": "18f04164fdaeeec7405210e611090d96ad6c4137b7bf4bec6849923f63b81c9c",
+    "Task/Src/mode_control_task.c": "3f66f2797730c71ae984382789cdf8499e930fe92006237fbbc78fc324c6360f",
+    "Application/Src/canfd_app.c": "c9c046083493ea6694e313123bed1b518fe7b5c70a2bbe8ebac9f529f7d8bdb9",
+    "Tests/Control/requirements_behavior_probe.c": "3876e12e6343f1653b0119f44024b5a6ccde16790e3591113c37dc16638d8ef8"
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="X1 / S2 主控模式控制本地知识库：逆向需求、计算逻辑、参数审计、源码与问题评估。">
+  <title>模式控制知识库 · X1 → S2</title>
+  <link rel="stylesheet" href="explorer.css">
+  <script src="data.js" defer></script>
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <aside class="sidebar" id="sidebar" aria-label="知识库导航">
+    <a class="brand" href="#overview"><span class="brand-symbol">M<span>·</span></span><span>模式控制<span class="brand-sub">ENGINEERING KNOWLEDGE</span></span></a>
+    <div class="project-label"><span class="live-dot"></span>X1 <span class="arrow">→</span> S2 主控工程</div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-foot"><span class="offline-dot"></span>本地离线知识库<span>源码快照 · 2026.11.10</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menu-button" aria-label="展开目录" aria-expanded="false">☰</button>
+      <div class="breadcrumb" id="breadcrumb">知识库 <span>/</span> 总览</div>
+      <div class="searchbox"><span aria-hidden="true" class="search-icon"></span><input id="global-search" type="search" placeholder="检索模式、变量、需求编号…" aria-label="全文检索模式、变量、函数与需求"><kbd>Ctrl K</kbd></div>
+      <button class="icon-button print-button" id="print-button" title="打印当前页面" aria-label="打印当前页面">↗</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="page-footer"><span>代码事实不等于已批准需求。数值演算不代表实机验证。</span><a href="#doc/0">阅读需求边界 ↗</a></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>本网页需要启用 JavaScript 才能检索。也可直接阅读 <a href="../逆向重建需求说明书.md">需求说明书</a>。</p></noscript>
+</body>
+</html>
