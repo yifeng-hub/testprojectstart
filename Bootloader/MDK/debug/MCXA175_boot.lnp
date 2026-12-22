@@ -1,0 +1,18 @@
+--cpu=Cortex-M33
+"debug\bsp_flash.o"
+"debug\fsl_clock.o"
+"debug\fsl_reset.o"
+"debug\fsl_common.o"
+"debug\fsl_common_arm.o"
+"debug\fsl_spc.o"
+"debug\system_mcxa175.o"
+"debug\startup_mcxa175.o"
+"debug\fsl_assert.o"
+"debug\fsl_memcpy.o"
+"debug\fsl_memset.o"
+"debug\main.o"
+"debug\ota_storage.o"
+"debug\boot_flow.o"
+--library_type=microlib --diag_suppress 6314 --strict --scatter "MCXA175_boot.scf"
+--remove --entry=Reset_Handler --info=sizes,totals,unused,veneers --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--list ".\Listings\MCXA175_boot.map" -o debug\MCXA175_boot.out

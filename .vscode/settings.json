@@ -1,0 +1,4 @@
+{
+    "cmake.sourceDirectory": "D:/workspace/git/S2/rtos/freertos/freertos-kernel",
+    "cmake.ignoreCMakeListsMissing": true
+}

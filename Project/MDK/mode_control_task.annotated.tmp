@@ -1,0 +1,109 @@
+#include "mode_control_task.h"
+#include "mode_control.h"
+#include "wear_detection.h"
+#include "mode_actuator.h"
+#include "canfd_app.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include <stddef.h>
+
+/* FreeRTOS 栈深度以 StackType_t 为单位，优先级高于空闲任务两级。 */
+#define MODE_TASK_STACK_WORDS 768U
+#define MODE_TASK_PRIORITY (tskIDLE_PRIORITY + 2U)
+/* 记录当前快照代次，防止配置切换后沿用上一代的计算状态。 */
+static uint32_t s_generation;
+static control_mode_t s_effective = MODE_EMPTY;
+
+/* 清除控制、穿戴探测及执行器状态；代次由快照获取流程更新。 */
+static void reset_computation(void)
+{
+    ModeControl_Reset();
+    WearDetection_Cancel();
+    ModeActuator_Reset();
+    s_effective = MODE_EMPTY;
+}
+
+/* 单周期流程：读取快照 -> 模式计算 -> 穿戴检测 -> 构帧并提交。 */
+static void run_control_cycle(uint32_t now)
+{
+    mode_control_config_t config;
+    mode_control_input_t input;
+    mode_control_output_t mode;
+    wear_output_t wear;
+    bsp_canfd_frame_t frames[MODE_CONTROL_SIDE_COUNT];
+    uint32_t generation;
+    /* 无有效快照时清除本地状态，本周期不生成输出。 */
+    if (!CANFD_AppGetModeSnapshot(&config, &input, &generation))
+    {
+        reset_computation();
+        return;
+    }
+    /* 快照代次变化时，重新开始状态计算。 */
+    if (s_generation != generation)
+    {
+        reset_computation();
+        s_generation = generation;
+    }
+    /* 获取快照后重新采样毫秒时间，覆盖调用方传入的时间。 */
+    now = (uint32_t)((uint64_t)xTaskGetTickCount() * 1000U / configTICK_RATE_HZ);
+    /* 将探测状态反馈给模式控制，再根据模式结果推进穿戴检测。 */
+    input.probe_active = WearDetection_ProbeActive();
+    if (!ModeControl_Step(&config, &input, now, &mode))
+    {
+        CANFD_AppAbortMode(generation);
+        reset_computation();
+        return;
+    }
+    /* 有效模式切换时取消旧探测，避免探测过程跨模式延续。 */
+    if (s_effective != mode.effective_mode)
+    {
+        WearDetection_Cancel();
+        s_effective = mode.effective_mode;
+    }
+    WearDetection_Step(config.wear_detection_enabled, &input, &mode, now, &wear);
+    /* 提交时再次校验代次及输出有效性；构帧或提交失败则中止并复位。 */
+    if (!ModeActuator_Build(&mode, &wear, now, frames) || !CANFD_AppCommitModeOutput(generation, mode.produced_ms, frames))
+    {
+        CANFD_AppAbortMode(generation);
+        reset_computation();
+    }
+}
+
+/* 周期任务入口：以绝对唤醒时间维持节拍，超期后重新建立调度基准。 */
+static void mode_control_task(void *argument)
+{
+    TickType_t wake;
+    TickType_t previous;
+    TickType_t now;
+    (void)argument;
+    reset_computation();
+    WearDetection_Reset();
+    wake = xTaskGetTickCount();
+    previous = wake;
+    for (;;)
+    {
+        now = xTaskGetTickCount();
+        /* 长时间停顿后中止旧输出并重置节拍，避免连续补发过期的物理输出。 */
+        if ((now - previous) > pdMS_TO_TICKS(MODE_CONTROL_MAX_AGE_MS))
+        {
+            CANFD_AppAbortMode(s_generation);
+            reset_computation();
+            wake = now;
+        }
+        /* 即使未达到失效阈值，错过周期后也从当前时刻重新计时。 */
+        if ((now - previous) > pdMS_TO_TICKS(MODE_CONTROL_PERIOD_MS))
+        {
+            wake = now;
+        }
+        previous = now;
+        run_control_cycle((uint32_t)((uint64_t)now * 1000U / configTICK_RATE_HZ));
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(MODE_CONTROL_PERIOD_MS));
+    }
+}
+
+/* 创建模式控制任务；返回值表示 FreeRTOS 是否成功创建任务。 */
+bool ModeControl_TaskCreate(void)
+{
+    return xTaskCreate(mode_control_task, "ModeControl", MODE_TASK_STACK_WORDS, NULL, MODE_TASK_PRIORITY,
+                       NULL) == pdPASS;
+}

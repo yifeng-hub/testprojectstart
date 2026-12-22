@@ -1,0 +1,539 @@
+Dependencies for Project 'MCXA175_Bootloader', Target 'MCXA175 Bootloader': (DO NOT MODIFY !)
+CompilerVersion: 6240000::V6.24::ARMCLANG
+F (../../BSP/Drivers/FLASH/Src/bsp_flash.c)(0x6B10CD4A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/bsp_flash.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\BSP\Drivers\FLASH\Inc\bsp_flash.h)(0x6B10CD4A)
+I (..\..\BSP\Drivers\FLASH\Inc\bsp_flash_cfg.h)(0x6B2A1151)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_romapi.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/drivers/fsl_clock.c)(0x6B10CD4A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_clock.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/drivers/fsl_reset.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_reset.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/drivers/fsl_common.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_common.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/drivers/fsl_common_arm.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_common_arm.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/drivers/fsl_spc.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_spc.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_spc.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/system_MCXA175.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/system_mcxa175.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/startup_MCXA175.c)(0x6B177AA1)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/startup_mcxa175.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite/fsl_assert.c)(0x6AF6BF40)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_assert.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\utilities\debug_console_lite\fsl_assert.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\utilities\debug_console_lite\fsl_debug_console.h)(0x6AF6BF40)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/fsl_memcpy.S)(0x6AF6BF40)(--target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -masm=gnu -c-gdwarf-4 -D__MICROLIB -MMD -I .. -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -include ../../Config/mcux_config.h-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION=543 -DCPU_MCXA175VLH -DDEBUG -D__CC_ARM -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_memcpy.o)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+F (../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/fsl_memset.S)(0x6AF6BF40)(--target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -masm=gnu -c-gdwarf-4 -D__MICROLIB -MMD -I .. -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -include ../../Config/mcux_config.h-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION=543 -DCPU_MCXA175VLH -DDEBUG -D__CC_ARM -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/fsl_memset.o)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+F (../../Bootloader/Src/main.c)(0x6B2A1151)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/main.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\fsl_device_registers.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ADC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_COMMON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\CMSIS\Core\Include\core_cm33.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\system_MCXA175.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\MCXA175_features.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_AOI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CAN.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CDOG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CRC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_CTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DEBUGMAILBOX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DIGTMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_DMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EIM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_EQDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_ERM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FLEXIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FMU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_FREQME.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GLIKEY.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_GPIO.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_I3C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_INPUTMUX.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPCMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPDAC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPI2C.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPSPI.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPTMR.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_LPUART.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_MRCC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OPAMP.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_OSTIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PORT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_PWM.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_RTC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SCG.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SMARTDMA.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SPC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_SYSCON.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_TRDC.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_USB.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_UTICK.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_VBAT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WAKETIMER.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WUU.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\periph5\PERI_WWDT.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_common_arm.h)(0x6AF6BF40)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_clock.h)(0x6B10CD4A)
+I (..\..\ThirdParty\NXP_SDK\devices\MCXA175\drivers\fsl_reset.h)(0x6AF6BF40)
+I (..\..\BSP\Drivers\FLASH\Inc\bsp_flash.h)(0x6B10CD4A)
+I (..\..\Bootloader\Common\ota_storage.h)(0x6B2A1151)
+F (../../Bootloader/Common/ota_storage.c)(0x6B10CD4A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/ota_storage.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\Bootloader\Common\ota_storage.h)(0x6B2A1151)
+I (..\..\BSP\Drivers\FLASH\Inc\bsp_flash.h)(0x6B10CD4A)
+F (../../Bootloader/Common/boot_flow.c)(0x6B10CD4A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -Werror -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Application/Inc -I ../../BSP/Board/Inc -I ../../BSP/Drivers/CANFD/Inc -I ../../BSP/Drivers/FLASH/Inc -I ../../BSP/Drivers/I2C/Inc -I ../../BSP/Drivers/SPI/Inc -I ../../BSP/Drivers/ADC/Inc -I ../../BSP/Drivers/WDOG/Inc -I ../../Tests/CANFD/Inc -I ../../Tests/FLASH/Inc -I ../../Tests/SPI/Inc -I ../../ThirdParty/NXP_SDK/devices/MCXA175/drivers -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include -I ../../ThirdParty/NXP_SDK/CMSIS/Core/Include/m-profile -I ../../ThirdParty/NXP_SDK/devices/MCXA175 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/periph5 -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/debug_console_lite -I ../../ThirdParty/NXP_SDK/devices/MCXA175/utilities/str -I ../../ThirdParty/NXP_SDK/components/uart -I ../../rtos/freertos/freertos-kernel-upstream/include -I ../../rtos/freertos/freertos-kernel/include -I ../../rtos/freertos/freertos-kernel/template -I ../../rtos/freertos/freertos-kernel-upstream/portable/GCC/ARM_CM33_NTZ/non_secure -I ../../Bootloader/Common -include ../../Config/mcux_config.h -include ../../Config/mcuxsdk_version.h -fno-common  -fdata-sections  -fno-builtin  -mthumb-ID:/UserProgramFiles/Keil/Arm/Packs/NXP/MCXA175_DFP/26.09.00/devices/MCXA175-D__UVISION_VERSION="543" -DCPU_MCXA175VLH -DNDEBUG -DBOOTLOADER_BUILD -DKEIL -DMCUXPRESSO_SDK -DCPU_MCXA175VLH -DMCXA175_SERIES-o debug/boot_flow.o -MMD)
+I (..\..\Config\mcux_config.h)(0x6B10CD4A)
+I (..\..\Config\mcuxsdk_version.h)(0x6B10CD4A)
+I (..\..\Bootloader\Common\ota_storage.h)(0x6B2A1151)
