@@ -69,14 +69,14 @@ int32_t main(void)
     {
         tasks_created = Imu_TaskCreate();
     }
-//    if (tasks_created)
-//    {
-//        tasks_created = Bluetooth_TaskCreate();
-//    }
     if (tasks_created)
     {
-        tasks_created = Tuya_TaskCreate();
+        tasks_created = Bluetooth_TaskCreate();
     }
+//    if (tasks_created)
+//    {
+//        tasks_created = Tuya_TaskCreate();
+//    }
     configASSERT(tasks_created);
     if (tasks_created)
     {

@@ -1,10 +1,10 @@
 /*============================================================================
  * File: Application/Inc/canfd_app.h
  * Description: This file implements the CAN FD application-layer logic, status coordination, and task-level control flow.
- * Description (Chinese): ¸ÃÎÄ¼şÊµÏÖ CAN FD Ó¦ÓÃ²ãÂß¼­¡¢×´Ì¬Ğ­µ÷ºÍÈÎÎñ¼¶¿ØÖÆÁ÷³Ì¡£
+ * Description (Chinese): è¯¥æ–‡ä»¶å®ç° CAN FD åº”ç”¨å±‚é€»è¾‘ã€çŠ¶æ€åè°ƒå’Œä»»åŠ¡çº§æ§åˆ¶æµç¨‹ã€‚
  * Project: S2 Mainboard
  * Note: This file is part of the project-specific firmware and is documented for readability, maintenance, and traceability.
- * Note (Chinese): ÖĞÓ¢ÎÄËµÃ÷ÓÃÓÚ¿ìËÙÁË½â±¾Ä£¿éµÄÖ°ÔğºÍÓÃÍ¾¡£
+ * Note (Chinese): ä¸­è‹±æ–‡è¯´æ˜ç”¨äºå¿«é€Ÿäº†è§£æœ¬æ¨¡å—çš„èŒè´£å’Œç”¨é€”ã€‚
  * Bilingual documentation: English and Chinese descriptions are provided above.
  *============================================================================*/
 
@@ -16,14 +16,14 @@
 #include "mode_control.h"
 #include "gait_phase_model.h"
 
-/* ISR ÓëÈÎÎñ·Ö±ğ¸üĞÂ¶ÀÁ¢¼ÆÊı£¬µ÷ÊÔÆ÷¿ÉÒÔÊµÊ±¶ÁÈ¡¡£ */
+/* ISR ä¸ä»»åŠ¡åˆ†åˆ«æ›´æ–°ç‹¬ç«‹è®¡æ•°ï¼Œè°ƒè¯•å™¨å¯ä»¥å®æ—¶è¯»å–ã€‚ */
 typedef struct
 {
     volatile int32_t init_result;
     volatile int32_t last_rx_result;
     volatile int32_t last_tx_result;
     volatile uint32_t rx_count;
-    volatile uint32_t tx_count; /* ÒÑÌá½»µ½ BSP ¶ÓÁĞµÄÖ¡Êı£¬²»±íÊ¾¶Ô¶ËÒÑ¾­ÊÕµ½¡£ */
+    volatile uint32_t tx_count; /* å·²æäº¤åˆ° BSP é˜Ÿåˆ—çš„å¸§æ•°ï¼Œä¸è¡¨ç¤ºå¯¹ç«¯å·²ç»æ”¶åˆ°ã€‚ */
     volatile uint32_t tx_fail_count;
     volatile uint32_t tx_complete_count;
     volatile uint32_t irq_error_count;
@@ -36,44 +36,44 @@ typedef struct
 } canfd_app_status_t;
 
 extern volatile canfd_app_status_t g_canfd_app_status;
-/* Initialize CAN, queues, synchronization, and protocol services / ³õÊ¼»¯ CAN¡¢¶ÓÁĞ¡¢Í¬²½¶ÔÏó¼°Ğ­Òé·şÎñ */
+/* Initialize CAN, queues, synchronization, and protocol services / åˆå§‹åŒ– CANã€é˜Ÿåˆ—ã€åŒæ­¥å¯¹è±¡åŠåè®®æœåŠ¡ */
 int32_t CANFD_AppInit(void);
-/* Compatibility wrapper that processes pending RX and TX work / ¼æÈİ·â×°£¬Í¬Ê±´¦Àí´ı´¦ÀíµÄ½ÓÊÕÓë·¢ËÍ¹¤×÷ */
+/* Compatibility wrapper that processes pending RX and TX work / å…¼å®¹å°è£…ï¼ŒåŒæ—¶å¤„ç†å¾…å¤„ç†çš„æ¥æ”¶ä¸å‘é€å·¥ä½œ */
 void CANFD_AppProcess(void);
 
 /* RX and TX tasks serialize protocol/OTA state through an internal mutex.
  * Init must run in the RX task after the scheduler starts, before TX starts.
  * All application APIs are task-only; Process is a compatibility wrapper.
- * RX Óë TX ÈÎÎñÍ¨¹ıÄÚ²¿»¥³âËø´®ĞĞ·ÃÎÊĞ­Òé/OTA ×´Ì¬¡£µ÷¶ÈÆ÷Æô¶¯ºó¡¢TX Æô¶¯Ç°±ØĞëÓÉ RX ÈÎÎñÍê³É³õÊ¼»¯¡£
- * ËùÓĞÓ¦ÓÃ API ½ö¹©ÈÎÎñÉÏÏÂÎÄµ÷ÓÃ£»Process ÊÇ¼æÈİ·â×°¡£
+ * RX ä¸ TX ä»»åŠ¡é€šè¿‡å†…éƒ¨äº’æ–¥é”ä¸²è¡Œè®¿é—®åè®®/OTA çŠ¶æ€ã€‚è°ƒåº¦å™¨å¯åŠ¨åã€TX å¯åŠ¨å‰å¿…é¡»ç”± RX ä»»åŠ¡å®Œæˆåˆå§‹åŒ–ã€‚
+ * æ‰€æœ‰åº”ç”¨ API ä»…ä¾›ä»»åŠ¡ä¸Šä¸‹æ–‡è°ƒç”¨ï¼›Process æ˜¯å…¼å®¹å°è£…ã€‚
  */
-/* Drain already queued receive frames without blocking / ·Ç×èÈûµØ´¦ÀíÒÑÅÅ¶ÓµÄ½ÓÊÕÖ¡ */
+/* Drain already queued receive frames without blocking / éé˜»å¡åœ°å¤„ç†å·²æ’é˜Ÿçš„æ¥æ”¶å¸§ */
 void CANFD_AppProcessRx(void);
 /* Block until an ISR-queued frame is available, then parse it in task context.
- * ×èÈûµÈ´ıÖĞ¶ÏÅÅ¶ÓµÄ½ÓÊÕÖ¡£¬È»ºóÔÚÈÎÎñÉÏÏÂÎÄÖĞ½âÎö¡£
+ * é˜»å¡ç­‰å¾…ä¸­æ–­æ’é˜Ÿçš„æ¥æ”¶å¸§ï¼Œç„¶ååœ¨ä»»åŠ¡ä¸Šä¸‹æ–‡ä¸­è§£æã€‚
  */
 void CANFD_AppWaitReceive(void);
-/* Drain queued application requests and advance CAN/OTA transmission state / ´¦ÀíÓ¦ÓÃÇëÇó¶ÓÁĞ²¢ÍÆ½ø CAN/OTA ·¢ËÍ×´Ì¬ */
+/* Drain queued application requests and advance CAN/OTA transmission state / å¤„ç†åº”ç”¨è¯·æ±‚é˜Ÿåˆ—å¹¶æ¨è¿› CAN/OTA å‘é€çŠ¶æ€ */
 void CANFD_AppProcessTx(void);
 void CANFD_AppProcessOTATx(void);
 
-/* ·µ»Ø true ½ö±íÊ¾ÇëÇóÒÑ½øÈëÈÎÎñ¶ÓÁĞ£»×îÖÕ ACK/NACK ÓÉ GetNode ²éÑ¯¡£
- * ½ûÖ¹´Ó ISR µ÷ÓÃ£»Ö¡Èë¶ÓÊ±ÍêÕû¸´ÖÆ£¬ÎŞÍâ²¿Êı¾İ»º³åÉúÃüÖÜÆÚÏŞÖÆ¡£
+/* è¿”å› true ä»…è¡¨ç¤ºè¯·æ±‚å·²è¿›å…¥ä»»åŠ¡é˜Ÿåˆ—ï¼›æœ€ç»ˆ ACK/NACK ç”± GetNode æŸ¥è¯¢ã€‚
+ * ç¦æ­¢ä» ISR è°ƒç”¨ï¼›å¸§å…¥é˜Ÿæ—¶å®Œæ•´å¤åˆ¶ï¼Œæ— å¤–éƒ¨æ•°æ®ç¼“å†²ç”Ÿå‘½å‘¨æœŸé™åˆ¶ã€‚
  * A true return means only that the request was queued; query GetNode for its final ACK/NACK.
  * Task context only; the frame is copied into the queue and need not remain alive afterward.
  */
 bool CANFD_AppSubmit(const bsp_canfd_frame_t *frame, bool cyclic, uint16_t period_ms);
-/* Queue a request to stop cyclic transmission for one node or all nodes / ½«Í£Ö¹Ö¸¶¨½Úµã»òÈ«²¿½ÚµãÖÜÆÚ·¢ËÍµÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue a request to stop cyclic transmission for one node or all nodes / å°†åœæ­¢æŒ‡å®šèŠ‚ç‚¹æˆ–å…¨éƒ¨èŠ‚ç‚¹å‘¨æœŸå‘é€çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppStopCycle(uint8_t node);
-/* Copy the latest node status into the caller-provided output / ½«×îĞÂ½Úµã×´Ì¬¸´ÖÆµ½µ÷ÓÃÕßÌá¹©µÄÊä³ö¶ÔÏó */
+/* Copy the latest node status into the caller-provided output / å°†æœ€æ–°èŠ‚ç‚¹çŠ¶æ€å¤åˆ¶åˆ°è°ƒç”¨è€…æä¾›çš„è¾“å‡ºå¯¹è±¡ */
 bool CANFD_AppGetNode(uint8_t node, canfd_master_node_status_t *status);
-/* Queue an OTA start request and copy the image descriptor / ½« OTA Æô¶¯ÇëÇóÈë¶Ó²¢¸´ÖÆ¾µÏñÃèÊö·û */
+/* Queue an OTA start request and copy the image descriptor / å°† OTA å¯åŠ¨è¯·æ±‚å…¥é˜Ÿå¹¶å¤åˆ¶é•œåƒæè¿°ç¬¦ */
 bool CANFD_AppOTAStart(uint8_t node, const canfd_master_image_t *image);
-/* Queue cancellation of the active OTA session / ½«È¡Ïûµ±Ç° OTA »á»°µÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue cancellation of the active OTA session / å°†å–æ¶ˆå½“å‰ OTA ä¼šè¯çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppOTACancel(void);
-/* Queue a status query for the active OTA session / ½«²éÑ¯µ±Ç° OTA »á»°×´Ì¬µÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue a status query for the active OTA session / å°†æŸ¥è¯¢å½“å‰ OTA ä¼šè¯çŠ¶æ€çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppOTAQuery(void);
-/* Copy current OTA status into the caller-provided output / ½«µ±Ç° OTA ×´Ì¬¸´ÖÆµ½µ÷ÓÃÕßÌá¹©µÄÊä³ö¶ÔÏó */
+/* Copy current OTA status into the caller-provided output / å°†å½“å‰ OTA çŠ¶æ€å¤åˆ¶åˆ°è°ƒç”¨è€…æä¾›çš„è¾“å‡ºå¯¹è±¡ */
 void CANFD_AppOTAGetStatus(canfd_master_ota_status_t *status);
 
 enum
@@ -182,6 +182,7 @@ typedef struct
     bool battery_valid;
     bool battery_from_gauge;
     bool motor_fault;
+    uint8_t posture;
 } canfd_panel_state_t;
 /* Panel selections keep the established settings and use the standard mode authority checks. */
 bool CANFD_AppModeSelect(control_mode_t mode, uint8_t gear);

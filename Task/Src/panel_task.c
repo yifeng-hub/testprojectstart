@@ -27,6 +27,11 @@
 #define VIN_SAMPLE_PERIOD_MS 100U
 
 static panel_ui_t s_panel;
+static bool s_ble_quick_pending;
+static uint8_t s_ble_quick[2] = {MODE_STRONG, MODE_AI};
+static bool s_ble_sync_pending;
+static control_mode_t s_ble_sync_mode = MODE_STRONG;
+static uint8_t s_ble_sync_gear = 5U;
 static uint8_t s_frame[PANEL_DISPLAY_SIZE];
 static uint8_t s_previous_frame[PANEL_DISPLAY_SIZE];
 static uint32_t s_last_refresh;
@@ -247,6 +252,26 @@ static void panel_task(void *argument)
             }
         }
         handle_control_event(PanelUi_Process(&s_panel, PanelIo_ReadKeys(), now), &state, now);
+        taskENTER_CRITICAL();
+        if (s_ble_quick_pending)
+        {
+            s_panel.selecting = false;
+            s_panel.quick_modes[0] = (control_mode_t)s_ble_quick[0];
+            s_panel.quick_modes[1] = (control_mode_t)s_ble_quick[1];
+            s_ble_quick_pending = false;
+        }
+        else
+        {
+            s_ble_quick[0] = (uint8_t)s_panel.quick_modes[0];
+            s_ble_quick[1] = (uint8_t)s_panel.quick_modes[1];
+        }
+        if (s_ble_sync_pending)
+        {
+            s_panel.selecting = false;
+            PanelUi_Sync(&s_panel, s_ble_sync_mode, s_ble_sync_gear);
+            s_ble_sync_pending = false;
+        }
+        taskEXIT_CRITICAL();
         refresh_display(&state, now);
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(PANEL_TASK_PERIOD_MS));
     }
@@ -255,4 +280,46 @@ static void panel_task(void *argument)
 bool Panel_TaskCreate(void)
 {
     return xTaskCreate(panel_task, "Panel", PANEL_TASK_STACK_WORDS, NULL, PANEL_TASK_PRIORITY, NULL) == pdPASS;
+}
+
+void Panel_GetUiSelection(control_mode_t *mode, uint8_t *gear)
+{
+    taskENTER_CRITICAL();
+    if (mode != NULL)
+    {
+        *mode = s_panel.mode;
+    }
+    if (gear != NULL)
+    {
+        *gear = s_panel.gear;
+    }
+    taskEXIT_CRITICAL();
+}
+
+void Panel_BleQuick(uint8_t quick[2], bool write)
+{
+    if (quick == NULL)
+    {
+        return;
+    }
+    taskENTER_CRITICAL();
+    if (write)
+    {
+        memcpy(s_ble_quick, quick, sizeof(s_ble_quick));
+        s_ble_quick_pending = true;
+    }
+    else
+    {
+        memcpy(quick, s_ble_quick, sizeof(s_ble_quick));
+    }
+    taskEXIT_CRITICAL();
+}
+
+void Panel_SyncFromBluetooth(control_mode_t mode, uint8_t gear)
+{
+    taskENTER_CRITICAL();
+    s_ble_sync_mode = mode;
+    s_ble_sync_gear = gear;
+    s_ble_sync_pending = true;
+    taskEXIT_CRITICAL();
 }

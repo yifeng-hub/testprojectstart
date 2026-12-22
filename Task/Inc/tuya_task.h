@@ -5,5 +5,6 @@
 
 bool Tuya_TaskCreate(void);
 bool Tuya_TaskRequestPairingReset(void);
+bool Tuya_TaskRequestDpReport(void);
 
 #endif

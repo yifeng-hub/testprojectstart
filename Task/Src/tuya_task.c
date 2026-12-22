@@ -88,6 +88,7 @@ static bool s_pairing_reset_in_flight;
 static uint32_t s_pairing_reset_ms;
 static bool s_product_pending;
 static uint32_t s_product_requested_ms;
+static volatile bool s_dp_report_req;
 
 static uint32_t tuya_now_ms(TickType_t tick)
 {
@@ -404,6 +405,7 @@ static void tuya_task(void *argument)
 {
     TickType_t last_byte = 0U;
     uint32_t previous_errors = 0U;
+    uint32_t last_dp_report_ms = 0U;
     bool boot_reset_pending = true;
     (void)argument;
     if (!init_uart())
@@ -439,6 +441,7 @@ static void tuya_task(void *argument)
                 receive_byte(byte, now_ms);
             }
         }
+        //调试使用，调用上电重置模组
         if (boot_reset_pending && s_pairing_initialized && Tuya_TaskRequestPairingReset())
         {
             boot_reset_pending = false;
@@ -450,6 +453,18 @@ static void tuya_task(void *argument)
         {
             s_product_pending = false;
             send_product();
+        }
+        if (s_pairing_initialized && (s_tuya_diag.last_network == 4U) &&
+            ((now_ms - last_dp_report_ms) >= 10000U))
+        {
+            (void)Tuya_TaskRequestDpReport();
+        }
+        if (s_dp_report_req && !s_transmitting && (s_used == 0U) &&
+            (LPUART_TransferGetRxRingBufferLength(LPUART4, &s_uart) == 0U) && !TuyaMotorOta_IsBusy())
+        {
+            s_dp_report_req = false;
+            last_dp_report_ms = now_ms;
+            send_dp(TUYA_DP_STATUS);
         }
         vTaskDelay(1U);
     }
@@ -464,4 +479,14 @@ bool Tuya_TaskRequestPairingReset(void)
 {
     return (s_tuya_task != NULL) && (s_tuya_diag.init_ok != 0U) &&
            (xTaskNotify(s_tuya_task, TUYA_NOTIFY_RESET_PAIRING, eSetValueWithoutOverwrite) == pdPASS);
+}
+
+bool Tuya_TaskRequestDpReport(void)
+{
+    if ((s_tuya_task == NULL) || (s_tuya_diag.init_ok == 0U))
+    {
+        return false;
+    }
+    s_dp_report_req = true;
+    return true;
 }

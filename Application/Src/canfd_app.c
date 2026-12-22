@@ -1,10 +1,10 @@
 /*============================================================================
  * File: Application/Src/canfd_app.c
  * Description: This file implements the CAN FD application-layer logic, status coordination, and task-level control flow.
- * Description (Chinese): ¸ÃÎÄ¼şÊµÏÖ CAN FD Ó¦ÓÃ²ãÂß¼­¡¢×´Ì¬Ğ­µ÷ºÍÈÎÎñ¼¶¿ØÖÆÁ÷³Ì¡£
+ * Description (Chinese): è¯¥æ–‡ä»¶å®ç° CAN FD åº”ç”¨å±‚é€»è¾‘ã€çŠ¶æ€åè°ƒå’Œä»»åŠ¡çº§æ§åˆ¶æµç¨‹ã€‚
  * Project: S2 Mainboard
  * Note: This file is part of the project-specific firmware and is documented for readability, maintenance, and traceability.
- * Note (Chinese): ÖĞÓ¢ÎÄËµÃ÷ÓÃÓÚ¿ìËÙÁË½â±¾Ä£¿éµÄÖ°ÔğºÍÓÃÍ¾¡£
+ * Note (Chinese): ä¸­è‹±æ–‡è¯´æ˜ç”¨äºå¿«é€Ÿäº†è§£æœ¬æ¨¡å—çš„èŒè´£å’Œç”¨é€”ã€‚
  * Bilingual documentation: English and Chinese descriptions are provided above.
  *============================================================================*/
 
@@ -283,7 +283,7 @@ static void disarm_mode(void)
     }
 }
 
-/* Convert the FreeRTOS tick count to elapsed milliseconds / ½« FreeRTOS Tick ¼ÆÊı»»ËãÎªºÁÃë */
+/* Convert the FreeRTOS tick count to elapsed milliseconds / å°† FreeRTOS Tick è®¡æ•°æ¢ç®—ä¸ºæ¯«ç§’ */
 static uint32_t ticks_to_ms(TickType_t ticks)
 {
     return (uint32_t)((uint64_t)ticks * 1000U / configTICK_RATE_HZ);
@@ -294,8 +294,8 @@ static uint32_t now_ms(void)
     return ticks_to_ms(xTaskGetTickCount());
 }
 
-/* ÖĞ¶ÏÖ»¼ÆÊı¡¢ÖÃÎ»£»½âÎö¡¢Flash ²Ù×÷¡¢×ÜÏß»Ö¸´È«²¿ÔÚÈÎÎñÀïÍê³É¡£ */
-/* Record lightweight CAN events from interrupt context / ÔÚÖĞ¶ÏÉÏÏÂÎÄ¼ÇÂ¼ÇáÁ¿¼¶ CAN ÊÂ¼ş */
+/* ä¸­æ–­åªè®¡æ•°ã€ç½®ä½ï¼›è§£æã€Flash æ“ä½œã€æ€»çº¿æ¢å¤å…¨éƒ¨åœ¨ä»»åŠ¡é‡Œå®Œæˆã€‚ */
+/* Record lightweight CAN events from interrupt context / åœ¨ä¸­æ–­ä¸Šä¸‹æ–‡è®°å½•è½»é‡çº§ CAN äº‹ä»¶ */
 static void canfd_event(uint8_t instance, bsp_canfd_event_t event, void *user)
 {
     (void)instance;
@@ -318,10 +318,10 @@ static void canfd_event(uint8_t instance, bsp_canfd_event_t event, void *user)
     }
 }
 
-/* Send a CAN frame through the appropriate BSP path and update counters / Í¨¹ı¶ÔÓ¦ BSP ½Ó¿Ú·¢ËÍ CAN Ö¡²¢¸üĞÂ¼ÆÊı */
+/* Send a CAN frame through the appropriate BSP path and update counters / é€šè¿‡å¯¹åº” BSP æ¥å£å‘é€ CAN å¸§å¹¶æ›´æ–°è®¡æ•° */
 static bool send_frame(const bsp_canfd_frame_t *frame, void *user)
 {
-    int32_t result; /* BSP submission result / BSP Ìá½»½á¹û */
+    int32_t result; /* BSP submission result / BSP æäº¤ç»“æœ */
     (void)user;
     if ((frame->id >= 0x080U) && (frame->id <= 0x0BFU) &&
         (frame->data[0] == CANFD_CMD_EMERGENCY))
@@ -353,11 +353,11 @@ static bool send_frame(const bsp_canfd_frame_t *frame, void *user)
     return false;
 }
 
-/* Allow local firmware update only when remote activity is quiescent / ½öÔÚÔ¶¶Ë»î¶¯¾ùÍ£Ö¹Ê±ÔÊĞí±¾µØ¹Ì¼şÉı¼¶ */
+/* Allow local firmware update only when remote activity is quiescent / ä»…åœ¨è¿œç«¯æ´»åŠ¨å‡åœæ­¢æ—¶å…è®¸æœ¬åœ°å›ºä»¶å‡çº§ */
 static bool local_update_allowed(bool allow_standby_disable)
 {
-    uint8_t node; /* Node currently being checked / µ±Ç°¼ì²éµÄ½ÚµãºÅ */
-    canfd_master_node_status_t status; /* Snapshot of the node's activity / ½Úµã»î¶¯×´Ì¬¿ìÕÕ */
+    uint8_t node; /* Node currently being checked / å½“å‰æ£€æŸ¥çš„èŠ‚ç‚¹å· */
+    canfd_master_node_status_t status; /* Snapshot of the node's activity / èŠ‚ç‚¹æ´»åŠ¨çŠ¶æ€å¿«ç…§ */
     if ((s_mode_phase != APP_MODE_IDLE) || CANFD_MasterOTABusy())
     {
         return false;
@@ -375,10 +375,10 @@ static bool local_update_allowed(bool allow_standby_disable)
     return true;
 }
 
-/* Queue a received frame from ISR context and request a task switch if needed / ÔÚÖĞ¶ÏÖĞÅÅ¶Ó½ÓÊÕÖ¡£¬²¢ÔÚĞèÒªÊ±ÇëÇóÈÎÎñÇĞ»» */
+/* Queue a received frame from ISR context and request a task switch if needed / åœ¨ä¸­æ–­ä¸­æ’é˜Ÿæ¥æ”¶å¸§ï¼Œå¹¶åœ¨éœ€è¦æ—¶è¯·æ±‚ä»»åŠ¡åˆ‡æ¢ */
 static bool receive_frame_from_isr(const bsp_canfd_frame_t *frame, void *user)
 {
-    BaseType_t higher_priority_task_woken = pdFALSE; /* ISR queue operation wake flag / ISR ¶ÓÁĞ²Ù×÷µÄÈÎÎñ»½ĞÑ±êÖ¾ */
+    BaseType_t higher_priority_task_woken = pdFALSE; /* ISR queue operation wake flag / ISR é˜Ÿåˆ—æ“ä½œçš„ä»»åŠ¡å”¤é†’æ ‡å¿— */
 
     const app_received_frame_t received = {*frame, xTaskGetTickCountFromISR()};
     (void)user;
@@ -391,7 +391,7 @@ static bool receive_frame_from_isr(const bsp_canfd_frame_t *frame, void *user)
     return true;
 }
 
-/* Delete any queues and mutex allocated during a failed initialization / ³õÊ¼»¯Ê§°ÜÊ±É¾³ıÒÑ´´½¨µÄ¶ÓÁĞºÍ»¥³âËø */
+/* Delete any queues and mutex allocated during a failed initialization / åˆå§‹åŒ–å¤±è´¥æ—¶åˆ é™¤å·²åˆ›å»ºçš„é˜Ÿåˆ—å’Œäº’æ–¥é” */
 static void release_init_resources(void)
 {
     if (s_received != NULL)
@@ -411,12 +411,12 @@ static void release_init_resources(void)
     }
 }
 
-/* Allocate application resources and initialize flash, protocol, and CAN / ·ÖÅäÓ¦ÓÃ×ÊÔ´²¢³õÊ¼»¯ Flash¡¢Ğ­Òé¼° CAN */
+/* Allocate application resources and initialize flash, protocol, and CAN / åˆ†é…åº”ç”¨èµ„æºå¹¶åˆå§‹åŒ– Flashã€åè®®åŠ CAN */
 int32_t CANFD_AppInit(void)
 {
     const bsp_canfd_config_t config = {BSP_CANFD_NOMINAL_BIT_RATE, BSP_CANFD_DATA_BIT_RATE,
                                        BSP_CANFD_MODE_NORMAL, canfd_event, NULL,
-                                       receive_frame_from_isr}; /* CAN operating mode and callbacks / CAN ¹¤×÷Ä£Ê½¼°»Øµ÷º¯Êı */
+                                       receive_frame_from_isr}; /* CAN operating mode and callbacks / CAN å·¥ä½œæ¨¡å¼åŠå›è°ƒå‡½æ•° */
     memset((void *)&g_canfd_app_status, 0, sizeof(g_canfd_app_status));
     g_canfd_app_status.core_clock_hz = SystemCoreClock;
     g_canfd_app_status.can_clock_hz = BSP_CANFD_CLOCK_FREQ;
@@ -493,10 +493,10 @@ int32_t CANFD_AppInit(void)
     return BSP_CANFD_OK;
 }
 
-/* Dispatch one queued application request to the protocol service / ½«Ò»ÌõÅÅ¶ÓµÄÓ¦ÓÃÇëÇó·ÖÅÉ¸øĞ­Òé·şÎñ */
+/* Dispatch one queued application request to the protocol service / å°†ä¸€æ¡æ’é˜Ÿçš„åº”ç”¨è¯·æ±‚åˆ†æ´¾ç»™åè®®æœåŠ¡ */
 static void process_request(const app_request_t *request, uint32_t now)
 {
-    bool accepted = false; /* Whether the selected protocol operation accepted the request / ¶ÔÓ¦Ğ­Òé²Ù×÷ÊÇ·ñ½ÓÊÜÇëÇó */
+    bool accepted = false; /* Whether the selected protocol operation accepted the request / å¯¹åº”åè®®æ“ä½œæ˜¯å¦æ¥å—è¯·æ±‚ */
     bool emergency = (request->kind == APP_REQUEST_SEND) &&
                      (request->frame.id >= 0x080U) && (request->frame.id <= 0x0BFU) &&
                      (request->frame.data[0] == CANFD_CMD_EMERGENCY);
@@ -560,7 +560,7 @@ static void process_request(const app_request_t *request, uint32_t now)
     }
 }
 
-/* Acquire the protocol mutex only after application initialization / ½öÔÚÓ¦ÓÃ³õÊ¼»¯Íê³Éºó»ñÈ¡Ğ­Òé»¥³âËø */
+/* Acquire the protocol mutex only after application initialization / ä»…åœ¨åº”ç”¨åˆå§‹åŒ–å®Œæˆåè·å–åè®®äº’æ–¥é” */
 static bool lock_protocol(void)
 {
     if (!s_ready)
@@ -608,7 +608,7 @@ static void enforce_register_owner(void)
     }
 }
 
-/* Serialize and dispatch a received frame to local-update or motor protocol handling / ´®ĞĞ»¯´¦Àí½ÓÊÕÖ¡²¢·ÖÅÉÖÁ±¾µØÉı¼¶»òµç»úĞ­Òé */
+/* Serialize and dispatch a received frame to local-update or motor protocol handling / ä¸²è¡ŒåŒ–å¤„ç†æ¥æ”¶å¸§å¹¶åˆ†æ´¾è‡³æœ¬åœ°å‡çº§æˆ–ç”µæœºåè®® */
 static void parse_received_frame(const app_received_frame_t *received)
 {
     const bsp_canfd_frame_t *frame = &received->frame;
@@ -656,10 +656,10 @@ static void parse_received_frame(const app_received_frame_t *received)
     }
 }
 
-/* Block for a received frame and parse it in task context / ×èÈûµÈ´ı½ÓÊÕÖ¡£¬²¢ÔÚÈÎÎñÉÏÏÂÎÄ½âÎö */
+/* Block for a received frame and parse it in task context / é˜»å¡ç­‰å¾…æ¥æ”¶å¸§ï¼Œå¹¶åœ¨ä»»åŠ¡ä¸Šä¸‹æ–‡è§£æ */
 void CANFD_AppWaitReceive(void)
 {
-    app_received_frame_t frame; /* Received CAN frame copied from the ISR queue / ´ÓÖĞ¶Ï¶ÓÁĞÈ¡³öµÄ CAN ½ÓÊÕÖ¡ */
+    app_received_frame_t frame; /* Received CAN frame copied from the ISR queue / ä»ä¸­æ–­é˜Ÿåˆ—å–å‡ºçš„ CAN æ¥æ”¶å¸§ */
 
     if (!s_ready)
     {
@@ -673,11 +673,11 @@ void CANFD_AppWaitReceive(void)
     }
 }
 
-/* Drain queued frames without blocking, for compatibility with polling callers / ·Ç×èÈûµØ´¦Àí¶ÓÁĞÖĞµÄ½ÓÊÕÖ¡£¬¹©ÂÖÑ¯µ÷ÓÃÕß¼æÈİÊ¹ÓÃ */
+/* Drain queued frames without blocking, for compatibility with polling callers / éé˜»å¡åœ°å¤„ç†é˜Ÿåˆ—ä¸­çš„æ¥æ”¶å¸§ï¼Œä¾›è½®è¯¢è°ƒç”¨è€…å…¼å®¹ä½¿ç”¨ */
 void CANFD_AppProcessRx(void)
 {
-    app_received_frame_t frame; /* Current frame removed from the receive queue / µ±Ç°´Ó½ÓÊÕ¶ÓÁĞÈ¡³öµÄÖ¡ */
-    uint32_t index; /* Bounded receive-queue drain counter / ÓĞ½ç½ÓÊÕ¶ÓÁĞ´¦Àí¼ÆÊı */
+    app_received_frame_t frame; /* Current frame removed from the receive queue / å½“å‰ä»æ¥æ”¶é˜Ÿåˆ—å–å‡ºçš„å¸§ */
+    uint32_t index; /* Bounded receive-queue drain counter / æœ‰ç•Œæ¥æ”¶é˜Ÿåˆ—å¤„ç†è®¡æ•° */
 
     if (!s_ready)
     {
@@ -811,12 +811,12 @@ void CANFD_AppProcessOTATx(void)
     (void)xSemaphoreGive(s_protocol_mutex);
 }
 
-/* Process queued requests, recover bus-off, and advance protocol transmissions / ´¦ÀíÇëÇó¶ÓÁĞ¡¢»Ö¸´ Bus-Off ²¢ÍÆ½øĞ­Òé·¢ËÍ */
+/* Process queued requests, recover bus-off, and advance protocol transmissions / å¤„ç†è¯·æ±‚é˜Ÿåˆ—ã€æ¢å¤ Bus-Off å¹¶æ¨è¿›åè®®å‘é€ */
 void CANFD_AppProcessTx(void)
 {
-    app_request_t request; /* Next queued application request / ÏÂÒ»Ìõ´ı´¦ÀíµÄÓ¦ÓÃÇëÇó */
-    uint32_t index; /* Bounded request-queue drain counter / ÓĞ½çÇëÇó¶ÓÁĞ´¦Àí¼ÆÊı */
-    uint32_t now; /* Current time snapshot in milliseconds / µ±Ç°ºÁÃëÊ±¼ä¿ìÕÕ */
+    app_request_t request; /* Next queued application request / ä¸‹ä¸€æ¡å¾…å¤„ç†çš„åº”ç”¨è¯·æ±‚ */
+    uint32_t index; /* Bounded request-queue drain counter / æœ‰ç•Œè¯·æ±‚é˜Ÿåˆ—å¤„ç†è®¡æ•° */
+    uint32_t now; /* Current time snapshot in milliseconds / å½“å‰æ¯«ç§’æ—¶é—´å¿«ç…§ */
 
     if (!lock_protocol())
     {
@@ -969,22 +969,22 @@ void CANFD_AppProcessTx(void)
     (void)xSemaphoreGive(s_protocol_mutex);
 }
 
-/* Run both nonblocking receive and transmit processing paths / ÒÀ´ÎÔËĞĞ·Ç×èÈû½ÓÊÕÓë·¢ËÍ´¦ÀíÂ·¾¶ */
+/* Run both nonblocking receive and transmit processing paths / ä¾æ¬¡è¿è¡Œéé˜»å¡æ¥æ”¶ä¸å‘é€å¤„ç†è·¯å¾„ */
 void CANFD_AppProcess(void)
 {
     CANFD_AppProcessRx();
     CANFD_AppProcessTx();
 }
 
-/* Enqueue a copied request when application services are ready / Ó¦ÓÃ·şÎñ¾ÍĞ÷Ê±½«ÇëÇó¸±±¾¼ÓÈë¶ÓÁĞ */
+/* Enqueue a copied request when application services are ready / åº”ç”¨æœåŠ¡å°±ç»ªæ—¶å°†è¯·æ±‚å‰¯æœ¬åŠ å…¥é˜Ÿåˆ— */
 static bool enqueue(const app_request_t *request)
 {
     return s_ready && (xQueueSend(s_requests, request, 0U) == pdTRUE);
 }
-/* Validate scheduling arguments and queue a frame for transmission / Ğ£Ñéµ÷¶È²ÎÊı²¢½«´ı·¢ËÍÖ¡¼ÓÈë¶ÓÁĞ */
+/* Validate scheduling arguments and queue a frame for transmission / æ ¡éªŒè°ƒåº¦å‚æ•°å¹¶å°†å¾…å‘é€å¸§åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppSubmit(const bsp_canfd_frame_t *frame, bool cyclic, uint16_t period_ms)
 {
-    app_request_t request = {0}; /* Owned copy of the requested frame and scheduling options / ±£´æÖ¡¸±±¾¼°µ÷¶È²ÎÊıµÄÇëÇó¶ÔÏó */
+    app_request_t request = {0}; /* Owned copy of the requested frame and scheduling options / ä¿å­˜å¸§å‰¯æœ¬åŠè°ƒåº¦å‚æ•°çš„è¯·æ±‚å¯¹è±¡ */
     if ((frame == NULL) || (cyclic && ((period_ms < CANFD_MASTER_CONTROL_PERIOD_MS) ||
                                        ((period_ms % CANFD_MASTER_CONTROL_PERIOD_MS) != 0U))))
     {
@@ -996,10 +996,10 @@ bool CANFD_AppSubmit(const bsp_canfd_frame_t *frame, bool cyclic, uint16_t perio
     request.period_ms = period_ms;
     return enqueue(&request);
 }
-/* Queue a request to stop cyclic transmission for a node / ½«Í£Ö¹Ö¸¶¨½ÚµãÖÜÆÚ·¢ËÍµÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue a request to stop cyclic transmission for a node / å°†åœæ­¢æŒ‡å®šèŠ‚ç‚¹å‘¨æœŸå‘é€çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppStopCycle(uint8_t node)
 {
-    app_request_t request = {0}; /* Stop-cycle request / Í£Ö¹ÖÜÆÚ·¢ËÍÇëÇó */
+    app_request_t request = {0}; /* Stop-cycle request / åœæ­¢å‘¨æœŸå‘é€è¯·æ±‚ */
     if (node > CANFD_MASTER_NODE_MAX)
     {
         return false;
@@ -1008,7 +1008,7 @@ bool CANFD_AppStopCycle(uint8_t node)
     request.node = node;
     return enqueue(&request);
 }
-/* Queue an OTA start request with a copied image descriptor / ½«Ğ¯´ø¾µÏñÃèÊö·û¸±±¾µÄ OTA Æô¶¯ÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue an OTA start request with a copied image descriptor / å°†æºå¸¦é•œåƒæè¿°ç¬¦å‰¯æœ¬çš„ OTA å¯åŠ¨è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppOTAStart(uint8_t node, const canfd_master_image_t *image)
 {
     if ((image == NULL) || (node == 0U) || (node > CANFD_MASTER_NODE_MAX) ||
@@ -1032,24 +1032,24 @@ bool CANFD_AppOTAStart(uint8_t node, const canfd_master_image_t *image)
     }
     return accepted;
 }
-/* Queue cancellation of the active OTA transfer / ½«È¡Ïûµ±Ç° OTA ´«ÊäµÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue cancellation of the active OTA transfer / å°†å–æ¶ˆå½“å‰ OTA ä¼ è¾“çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppOTACancel(void)
 {
-    app_request_t request = {0}; /* OTA cancellation request / OTA È¡ÏûÇëÇó */
+    app_request_t request = {0}; /* OTA cancellation request / OTA å–æ¶ˆè¯·æ±‚ */
     request.kind = APP_REQUEST_OTA_CANCEL;
     return enqueue(&request);
 }
-/* Queue a query for the active OTA transfer / ½«²éÑ¯µ±Ç° OTA ´«Êä×´Ì¬µÄÇëÇó¼ÓÈë¶ÓÁĞ */
+/* Queue a query for the active OTA transfer / å°†æŸ¥è¯¢å½“å‰ OTA ä¼ è¾“çŠ¶æ€çš„è¯·æ±‚åŠ å…¥é˜Ÿåˆ— */
 bool CANFD_AppOTAQuery(void)
 {
-    app_request_t request = {0}; /* OTA status-query request / OTA ×´Ì¬²éÑ¯ÇëÇó */
+    app_request_t request = {0}; /* OTA status-query request / OTA çŠ¶æ€æŸ¥è¯¢è¯·æ±‚ */
     request.kind = APP_REQUEST_OTA_QUERY;
     return enqueue(&request);
 }
-/* Retrieve a synchronized protocol status snapshot for one motor node / »ñÈ¡Ö¸¶¨µç»ú½ÚµãµÄÍ¬²½Ğ­Òé×´Ì¬¿ìÕÕ */
+/* Retrieve a synchronized protocol status snapshot for one motor node / è·å–æŒ‡å®šç”µæœºèŠ‚ç‚¹çš„åŒæ­¥åè®®çŠ¶æ€å¿«ç…§ */
 bool CANFD_AppGetNode(uint8_t node, canfd_master_node_status_t *status)
 {
-    bool result; /* Whether the protocol layer returned a valid node status / Ğ­Òé²ãÊÇ·ñ³É¹¦·µ»ØÓĞĞ§½Úµã×´Ì¬ */
+    bool result; /* Whether the protocol layer returned a valid node status / åè®®å±‚æ˜¯å¦æˆåŠŸè¿”å›æœ‰æ•ˆèŠ‚ç‚¹çŠ¶æ€ */
 
     if (!lock_protocol())
     {
@@ -1060,7 +1060,7 @@ bool CANFD_AppGetNode(uint8_t node, canfd_master_node_status_t *status)
     return result;
 }
 
-/* Retrieve a synchronized OTA status snapshot / »ñÈ¡Í¬²½µÄ OTA ×´Ì¬¿ìÕÕ */
+/* Retrieve a synchronized OTA status snapshot / è·å–åŒæ­¥çš„ OTA çŠ¶æ€å¿«ç…§ */
 void CANFD_AppOTAGetStatus(canfd_master_ota_status_t *status)
 {
     if (!lock_protocol())
@@ -1778,6 +1778,7 @@ bool CANFD_AppGetPanelState(canfd_panel_state_t *state)
     state->gait_observing = s_gait_observe;
     state->mode_selected = s_gait_observe || (s_mode_phase != APP_MODE_IDLE);
     state->generation = s_mode_generation;
+    state->posture = s_mode_sensors.imu_valid ? (uint8_t)s_mode_sensors.posture : (uint8_t)STAND_POSTURE;
     if (s_panel_vin_valid && ((uint32_t)(now - s_panel_vin_ms) <= PANEL_BATTERY_MAX_AGE_MS))
     {
         state->battery_valid = true;

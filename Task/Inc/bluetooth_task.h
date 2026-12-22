@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-#define BT_TX_BUF_SIZE          256U
-#define BT_RX_BUF_SIZE          256U
+#define BT_TX_BUF_SIZE          896U
+#define BT_RX_BUF_SIZE          512U
 
 /* 通用发送/接收缓冲区及最近一次收发字节数（支持字符串或任意二进制数据） */
 extern uint8_t g_bt_tx_buf[BT_TX_BUF_SIZE + 1U];
