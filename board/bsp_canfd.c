@@ -25,6 +25,9 @@ void BSP_CanFd_Init(void)
     /* 使能外部 CAN 收发器 */
     BSP_CanFd_SetEnable(true);
 
+    /* 全局掩码清零：接收任意 11 位标准帧 ID（默认掩码仅匹配 0x000） */
+    FLEXCAN_SetRxMbGlobalMask(CAN0_PERIPHERAL, 0U);
+
     /* 清理可能残留的邮箱中断标志并确保收发邮箱就绪 */
     FLEXCAN_ClearMbStatusFlags(CAN0_PERIPHERAL, CANFD_MB_FLAG_MASK(CANFD_TX_MB_IDX));
     FLEXCAN_ClearMbStatusFlags(CAN0_PERIPHERAL, CANFD_MB_FLAG_MASK(CANFD_RX_MB_IDX));
@@ -74,6 +77,38 @@ uint8_t BSP_CanFd_DlcToLen(uint8_t dlc)
     return (dlc < 16U) ? kDlcToBytes[dlc] : 64U;
 }
 
+/**
+ * @brief  通过 CAN0 的发送邮箱阻塞发送一帧 CAN FD 报文
+ *
+ * 发送流程：
+ *   1. 校验参数：长度不能超过 CAN FD 最大 64 字节，且长度非 0 时 data 不能为空；
+ *   2. 组装 flexcan_fd_frame_t：
+ *        - id：根据 is_ext 选择 29 位扩展帧 ID 或 11 位标准帧 ID；
+ *        - edl = 1 表示 CAN FD 帧，brs 控制数据段是否使用更高波特率；
+ *        - len（字节数）通过 BSP_CanFd_LenToDlc() 转换为 CAN FD 的 DLC 编码；
+ *   3. 按硬件大端字节序填充 dataW：
+ *        byte[0] 放在 dataWord[0][31:24]，byte[3] 放在 dataWord[0][7:0]，
+ *        不足一个 DLC 长度的部分补 0；
+ *   4. 清除发送邮箱 TX MB 的旧中断标志后写入帧数据；
+ *   5. 等待发送完成：
+ *        - timeout_ms == 0：仅把帧放入邮箱后立即返回，不等待总线发送成功；
+ *        - 调度器已运行时：以 1 tick 为单位轮询 TX MB 标志，超时后复位发送邮箱
+ *          并返回 kStatus_Timeout，避免后续发送误判为忙；
+ *        - 调度器未运行时：用 SDK_DelayAtLeastUs(1000) 做 1ms 级轮询等待；
+ *   6. 发送成功后清除 TX MB 标志并返回 kStatus_Success。
+ *
+ * @param  id          报文标识符（标准帧 11 位 / 扩展帧 29 位）
+ * @param  is_ext      true = 扩展帧，false = 标准帧
+ * @param  data        待发送数据缓冲区，len 为 0 时可为 NULL
+ * @param  len         待发送数据长度（字节），最大 CANFD_MAX_PAYLOAD_LEN(64)
+ * @param  brs         true = 数据段启用位速率切换（BRS），false = 不启用
+ * @param  timeout_ms  等待发送完成的超时时间（ms）；0 表示不等待
+ *
+ * @return kStatus_Success          发送成功或已写入邮箱（timeout_ms == 0）
+ *         kStatus_InvalidArgument  长度超限或 data 为空但 len > 0
+ *         kStatus_FLEXCAN_...      写入发送邮箱失败，错误码透传
+ *         kStatus_Timeout          等待发送完成超时
+ */
 status_t BSP_CanFd_Send(uint32_t id,
                         bool is_ext,
                         const uint8_t *data,

@@ -6,16 +6,14 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
-/* CANFD 发送任务参数 */
+/* CANFD 接收回发任务参数 */
 #define CANFD_TASK_STACK         512U
 #define CANFD_TASK_PRIORITY      (tskIDLE_PRIORITY + 2U)
-#define CANFD_TX_PERIOD_MS       100U   /* 发送周期：100ms (10Hz) */
-#define CANFD_TX_TIMEOUT_MS      50U    /* 单帧发送等待超时 */
+#define CANFD_TX_TIMEOUT_MS      50U    /* 单帧回发等待超时 */
+#define CANFD_ECHO_ENABLE_BRS    true   /* 回发帧启用 BRS (1M/5M) */
 
-/* 测试报文参数：标准帧 ID 0x123，数据长度 48 字节 (DLC = 0x0E)，开启 BRS (1M/5M) */
-#define CANFD_TEST_TX_ID         0x123U
-#define CANFD_TEST_PAYLOAD_LEN   48U
-#define CANFD_TEST_ENABLE_BRS    true
+/* 全局调试缓存：Debug Watch 中添加 g_canfd_echo 即可查看收发数据 */
+volatile canfd_echo_debug_t g_canfd_echo;
 
 static void canfd_task(void *argument)
 {
@@ -23,32 +21,43 @@ static void canfd_task(void *argument)
 
     BSP_CanFd_Init();
 
-    uint8_t payload[CANFD_TEST_PAYLOAD_LEN];
-    for (uint8_t i = 0U; i < CANFD_TEST_PAYLOAD_LEN; i++)
-    {
-        payload[i] = i;
-    }
-
-    uint32_t seq = 0U;
-    TickType_t last_wake = xTaskGetTickCount();
+    uint32_t rx_id  = 0U;
+    bool     is_ext = false;
+    uint8_t  rx_len = 0U;
+    uint8_t  rx_buf[CANFD_MAX_PAYLOAD_LEN];
 
     for (;;)
     {
-        /* 前 4 字节填充递增帧序号，方便在 CAN 分析仪上观察连续发送状态 */
-        payload[0] = (uint8_t)((seq >> 24U) & 0xFFU);
-        payload[1] = (uint8_t)((seq >> 16U) & 0xFFU);
-        payload[2] = (uint8_t)((seq >> 8U)  & 0xFFU);
-        payload[3] = (uint8_t)(seq & 0xFFU);
+        /* 始终等待接收 MB0 报文 */
+        if (BSP_CanFd_Receive(&rx_id, &is_ext, rx_buf, &rx_len))
+        {
+            /* 重新组装：11 位标准帧 ID = rx_id + 1，数据与长度原样回发 */
+            uint32_t tx_id = (rx_id + 1U) & 0x7FFU;
 
-        (void)BSP_CanFd_Send(CANFD_TEST_TX_ID,
-                             false,
-                             payload,
-                             CANFD_TEST_PAYLOAD_LEN,
-                             CANFD_TEST_ENABLE_BRS,
-                             CANFD_TX_TIMEOUT_MS);
+            g_canfd_echo.rx_id = rx_id;
+            g_canfd_echo.tx_id = tx_id;
+            g_canfd_echo.len   = rx_len;
+            for (uint8_t i = 0U; i < CANFD_MAX_PAYLOAD_LEN; i++)
+            {
+                g_canfd_echo.data[i] = (i < rx_len) ? rx_buf[i] : 0U;
+            }
+            g_canfd_echo.rx_count++;
 
-        seq++;
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(CANFD_TX_PERIOD_MS));
+            if (BSP_CanFd_Send(tx_id,
+                               false,
+                               rx_buf,
+                               rx_len,
+                               CANFD_ECHO_ENABLE_BRS,
+                               CANFD_TX_TIMEOUT_MS) == kStatus_Success)
+            {
+                g_canfd_echo.tx_ok_count++;
+            }
+        }
+        else
+        {
+            /* 无新报文时短暂让出 CPU，保证其他任务正常运行 */
+            vTaskDelay(1U);
+        }
     }
 }
 
