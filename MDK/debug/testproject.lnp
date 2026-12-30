@@ -29,6 +29,7 @@
 "debug\battery_gauge.o"
 "debug\imu.o"
 "debug\bluetooth.o"
+"debug\ext_flash_test.o"
 "debug\heap_4.o"
 "debug\port.o"
 "debug\portasm.o"

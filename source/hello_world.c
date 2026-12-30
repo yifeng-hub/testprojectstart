@@ -12,6 +12,7 @@
 #include "fsl_gpio.h"
 #include "fsl_wuu.h"
 #include "bsp_voice.h"
+#include "ext_flash_test.h"
 
 #define POWER_MODE_PIN        4U
 #define POWER_MODE_WAKE_INPUT 8U
@@ -110,6 +111,7 @@ int main(void)
 
     /* 3. 确认长按开机后，再初始化 180MHz 主频、UART、I2C、CANFD 等全部外设 */
     BOARD_InitHardware();
+    (void)ExtFlash_RunSelfTest();
     BSP_Voice_Init();
     BSP_Voice_SetPower(true);
     BSP_Voice_SetVolume(3U);

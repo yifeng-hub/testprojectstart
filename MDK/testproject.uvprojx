@@ -970,6 +970,11 @@
               <FileType>1</FileType>
               <FilePath>..\source\bluetooth.c</FilePath>
             </File>
+            <File>
+              <FileName>ext_flash_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\ext_flash_test.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -2067,6 +2072,11 @@
               <FileName>bluetooth.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\bluetooth.c</FilePath>
+            </File>
+            <File>
+              <FileName>ext_flash_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\ext_flash_test.c</FilePath>
             </File>
           </Files>
         </Group>
